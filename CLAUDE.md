@@ -2,7 +2,7 @@
 
 Static, bilingual (FR/EN) website: a beginner's tutorial to install Arch Linux + Hyprland on an
 ASUS ZenBook Flip 13 (UX362FA) with the [zenbook-dotfiles](https://github.com/Sac2Riz/zenbook-dotfiles).
-Published on GitHub Pages: https://sac2riz.github.io/zenbook-install-guide/ (repository
+Live on GitHub Pages since 2026-12-15: https://sac2riz.github.io/zenbook-install-guide/ (repository
 `Sac2Riz/zenbook-install-guide`, branch `main`, root folder). The full requirements are in
 [SPECIFICATIONS.md](SPECIFICATIONS.md): read it before changing the site, and keep it up to date.
 
@@ -32,6 +32,11 @@ Published on GitHub Pages: https://sac2riz.github.io/zenbook-install-guide/ (rep
    `post-install.sh`: there, the scripts win (see SPECIFICATIONS.md, « Source decisions »).
 
 Last zenbook-dotfiles commit reviewed: **73de891** (2026-12-15).
+
+Pending upstream: pull request https://github.com/Sac2Riz/zenbook-dotfiles/pull/1 (commit
+744f13b, not merged yet) changes `post-install.sh` step 7: it now asks for the git identity
+instead of setting Sac2Riz. When it is merged, review it like any upstream change (the
+`pages.fork.identity` note already fits both versions).
 
 ### Hard rule: never invent a command
 

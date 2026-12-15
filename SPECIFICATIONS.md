@@ -387,8 +387,8 @@ Quality
 - [ ] First visit ≤ 300 KB transferred.
 
 Publication
-- [ ] Public repository `Sac2Riz/zenbook-install-guide` created (after the author's
+- [x] Public repository `Sac2Riz/zenbook-install-guide` created (after the author's
       confirmation), MIT license, README EN + FR.
-- [ ] GitHub Pages enabled on `main`; https://sac2riz.github.io/zenbook-install-guide/ works.
-- [ ] zenbook-dotfiles branch with the guide link and the `post-install.sh` git identity fix;
+- [x] GitHub Pages enabled on `main`; https://sac2riz.github.io/zenbook-install-guide/ works.
+- [x] zenbook-dotfiles branch with the guide link and the `post-install.sh` git identity fix;
       diff shown to the author before pushing.
