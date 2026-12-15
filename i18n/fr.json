@@ -62,8 +62,7 @@
     "notFoundTitle": "Page introuvable",
     "notFoundText": "Cette adresse ne correspond à aucune page du guide.",
     "backHome": "Retour à l'accueil",
-    "footer": "Guide libre (licence MIT). Commandes tirées de zenbook-dotfiles et du guide de base.",
-    "footerRepo": "Code du site",
+    "footer": "Commandes tirées de zenbook-dotfiles et du guide de base.",
     "footerDotfiles": "zenbook-dotfiles",
     "glossaryLink": "Voir la définition : {term}",
     "themeLabel": "Thème : {name}",
@@ -627,7 +626,7 @@
         "Fonds d'écran, couleurs, applications par défaut (yazi, Firefox), veille automatique.",
         "Trousseau déverrouillé à la connexion et écran de connexion greetd + tuigreet."
       ],
-      "answers": "Les étapes système demandent **[O/n]** : appuie sur **Entrée** pour accepter.",
+      "answers": "Les étapes système demandent **[O/n]** : appuie sur **Entrée** pour accepter. L'étape 7 demande **Nom** puis **Adresse e-mail** pour signer tes commits git : tape-les, ou appuie sur **Entrée** sans rien écrire pour passer (le script affiche alors les commandes à taper plus tard).",
       "expected": "Dix sections numérotées avec des ✓, puis **Terminé — à faire ensuite**.",
       "trouble": [
         "**theme.py apply a échoué (relance-le dans une session Hyprland)** : normal en mode texte. Une fois dans Hyprland, relance `./post-install.sh` dans ~/dotfiles : il ne refait que ce qui manque.",
@@ -889,8 +888,7 @@
         "[43PR/dotfiles](https://github.com/43PR/dotfiles) : la base de cette configuration (licence MIT).",
         "[cooxeo/waybar-config](https://github.com/cooxeo/waybar-config) : la configuration de la barre waybar.",
         "[Le wiki d'Arch Linux](https://wiki.archlinux.org/) : la référence pour tout le reste.",
-        "Polices : Inter Tight, Space Mono, Bricolage Grotesque et Red Hat Mono (SIL Open Font License).",
-        "Ce site est publié sous licence MIT : [code source](https://github.com/Sac2Riz/zenbook-install-guide)."
+        "Polices : Inter Tight, Space Mono, Bricolage Grotesque et Red Hat Mono (SIL Open Font License)."
       ]
     }
   },

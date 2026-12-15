@@ -62,8 +62,7 @@
     "notFoundTitle": "Page not found",
     "notFoundText": "This address does not match any page of the guide.",
     "backHome": "Back to the home page",
-    "footer": "Free guide (MIT license). Commands taken from zenbook-dotfiles and the base guide.",
-    "footerRepo": "Site source code",
+    "footer": "Commands taken from zenbook-dotfiles and the base guide.",
     "footerDotfiles": "zenbook-dotfiles",
     "glossaryLink": "See the definition: {term}",
     "themeLabel": "Theme: {name}",
@@ -627,7 +626,7 @@
         "Wallpapers, colors, default applications (yazi, Firefox), automatic sleep.",
         "Keyring unlocked at login and the greetd + tuigreet login screen."
       ],
-      "answers": "System steps ask **[O/n]**: press **Enter** to accept.",
+      "answers": "System steps ask **[O/n]**: press **Enter** to accept. Step 7 asks for a **Nom** (name) and an **Adresse e-mail** to sign your git commits: type them, or press **Enter** without typing anything to skip (the script then prints the commands to type later).",
       "expected": "Ten numbered sections with ✓, then **Terminé — à faire ensuite** (finished — next steps).",
       "trouble": [
         "**theme.py apply a échoué (relance-le dans une session Hyprland)**: normal in text mode. Once in Hyprland, run `./post-install.sh` again in ~/dotfiles: it only redoes what is missing.",
@@ -889,8 +888,7 @@
         "[43PR/dotfiles](https://github.com/43PR/dotfiles): the base of this configuration (MIT license).",
         "[cooxeo/waybar-config](https://github.com/cooxeo/waybar-config): the waybar bar configuration.",
         "[The Arch Linux wiki](https://wiki.archlinux.org/): the reference for everything else.",
-        "Fonts: Inter Tight, Space Mono, Bricolage Grotesque and Red Hat Mono (SIL Open Font License).",
-        "This site is published under the MIT license: [source code](https://github.com/Sac2Riz/zenbook-install-guide)."
+        "Fonts: Inter Tight, Space Mono, Bricolage Grotesque and Red Hat Mono (SIL Open Font License)."
       ]
     }
   },

@@ -261,7 +261,6 @@ function renderFooter() {
   $('site-footer').replaceChildren(
     el('p', null, t('ui.footer')),
     el('p', { class: 'site-footer__links' },
-      externalLink('https://github.com/Sac2Riz/zenbook-install-guide', t('ui.footerRepo')),
       externalLink(guide.repo, t('ui.footerDotfiles'))));
 }
 

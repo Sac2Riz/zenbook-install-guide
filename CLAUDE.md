@@ -31,12 +31,7 @@ Live on GitHub Pages since 2026-12-15: https://sac2riz.github.io/zenbook-install
    pacstrap, chroot, systemd-boot), *except* steps now done by `pre-install.sh` or
    `post-install.sh`: there, the scripts win (see SPECIFICATIONS.md, « Source decisions »).
 
-Last zenbook-dotfiles commit reviewed: **73de891** (2026-12-15).
-
-Pending upstream: pull request https://github.com/Sac2Riz/zenbook-dotfiles/pull/1 (commit
-744f13b, not merged yet) changes `post-install.sh` step 7: it now asks for the git identity
-instead of setting Sac2Riz. When it is merged, review it like any upstream change (the
-`pages.fork.identity` note already fits both versions).
+Last zenbook-dotfiles commit reviewed: **5d6b0d9** (2026-12-15).
 
 ### Hard rule: never invent a command
 
@@ -55,7 +50,8 @@ instead of setting Sac2Riz. When it is merged, review it like any upstream chang
 - **No displayed text in HTML or JavaScript.** Every visible string lives in `i18n/en.json`
   and `i18n/fr.json`. Both files have exactly the same keys and the same content (translated).
 - **Only exception:** the `<noscript>` message in `index.html` (a short FR + EN sentence with a
-  link to the README), because translations need JavaScript.
+  link to the zenbook-dotfiles README, since the site repository is private), because
+  translations need JavaScript.
 - Translation keys are English and describe the content: `steps.partitioning.warning`,
   `glossary.btrfs.definition`, `ui.copy.done`.
 - Commands are **not** translated: they live once in `data/guide.json`, never in the i18n

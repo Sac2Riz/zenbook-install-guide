@@ -1,7 +1,7 @@
 # zenbook-install-guide: specifications
 
 Status: **validated v1.1** (2026-12-15).
-Sources reviewed: zenbook-dotfiles commit `73de891`, `sources/guide-base.md` (PDF of 14/12/2026).
+Sources reviewed: zenbook-dotfiles commit `5d6b0d9`, `sources/guide-base.md` (PDF of 14/12/2026).
 
 ## 1. Goals
 
@@ -52,7 +52,7 @@ is one view with a single `h1`; « Previous / Next » buttons follow the order b
 | `#/after/<id>` | After the installation (part F) |
 | `#/extra/<id>` | Optional extras (part G) |
 | `#/glossary` | Glossary |
-| `#/credits` | Credits, license, links |
+| `#/credits` | Credits and links |
 
 ### 2.1 Home
 
@@ -159,7 +159,7 @@ view) and each has an anchor (`#/glossary` + in-page id).
 
 Link to [Sac2Riz/zenbook-dotfiles](https://github.com/Sac2Riz/zenbook-dotfiles); credit to
 [43PR/dotfiles](https://github.com/43PR/dotfiles) (base of the configuration, MIT) and to
-cooxeo/waybar-config (as in the dotfiles README); Arch Linux wiki; MIT license of this site;
+cooxeo/waybar-config (as in the dotfiles README); Arch Linux wiki;
 fonts and their licenses.
 
 ## 3. Features
@@ -229,7 +229,8 @@ fonts and their licenses.
 
 ### 3.9 No JavaScript
 - `<noscript>`: short FR + EN sentence « This guide needs JavaScript » with a link to the
-  repository README. Only hardcoded text of the site.
+  zenbook-dotfiles README (Installation section; the site repository is private). Only
+  hardcoded text of the site.
 
 ## 4. Design
 
