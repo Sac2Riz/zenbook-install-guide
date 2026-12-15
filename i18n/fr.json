@@ -1,0 +1,1144 @@
+{
+  "meta": {
+    "lang": "fr",
+    "title": "Installer Arch Linux + Hyprland sur le ZenBook Flip 13",
+    "description": "Tutoriel pas à pas pour débutant : Arch Linux, Hyprland et les zenbook-dotfiles sur un ASUS ZenBook Flip 13 (UX362FA), clavier AZERTY."
+  },
+  "ui": {
+    "brand": "ZenBook · Arch",
+    "brandSub": "guide d'installation",
+    "skip": "Aller au contenu",
+    "menu": "Sommaire",
+    "closeMenu": "Fermer le sommaire",
+    "toc": "Sommaire",
+    "home": "Accueil",
+    "progress": "{done} / {total} étapes",
+    "progressAria": "Progression de l'installation",
+    "resetProgress": "Remettre la progression à zéro",
+    "resetConfirm": "Décocher toutes les étapes ? Cette action est définitive.",
+    "resetDone": "Progression remise à zéro.",
+    "done": "J'ai terminé cette étape",
+    "doneOptional": "Étape faite (ou volontairement sautée)",
+    "doneSaved": "Étape cochée.",
+    "undoneSaved": "Étape décochée.",
+    "prev": "Précédent",
+    "next": "Suivant",
+    "copy": "Copier",
+    "copied": "Copié",
+    "copiedLive": "Commande copiée.",
+    "copyFailed": "Copie impossible : le texte est sélectionné, appuie sur Ctrl + C.",
+    "copyAria": "Copier la commande : {cmd}",
+    "commandAria": "Commande",
+    "promptHint": "Ne tape pas ce symbole : il indique seulement l'invite du terminal.",
+    "expected": "Ce que tu dois voir",
+    "trouble": "Si ça ne marche pas",
+    "troubleCommands": "Commandes utiles en cas de problème",
+    "warning": "Attention : action destructrice",
+    "caution": "Attention",
+    "note": "Bon à savoir",
+    "optional": "Facultatif",
+    "optionalBanner": "Cette page est facultative : l'installation fonctionne sans elle.",
+    "stepOf": "Étape {n} sur {total}",
+    "partOf": "Partie {part}",
+    "external": "(nouvel onglet)",
+    "placeholder": "valeur personnalisable",
+    "keyboard": "Clavier",
+    "keyboardTitle": "Aide clavier AZERTY",
+    "keyboardIntro": "Les touches difficiles à trouver dans le terminal du ZenBook :",
+    "keyboardOneLine": "Une commande que le site affiche sur plusieurs lignes se tape d'un seul bloc, sur une seule ligne. Le repère ↪ indique la suite de la même ligne.",
+    "keyboardContinuation": "Si le terminal affiche **>** au lieu de l'invite habituelle, il attend la fin d'une commande (un guillemet non refermé) : **Ctrl + C** l'annule.",
+    "settings": "Réglages",
+    "settingsTitle": "Réglages d'affichage",
+    "theme": "Thème",
+    "language": "Langue",
+    "close": "Fermer",
+    "personal": "Personnaliser",
+    "personalTitle": "Personnaliser les commandes",
+    "personalIntro": "Ces valeurs remplacent les noms génériques dans toutes les commandes affichées et copiées. Elles restent dans ce navigateur.",
+    "personalSave": "Enregistrer",
+    "personalReset": "Valeurs par défaut",
+    "personalSaved": "Valeurs enregistrées : les commandes sont à jour.",
+    "personalInvalid": "Corrige les champs signalés : rien n'a été enregistré.",
+    "notFoundTitle": "Page introuvable",
+    "notFoundText": "Cette adresse ne correspond à aucune page du guide.",
+    "backHome": "Retour à l'accueil",
+    "footer": "Guide libre (licence MIT). Commandes tirées de zenbook-dotfiles et du guide de base.",
+    "footerRepo": "Code du site",
+    "footerDotfiles": "zenbook-dotfiles",
+    "glossaryLink": "Voir la définition : {term}",
+    "themeLabel": "Thème : {name}",
+    "languageLabel": "Langue : {name}"
+  },
+  "themes": {
+    "trame": "Trame (clair)",
+    "essaim": "Essaim (sombre)"
+  },
+  "languages": {
+    "fr": "Français",
+    "en": "English"
+  },
+  "personal": {
+    "user": {
+      "label": "Nom d'utilisateur",
+      "hint": "En minuscules, sans espace ni accent. Par défaut : user.",
+      "error": "Lettres minuscules, chiffres, - ou _ ; commence par une lettre ; 32 caractères au plus."
+    },
+    "host": {
+      "label": "Nom de la machine (hostname)",
+      "hint": "En minuscules, sans espace. Par défaut : zenbook.",
+      "error": "Lettres minuscules, chiffres et tirets ; pas de tiret au début ni à la fin ; 63 caractères au plus."
+    },
+    "wifi": {
+      "label": "Nom du réseau Wi-Fi",
+      "hint": "Exactement comme il s'affiche, majuscules comprises. Par défaut : MyWiFi.",
+      "error": "Entre 1 et 32 caractères.",
+      "warning": "Ce nom contient \" $ ` ou \\ : ces caractères ont un sens spécial entre guillemets. Si la connexion échoue, choisis le réseau dans la liste affichée par la commande précédente."
+    },
+    "github": {
+      "label": "Nom d'utilisateur GitHub (annexe « Fork »)",
+      "hint": "Ton pseudo sur github.com. Par défaut : ton-pseudo.",
+      "error": "Lettres, chiffres et tirets ; 39 caractères au plus.",
+      "default": "ton-pseudo"
+    }
+  },
+  "parts": {
+    "prepare": {
+      "title": "Préparer",
+      "label": "A",
+      "intro": "Sous Windows, avant de toucher au ZenBook."
+    },
+    "live": {
+      "title": "Sur la clé USB",
+      "label": "B",
+      "intro": "Le ZenBook a démarré sur la clé : clavier, Wi-Fi."
+    },
+    "disk": {
+      "title": "Le disque",
+      "label": "C",
+      "intro": "Effacer le SSD et préparer btrfs."
+    },
+    "base": {
+      "title": "Le système de base",
+      "label": "D",
+      "intro": "Installer Arch et le rendre démarrable."
+    },
+    "dotfiles": {
+      "title": "Les dotfiles",
+      "label": "E",
+      "intro": "Hyprland et toute la configuration, avec trois scripts."
+    },
+    "after": {
+      "title": "Après l'installation",
+      "label": "F",
+      "intro": "Raccourcis, mises à jour, retour en arrière."
+    },
+    "extras": {
+      "title": "Pour aller plus loin",
+      "label": "G",
+      "intro": "Facultatif."
+    },
+    "more": {
+      "title": "Annexes",
+      "label": "·",
+      "intro": ""
+    }
+  },
+  "home": {
+    "fxWord": "ZENBOOK",
+    "kicker": "ASUS ZenBook Flip 13 · UX362FA · clavier AZERTY",
+    "title": "Arch Linux + Hyprland, pas à pas",
+    "lead": "Ce guide transforme ton ZenBook sous Windows en un bureau Arch Linux + Hyprland configuré avec les [zenbook-dotfiles](https://github.com/Sac2Riz/zenbook-dotfiles). Aucune connaissance de Linux n'est nécessaire : chaque étape explique quoi taper, pourquoi, et quoi faire si ça coince.",
+    "dangerTitle": "Tout le disque sera effacé",
+    "danger": "Le SSD du ZenBook est entièrement effacé : Windows, tes fichiers et **toutes les partitions, y compris D:**. Il n'y a pas de retour en arrière possible.",
+    "beforeHeading": "Avant de commencer",
+    "before": [
+      "**Sauvegarde** tout ce que tu veux garder (disque C: **et disque D:**) sur un autre PC ou une clé USB.",
+      "Une **clé USB d'au moins 2 Go** : elle sera effacée elle aussi.",
+      "Le **chargeur** du ZenBook branché pendant toute l'installation.",
+      "Le **mot de passe du Wi-Fi** sous la main.",
+      "Environ **2 heures** devant toi.",
+      "Un **téléphone ou un autre PC** pour lire ce guide pendant que le ZenBook est en mode texte."
+    ],
+    "howHeading": "Comment utiliser ce guide",
+    "how": [
+      "Chaque commande a un bouton **Copier**. Sur le ZenBook, tape-la exactement comme affichée.",
+      "Le bouton **Clavier** rappelle où sont les touches / . \\ | ~ sur un clavier AZERTY.",
+      "Le bouton **Personnaliser** remplace les noms génériques ({{user}}, {{host}}, {{wifi}}) par les tiens dans toutes les commandes.",
+      "Coche **J'ai terminé cette étape** à la fin de chaque étape : ta progression reste dans ce navigateur."
+    ],
+    "start": "Commencer",
+    "resume": "Reprendre à l'étape en cours",
+    "partsHeading": "Les étapes"
+  },
+  "azerty": {
+    "head": [
+      "Caractère",
+      "Touches"
+    ],
+    "rows": [
+      [
+        "`/`",
+        "Maj + :"
+      ],
+      [
+        "`.`",
+        "Maj + ;"
+      ],
+      [
+        "`\\`",
+        "AltGr + 8"
+      ],
+      [
+        "`|`",
+        "AltGr + 6"
+      ],
+      [
+        "`~`",
+        "AltGr + 2, puis Espace"
+      ],
+      [
+        "`@`",
+        "AltGr + à (touche 0)"
+      ],
+      [
+        "`{` `}`",
+        "AltGr + 4 / AltGr + ="
+      ],
+      [
+        "`>`",
+        "Maj + <"
+      ],
+      [
+        "`%`",
+        "Maj + ù"
+      ]
+    ]
+  },
+  "pages": {
+    "download-iso": {
+      "title": "Télécharger Arch et préparer la clé USB",
+      "why": "Le ZenBook va démarrer sur une clé USB qui contient l'installateur d'Arch Linux. On la prépare depuis Windows (sur le ZenBook ou un autre PC).",
+      "items": [
+        "Télécharge l'image ISO officielle sur archlinux.org/download (choisis un miroir en France, ou proche de chez toi). Le fichier s'appelle archlinux-…-x86_64.iso.",
+        "Télécharge et lance **Rufus**.",
+        "Branche la clé USB (2 Go minimum) et choisis-la dans **Périphérique**.",
+        "Clique sur **Sélection** et choisis le fichier ISO, puis sur **Démarrer**.",
+        "Quand Rufus pose la question, choisis **« Écrire en mode Image DD »**, puis confirme : la clé est effacée."
+      ],
+      "linkArch": "Télécharger Arch Linux (archlinux.org)",
+      "linkRufus": "Télécharger Rufus (rufus.ie)",
+      "ddNote": "Rufus propose le **mode ISO** par défaut : il faut bien cocher le **mode DD**.",
+      "expected": "Rufus affiche une barre verte « PRÊT » à la fin. Tu peux débrancher la clé.",
+      "trouble": [
+        "Rufus a écrit la clé en mode ISO : recommence l'écriture et choisis **« Écrire en mode Image DD »** quand Rufus le demande.",
+        "La clé fait moins de 2 Go : l'image ne tient pas, prends une clé plus grande.",
+        "Rufus ne voit pas la clé : débranche-la, rebranche-la, puis vérifie le menu **Périphérique**."
+      ]
+    },
+    "bios": {
+      "title": "Régler le BIOS",
+      "why": "Deux réglages du BIOS empêchent de démarrer sur la clé USB : Secure Boot et Fast Boot. On les désactive une fois pour toutes.",
+      "items": [
+        "ZenBook éteint, allume-le en appuyant plusieurs fois sur **F2** : le BIOS s'ouvre.",
+        "Dans l'onglet **Security**, mets **Secure Boot** sur *Disabled*.",
+        "Dans l'onglet **Boot**, mets **Fast Boot** sur *Disabled*.",
+        "Appuie sur **F10** pour enregistrer et quitter."
+      ],
+      "expected": "Le ZenBook redémarre. S'il relance Windows, ce n'est pas grave : éteins-le pour l'étape suivante.",
+      "trouble": [
+        "Windows démarre au lieu du BIOS : éteins complètement le ZenBook (bouton maintenu), puis rallume-le en appuyant sur **F2** dès le début.",
+        "Tu ne trouves pas un réglage : il est peut-être dans un menu **Advanced**. Ne change rien d'autre."
+      ]
+    },
+    "boot-usb": {
+      "title": "Démarrer sur la clé USB",
+      "why": "On lance l'installateur d'Arch depuis la clé. Le ZenBook passe en mode texte : continue de lire ce guide sur ton téléphone.",
+      "items": [
+        "Branche la clé USB sur le ZenBook éteint.",
+        "Allume-le en appuyant plusieurs fois sur **Échap** : un menu de démarrage s'affiche.",
+        "Choisis la ligne **UEFI** qui porte le nom de ta clé, puis Entrée.",
+        "Dans le menu d'Arch, laisse la première ligne et appuie sur Entrée (ou attends quelques secondes)."
+      ],
+      "phoneNote": "À partir d'ici, le ZenBook n'affiche que du texte : suis le guide sur ton téléphone ou sur un autre PC.",
+      "expected": "Après un défilement de texte, une ligne se termine par **root@archiso ~ #** : c'est l'invite du terminal, le ZenBook attend tes commandes.",
+      "trouble": [
+        "Aucune ligne UEFI n'apparaît : la clé a sans doute été écrite en mode ISO. Refais l'étape « Télécharger Arch » en **mode DD**.",
+        "Windows démarre : le menu **Échap** n'a pas été ouvert à temps, ou **Fast Boot** est encore actif (étape « Régler le BIOS »).",
+        "Message à propos de Secure Boot : **Secure Boot** est encore actif dans le BIOS."
+      ]
+    },
+    "keyboard": {
+      "title": "Passer le clavier en AZERTY",
+      "why": "Au démarrage de la clé, le clavier est en QWERTY américain : les lettres ne sont pas à leur place. Une commande le passe en français.",
+      "qwerty": "Le clavier est encore en QWERTY : pour obtenir `loadkeys fr`, tape **loqdkeys fr** (la touche A donne un Q pour l'instant), puis Entrée.",
+      "keysHeading": "Touches utiles en AZERTY",
+      "oneLine": "Une commande que ce site affiche sur deux lignes, parce qu'elle est longue, se tape **sur une seule ligne**. Le repère ↪ marque la suite de la même ligne : ne le tape pas, et n'appuie pas sur Entrée au milieu.",
+      "continuation": "Si le terminal affiche **>** au lieu de l'invite habituelle, il attend la fin d'une commande (un guillemet non refermé, par exemple) : **Ctrl + C** l'annule, puis retape la commande.",
+      "expected": "Aucun message. Tape une lettre A : un A s'affiche (efface-la avec Retour arrière).",
+      "trouble": [
+        "**command not found** : la commande a été mal tapée. En QWERTY, tape **loqdkeys fr**.",
+        "Les touches / . \\ | ~ restent difficiles à trouver : le bouton **Clavier**, en haut du site, les rappelle à tout moment."
+      ]
+    },
+    "uefi-check": {
+      "title": "Vérifier le mode UEFI",
+      "why": "Le ZenBook doit avoir démarré en mode UEFI, sinon le chargeur de démarrage installé plus tard ne fonctionnera pas.",
+      "expected": "La commande affiche **64**.",
+      "trouble": [
+        "**No such file or directory** : le ZenBook n'a pas démarré en UEFI. Redémarre (commande `reboot`) et choisis bien la ligne **UEFI** de la clé dans le menu **Échap**.",
+        "Pour taper / : **Maj + :** sur le clavier AZERTY."
+      ]
+    },
+    "wifi-live": {
+      "title": "Se connecter au Wi-Fi",
+      "why": "L'installation télécharge le système depuis Internet. On connecte la carte Wi-Fi du ZenBook, appelée **wlan0** sur la clé.",
+      "replace": "Le nom du réseau {{wifi}} se change avec **Personnaliser** (en haut du site). Le mot de passe est demandé après la commande de connexion.",
+      "connectLabel": "Se connecter (le mot de passe du Wi-Fi est demandé) :",
+      "pingLabel": "Tester la connexion :",
+      "clockLabel": "Vérifier l'horloge :",
+      "deviceLabel": "Trouver le vrai nom de la carte Wi-Fi :",
+      "expected": "`get-networks` liste ton réseau. `ping` affiche trois réponses puis **3 packets transmitted, 3 received**. `timedatectl` indique **System clock synchronized: yes**.",
+      "trouble": [
+        "**wlan0** n'existe pas : la commande ci-dessous donne le bon nom de la carte ; remplace wlan0 par ce nom.",
+        "Sur la clé USB, la carte s'appelle **wlan0** ; une fois Arch installé, elle s'appellera **wlo1**.",
+        "Le nom du réseau contient des espaces : garde les guillemets autour.",
+        "`ping` affiche **Temporary failure in name resolution** : la connexion a échoué. Relance la commande de connexion et vérifie le mot de passe.",
+        "L'horloge n'est pas synchronisée : attends une minute et relance `timedatectl`."
+      ]
+    },
+    "ssh-optional": {
+      "title": "Facultatif : piloter depuis un autre PC (SSH)",
+      "why": "Option confort : depuis un PC Windows sur le même Wi-Fi, tu peux taper (et coller) les commandes de ce guide à distance. Si tu préfères tout taper sur le ZenBook, saute cette étape.",
+      "intro": "Sur le ZenBook, choisis un mot de passe temporaire pour la clé USB, puis note l'adresse IP de la carte Wi-Fi.",
+      "passwdLabel": "Mot de passe temporaire pour la clé USB :",
+      "addrLabel": "Afficher l'adresse IP (ligne wlan0, par exemple 192.168.1.42) :",
+      "sshLabel": "Sur l'autre PC, dans PowerShell (remplace l'adresse par celle du ZenBook) :",
+      "expected": "Sur l'autre PC, après « yes » et le mot de passe temporaire, l'invite **root@archiso ~ #** s'affiche : tu pilotes le ZenBook à distance.",
+      "trouble": [
+        "**Connection timed out** : l'adresse est fausse ou les deux PC ne sont pas sur le même Wi-Fi. Relis la ligne wlan0 de `ip -brief addr`.",
+        "Au premier lancement, ssh demande **Are you sure you want to continue connecting?** : réponds **yes**.",
+        "Si la connexion SSH se coupe, reconnecte-toi : les commandes déjà faites restent faites."
+      ]
+    },
+    "find-disk": {
+      "title": "Trouver le SSD",
+      "why": "Les deux étapes suivantes effacent un disque : il faut être sûr de choisir le SSD du ZenBook, pas la clé USB.",
+      "table": {
+        "head": [
+          "Nom",
+          "Taille",
+          "Ce que c'est"
+        ],
+        "rows": [
+          [
+            "`nvme0n1`",
+            "environ 477 Go (476,9G)",
+            "**Le SSD du ZenBook**, avec 5 partitions Windows (nvme0n1p1 à nvme0n1p5), dont D:. C'est lui qu'on efface."
+          ],
+          [
+            "`sda`",
+            "environ 15 Go",
+            "**La clé USB** : la colonne **RM** vaut **1** (amovible). Ne jamais l'utiliser."
+          ]
+        ]
+      },
+      "erased": "Toutes les partitions de `nvme0n1` seront effacées, **y compris D:**. Vérifie une dernière fois que tu as tout sauvegardé.",
+      "expected": "Une liste de disques : `nvme0n1` (environ 477 Go) avec ses partitions, et `sda` (ta clé, RM = 1).",
+      "trouble": [
+        "Tu ne vois pas `nvme0n1` mais un autre grand disque : repère-le à sa taille (environ 477 Go). Ce guide suppose `nvme0n1` ; si le SSD s'appelle `sda`, les partitions s'appellent `sda1` et `sda2` au lieu de `nvme0n1p1` et `nvme0n1p2`.",
+        "Ne confonds pas : la ligne avec **RM = 1** est la clé USB."
+      ]
+    },
+    "partition": {
+      "title": "Effacer et partitionner le SSD",
+      "why": "On efface la table des partitions et on crée deux partitions : 1 Go pour le démarrage (EFI), et tout le reste pour Arch.",
+      "warning": "**Point de non-retour.** Ces commandes effacent tout le SSD `nvme0n1` : Windows, C:, D: et tous les fichiers. Vérifie le nom du disque avec l'étape précédente avant d'appuyer sur Entrée.",
+      "zapLabel": "Effacer toutes les partitions :",
+      "createLabel": "Créer la partition EFI (1 Go) et la partition ARCH (le reste) :",
+      "expected": "La première commande affiche **GPT data structures destroyed!**, la seconde **The operation has completed successfully.**",
+      "trouble": [
+        "**Problem opening /dev/nvme0n1** : le nom du disque est mal tapé. Vérifie avec `lsblk`.",
+        "La deuxième commande est longue : tape-la sur une seule ligne, sans le repère ↪. Les deux-points s'obtiennent avec la touche **:** (sans Maj)."
+      ]
+    },
+    "format": {
+      "title": "Formater les partitions",
+      "why": "Formater, c'est préparer une partition à recevoir des fichiers : FAT32 pour la partition de démarrage, btrfs pour le système.",
+      "warning": "**Effacement définitif.** Le formatage détruit le contenu des partitions `nvme0n1p1` et `nvme0n1p2`. Ne remplace jamais `nvme0n1` par `sda` (ta clé USB).",
+      "efiLabel": "Partition de démarrage (EFI) :",
+      "btrfsLabel": "Partition du système (btrfs) :",
+      "expected": "`mkfs.btrfs` affiche un résumé qui contient **Label: ARCH**.",
+      "trouble": [
+        "**No such file or directory** : vérifie la fin du nom, `p1` ou `p2` (avec un p), et que l'étape précédente a réussi (`lsblk` doit montrer `nvme0n1p1` et `nvme0n1p2`)."
+      ]
+    },
+    "subvolumes": {
+      "title": "Créer les sous-volumes btrfs",
+      "why": "btrfs découpe la partition en sous-volumes. Les snapshots photographient le système (`@`) sans toucher à tes fichiers (`@home`) ni aux journaux et paquets téléchargés.",
+      "table": {
+        "head": [
+          "Sous-volume",
+          "Contenu"
+        ],
+        "rows": [
+          [
+            "`@`",
+            "le système"
+          ],
+          [
+            "`@home`",
+            "tes fichiers"
+          ],
+          [
+            "`@log`",
+            "les journaux (hors des snapshots)"
+          ],
+          [
+            "`@pkg`",
+            "les paquets téléchargés (hors des snapshots)"
+          ],
+          [
+            "`@snapshots`",
+            "les snapshots eux-mêmes"
+          ]
+        ]
+      },
+      "expected": "Chaque commande `btrfs subvolume create` répond **Create subvolume '/mnt/@…'**.",
+      "trouble": [
+        "Le **@** s'obtient avec **AltGr + à** (la touche 0)."
+      ]
+    },
+    "mount": {
+      "title": "Tout monter au bon endroit",
+      "why": "On branche chaque sous-volume sur son dossier, sous /mnt, là où le nouveau système sera installé. La compression zstd fait gagner de la place et use moins le SSD.",
+      "optionsLabel": "Retenir les options de montage dans une variable `$o` :",
+      "mkdirLabel": "Créer les dossiers de montage :",
+      "checkLabel": "Vérifier :",
+      "expected": "`lsblk` montre `nvme0n1p2` monté sur **/mnt** et ses sous-dossiers (/mnt/home, /mnt/var/log…), et `nvme0n1p1` sur **/mnt/boot**.",
+      "trouble": [
+        "**mount point does not exist** : la commande `mkdir -p` a été sautée ou mal tapée. Les accolades : **{** = AltGr + 4, **}** = AltGr + =.",
+        "Si tu t'es reconnecté en SSH ou as ouvert un nouveau terminal, `$o` est vide : retape la première ligne `o=noatime,compress=zstd`.",
+        "**already mounted** : la ligne a déjà été faite, passe à la suivante."
+      ]
+    },
+    "pacstrap": {
+      "title": "Installer le système de base",
+      "why": "On installe le minimum : le noyau Linux, les pilotes et les outils dont la suite a besoin. Aucun bureau pour l'instant, les dotfiles s'en chargent.",
+      "oneLine": "Cette commande est **une seule ligne**. Le README des dotfiles l'affiche sur deux lignes avec un **\\** à la fin de la première : ici, ne recopie jamais de \\ au milieu de la ligne.",
+      "table": {
+        "head": [
+          "Paquet",
+          "Pourquoi"
+        ],
+        "rows": [
+          [
+            "`base`, `linux`, `linux-firmware`",
+            "le système minimal, le noyau et les pilotes matériels"
+          ],
+          [
+            "`intel-ucode`",
+            "correctifs du processeur Intel, chargés au démarrage"
+          ],
+          [
+            "`btrfs-progs`",
+            "outils du système de fichiers btrfs"
+          ],
+          [
+            "`sudo`",
+            "lancer une commande en administrateur"
+          ],
+          [
+            "`nano`",
+            "éditeur de texte simple dans le terminal"
+          ],
+          [
+            "`man-db`",
+            "les pages d'aide des commandes"
+          ],
+          [
+            "`networkmanager`",
+            "le Wi-Fi une fois le système installé"
+          ],
+          [
+            "`git`",
+            "pour télécharger les dotfiles"
+          ],
+          [
+            "`mesa`, `vulkan-intel`, `intel-media-driver`, `intel-gpu-tools`",
+            "pilotes et outils de la puce graphique Intel"
+          ],
+          [
+            "`sof-firmware`",
+            "le son des portables Intel récents"
+          ]
+        ]
+      },
+      "expected": "Un long téléchargement (plusieurs minutes), puis le retour à l'invite **root@archiso ~ #** sans ligne **error**.",
+      "trouble": [
+        "**error: failed retrieving file** ou **could not resolve host** : le Wi-Fi est coupé. Vérifie avec `ping -c 3 archlinux.org`, reconnecte-toi si besoin, puis relance la commande.",
+        "**target not found** : un nom de paquet est mal tapé. Copie la commande telle quelle ; ne recopie pas le \\ du README."
+      ]
+    },
+    "fstab": {
+      "title": "Enregistrer les points de montage",
+      "why": "Le fichier fstab dit au système quoi monter à chaque démarrage. On le génère, on le vérifie, puis on rend /boot privée.",
+      "catLabel": "Vérifier le fichier :",
+      "bootPrivate": "Rendre **/boot** privée (`fmask=0077,dmask=0077`). Sans ça, `bootctl` affichera en rouge « Random seed file … is world accessible, which is a security hole ».",
+      "subvolidNote": "Les numéros **subvolid=** du fichier seront retirés plus tard par `pre-install.sh` (partie E) : ne les touche pas maintenant.",
+      "expected": "Le fichier liste **/**, **/home**, **/var/log**, **/var/cache/pacman/pkg**, **/.snapshots** et **/boot**. Après la correction, la ligne /boot contient **fmask=0077,dmask=0077** (relance `cat /mnt/etc/fstab` pour le voir).",
+      "trouble": [
+        "**>** s'obtient avec **Maj + <** ; `>>` = deux fois.",
+        "Le fichier contient chaque ligne en double : `genfstab` a été lancé deux fois. Le plus sûr est de recommencer à l’étape « Effacer et partitionner le SSD ».",
+        "La ligne /boot ne change pas : vérifie qu'elle contenait bien `fmask=0022,dmask=0022` avant."
+      ]
+    },
+    "chroot-locale": {
+      "title": "Entrer dans le système, langue et heure",
+      "why": "`arch-chroot` fait entrer dans le nouveau système, comme s'il avait démarré. On y règle le fuseau horaire, la langue française, le clavier AZERTY et le nom de la machine.",
+      "chrootLabel": "Entrer dans le nouveau système (toutes les commandes suivantes, jusqu'au redémarrage, se tapent dedans) :",
+      "timezoneLabel": "Heure de Paris :",
+      "localeLabel": "Activer le français et l'anglais (une seule ligne) :",
+      "keymapLabel": "Langue du système et clavier AZERTY dans le terminal :",
+      "hostnameLabel": "Nom de la machine ({{host}}, modifiable avec Personnaliser) :",
+      "expected": "Après `arch-chroot`, l'invite devient **[root@archiso /]#**. `locale-gen` affiche **fr_FR.UTF-8… done** et **en_US.UTF-8… done**.",
+      "trouble": [
+        "La commande `sed` est longue : tape-la sur une seule ligne. Les apostrophes ' sont sur la touche 4 ; le ^ s'obtient avec la touche ^ puis Espace.",
+        "Le terminal affiche **>** : une apostrophe n'est pas refermée. **Ctrl + C**, puis retape la commande.",
+        "Tu as redémarré par erreur : remonte tout (étape « Tout monter ») avant de refaire `arch-chroot /mnt`."
+      ]
+    },
+    "users": {
+      "title": "Mots de passe et compte",
+      "why": "On choisit un mot de passe pour root (l'administrateur), puis on crée ton compte {{user}} avec le droit d'utiliser `sudo`.",
+      "rootLabel": "Mot de passe de root :",
+      "useraddLabel": "Créer ton compte (nom modifiable avec Personnaliser) :",
+      "sudoLabel": "Autoriser le groupe wheel à utiliser sudo :",
+      "expected": "Chaque `passwd` demande le mot de passe deux fois puis répond **passwd: password updated successfully**. Les autres commandes n'affichent rien.",
+      "trouble": [
+        "Rien ne s'affiche quand tu tapes un mot de passe : c'est normal, il est caché. Tape-le puis Entrée.",
+        "**Sorry, passwords do not match** : relance `passwd` et tape deux fois le même mot de passe.",
+        "**invalid user name** : le nom doit être en minuscules, sans espace ni accent.",
+        "Le **%** s'obtient avec **Maj + ù**."
+      ]
+    },
+    "network-service": {
+      "title": "Activer le réseau au démarrage",
+      "why": "NetworkManager gère le Wi-Fi du système installé. On l'active pour qu'il démarre tout seul.",
+      "expected": "Une ou plusieurs lignes **Created symlink …**.",
+      "trouble": [
+        "**Unit NetworkManager.service does not exist** : respecte les majuscules (Network et Manager), et vérifie que `networkmanager` était dans la commande pacstrap."
+      ]
+    },
+    "bootloader": {
+      "title": "Installer le chargeur de démarrage",
+      "why": "systemd-boot est le programme qui lance Arch à l'allumage. On l'installe, on règle son menu, puis on crée l'entrée Arch Linux qui démarre sur le sous-volume @.",
+      "installLabel": "Installer systemd-boot :",
+      "loaderLabel": "Régler le menu (3 secondes, entrée Arch par défaut) :",
+      "entryLabel": "Créer l'entrée Arch Linux (tape les lignes une par une) :",
+      "initramfsLabel": "Régénérer l'initramfs, pour qu'il prenne en compte le clavier AZERTY :",
+      "normalMessages": "Messages **normaux** ici : `bootctl install` affiche « Not booted with EFI or running in a container, skipping EFI variable modifications » (dans arch-chroot, il ne peut pas écrire dans le BIOS ; il copie quand même le chargeur à l'emplacement de secours que le ZenBook démarre tout seul), et des lignes rouges « security hole » qui disparaîtront au premier démarrage grâce à la correction fmask du fstab.",
+      "expected": "`mkinitcpio -P` se termine par **==> Image generation successful**.",
+      "trouble": [
+        "Dans `printf`, c'est **\\n** (AltGr + 8, puis n) et pas **/n**. Avec /n, le menu ne fonctionne pas : relance la commande correctement, elle remplace le fichier.",
+        "Pour l'entrée Arch Linux, tape les lignes une par une : après la première, le terminal affiche **>** et attend la suite jusqu'à **EOF**. C'est normal. Un seul espace suffit entre le mot-clé et sa valeur.",
+        "Le terminal affiche **>** ailleurs : un guillemet n'est pas refermé. **Ctrl + C**, puis retape la commande.",
+        "« Not booted with EFI » et « security hole » : normaux, voir l'encadré ci-dessus."
+      ]
+    },
+    "reboot-base": {
+      "title": "Redémarrer dans le nouveau système",
+      "why": "Le système de base est prêt. On sort d'arch-chroot, on démonte tout proprement et on redémarre sur le SSD.",
+      "exitLabel": "Sortir du nouveau système :",
+      "rebootLabel": "Redémarrer (retire la clé USB quand l'écran s'éteint) :",
+      "expected": "Un menu systemd-boot s'affiche 3 secondes, puis du texte défile et l'invite **{{host}} login:** apparaît.",
+      "trouble": [
+        "Le ZenBook ne trouve rien au démarrage : retourne dans le BIOS (**F2**) et place **Linux Boot Manager** en premier dans l'onglet **Boot**.",
+        "L'installateur de la clé redémarre : retire la clé USB et redémarre.",
+        "**target is busy** au démontage : tape `exit` encore une fois si l'invite est toujours [root@archiso /]#, puis recommence."
+      ]
+    },
+    "first-login": {
+      "title": "Première connexion et Wi-Fi",
+      "why": "Arch démarre en mode texte. On se connecte avec ton compte, puis on rebranche le Wi-Fi, cette fois avec NetworkManager.",
+      "login": "À l'invite **{{host}} login:**, tape **{{user}}**, Entrée, puis ton mot de passe (invisible). À partir d'ici l'invite se termine par **$** : tu es ton utilisateur, plus root.",
+      "wifiLabel": "Se connecter au Wi-Fi (le mot de passe est demandé) :",
+      "listLabel": "Voir les réseaux visibles :",
+      "expected": "**Device 'wlo1' successfully activated** : le Wi-Fi est connecté.",
+      "trouble": [
+        "La carte Wi-Fi s'appelle maintenant **wlo1**, plus **wlan0** : les commandes `iwctl` de la clé USB ne servent plus ici.",
+        "**No network with SSID … found** : vérifie le nom exact (majuscules comprises) avec la commande ci-dessous.",
+        "**Secrets were required, but not provided** : le mot de passe est faux, relance la commande.",
+        "**Login incorrect** : le nom d'utilisateur est en minuscules, et le clavier est bien en AZERTY ici."
+      ]
+    },
+    "clone": {
+      "title": "Télécharger les dotfiles",
+      "why": "Les dotfiles sont les fichiers de configuration de tout le bureau. On les télécharge avec git dans le dossier ~/dotfiles, leur place définitive.",
+      "neverMove": "**Ne déplace et ne renomme jamais ~/dotfiles** après l'installation : chaque fichier de ~/.config est un lien symbolique vers ce dossier. Le déplacer casserait toute la configuration.",
+      "expected": "**Cloning into '/home/{{user}}/dotfiles'...** puis quelques lignes de progression. Après `cd`, l'invite affiche **~/dotfiles**.",
+      "trouble": [
+        "Le **~** s'obtient avec **AltGr + 2, puis Espace**.",
+        "**destination path … already exists** : le dossier est déjà là, passe directement à `cd ~/dotfiles`.",
+        "**Could not resolve host: github.com** : le Wi-Fi n'est pas connecté (étape précédente)."
+      ]
+    },
+    "pre-install": {
+      "title": "Lancer pre-install.sh",
+      "why": "Ce premier script prépare le système avant l'installation du bureau. Il explique chaque étape et demande ton accord.",
+      "does": [
+        "**fstab** : retire les numéros subvolid=, sinon les retours en arrière avec snapper empêcheraient de démarrer.",
+        "**snapper + snap-pac** : un snapshot automatique avant et après chaque installation de paquets.",
+        "**zram** : de la mémoire d'échange compressée en RAM."
+      ],
+      "answers": "Chaque étape demande **[O/n]** : appuie sur **Entrée** pour accepter. Ton mot de passe est demandé pour sudo (il reste invisible).",
+      "findmntLabel": "Vérifier que le sous-volume des snapshots est monté :",
+      "expected": "Trois sections **== 1. fstab**, **== 2. snapper**, **== 3. zram ==** avec des ✓ verts, puis **Lance maintenant : ./install.sh puis ./post-install.sh**.",
+      "trouble": [
+        "**Lance ce script avec ton utilisateur, pas en root** : tu es connecté en root. Tape `exit`, puis connecte-toi avec {{user}}.",
+        "**/.snapshots n'est pas monté** : le montage de @snapshots manque. La commande ci-dessous doit afficher une ligne avec **subvol=/@snapshots** ; sinon, vérifie le fstab.",
+        "**Le dépôt est dans … et non ~/dotfiles** : le dépôt n'est pas au bon endroit. Reprends l'étape précédente.",
+        "Le script peut être relancé sans risque : chaque étape vérifie d'abord si elle est déjà faite."
+      ]
+    },
+    "install": {
+      "title": "Lancer install.sh",
+      "why": "Le script principal (venu de 43PR/dotfiles) installe Hyprland et tous les paquets, puis relie la configuration dans ~/.config. L'option --no-reboot l'empêche de redémarrer tout seul : on lance post-install.sh juste après.",
+      "does": [
+        "Installe yay (pour l'AUR) puis tous les paquets de packages.txt.",
+        "Relie chaque fichier de configuration de ~/dotfiles dans ~/.config.",
+        "Active les services (son, Bluetooth, batterie…) et passe le terminal en zsh."
+      ],
+      "duration": "Le mot de passe sudo est demandé **une seule fois**, puis tout se fait seul : compte **10 à 30 minutes**. Laisse le chargeur branché.",
+      "yayLabel": "Si yay n'a pas pu être installé, installe yay-bin à la main :",
+      "backLabel": "Puis relance le script :",
+      "expected": "Neuf étapes défilent avec des lignes **[DONE]**, puis un cadre récapitulatif. Grâce à --no-reboot, le ZenBook ne redémarre pas.",
+      "trouble": [
+        "**Could not add the Flathub remote** : peut être ignoré.",
+        "Le récapitulatif liste des échecs : relance `./install.sh --no-reboot`, il ne refait que ce qui manque.",
+        "**Could not build yay automatically; AUR packages will be skipped** : installe yay-bin à la main avec les commandes ci-dessous (déjà compilé, donc fiable), puis relance le script.",
+        "**Do not run this script as root** : connecte-toi avec {{user}}, pas root."
+      ]
+    },
+    "post-install": {
+      "title": "Lancer post-install.sh",
+      "why": "Le dernier script remet en place tout ce que install.sh ne fait pas : fonds d'écran, applications par défaut, trousseau de mots de passe et écran de connexion.",
+      "does": [
+        "Liens du shell, commandes `raccourcis`, `outils`, `maj` et dossier zsh.",
+        "Fonds d'écran, couleurs, applications par défaut (yazi, Firefox), veille automatique.",
+        "Trousseau déverrouillé à la connexion et écran de connexion greetd + tuigreet."
+      ],
+      "answers": "Les étapes système demandent **[O/n]** : appuie sur **Entrée** pour accepter.",
+      "expected": "Dix sections numérotées avec des ✓, puis **Terminé — à faire ensuite**.",
+      "trouble": [
+        "**theme.py apply a échoué (relance-le dans une session Hyprland)** : normal en mode texte. Une fois dans Hyprland, relance `./post-install.sh` dans ~/dotfiles : il ne refait que ce qui manque.",
+        "Le script peut être relancé sans risque : chaque étape vérifie d'abord si elle est déjà faite."
+      ]
+    },
+    "reboot-desktop": {
+      "title": "Redémarrer dans Hyprland",
+      "why": "Tout est installé. Au redémarrage, un écran de connexion lance directement le bureau Hyprland.",
+      "login": "Sur l'écran de connexion **tuigreet**, tape ton nom et ton mot de passe : Hyprland démarre. Ouvre un terminal avec **Super + T** (Super = touche Windows).",
+      "snapshotLabel": "Un snapshot du système qui fonctionne, pour pouvoir y revenir :",
+      "github": "Facultatif : si tu utilises GitHub, connecte-toi (GitHub.com, HTTPS, navigateur). Le jeton est rangé dans le trousseau.",
+      "ghLabel": "Connexion à GitHub :",
+      "next": "C'est terminé ! Passe à **Après l'installation** pour les raccourcis, les mises à jour et le retour en arrière. N'active pas les fonds d'écran animés : ils vident la batterie.",
+      "expected": "L'écran de connexion tuigreet (« ZenBook — Arch Linux »), puis le bureau Hyprland avec sa barre en haut.",
+      "trouble": [
+        "L'écran de connexion ne fonctionne pas : **Ctrl + Alt + F2** ouvre une console de secours ; connecte-toi et relance `./post-install.sh` dans ~/dotfiles.",
+        "Dans le terminal kitty, copier / coller = **Ctrl + Maj + C / Ctrl + Maj + V** (Ctrl + C seul interrompt la commande).",
+        "Le clavier n'est pas en AZERTY dans Hyprland : la configuration du dépôt est en `kb_layout = \"fr\"` ; vérifie que ~/dotfiles n'a pas été déplacé."
+      ]
+    },
+    "keybinds": {
+      "title": "Raccourcis clavier",
+      "why": "Hyprland se pilote surtout au clavier. Voici les raccourcis principaux ; Super est la touche Windows.",
+      "intro": "**Super + F1** affiche à tout moment la liste complète, avec une recherche.",
+      "main": {
+        "head": [
+          "Raccourci",
+          "Action"
+        ],
+        "rows": [
+          [
+            "Super + T",
+            "Terminal"
+          ],
+          [
+            "Super + D",
+            "Lanceur d'applications"
+          ],
+          [
+            "Super + E",
+            "Gestionnaire de fichiers (yazi)"
+          ],
+          [
+            "Super + B",
+            "Navigateur"
+          ],
+          [
+            "Super + Q",
+            "Fermer la fenêtre"
+          ],
+          [
+            "Super + F",
+            "Plein écran"
+          ],
+          [
+            "Super + Espace",
+            "Fenêtre flottante (bascule)"
+          ],
+          [
+            "Super + & é \" ' …",
+            "Aller à l'espace de travail 1, 2, 3, 4…"
+          ],
+          [
+            "Super + Maj + & é \" ' …",
+            "Envoyer la fenêtre sur un espace de travail"
+          ],
+          [
+            "Super + W",
+            "Choisir un fond d'écran"
+          ],
+          [
+            "Super + V",
+            "Historique du presse-papiers"
+          ],
+          [
+            "Super + L",
+            "Verrouiller l'écran"
+          ],
+          [
+            "Super + ²",
+            "Menu d'alimentation (veille, redémarrer, éteindre)"
+          ],
+          [
+            "Super + F1 / F2 / F3",
+            "Raccourcis / logiciels installés / guide de mise à jour"
+          ],
+          [
+            "Ctrl + Alt + F2",
+            "Console de secours en mode texte"
+          ]
+        ]
+      },
+      "kittyHeading": "Dans le terminal (kitty)",
+      "kitty": {
+        "head": [
+          "Raccourci",
+          "Action"
+        ],
+        "rows": [
+          [
+            "Ctrl + Maj + C",
+            "Copier"
+          ],
+          [
+            "Ctrl + Maj + V",
+            "Coller"
+          ],
+          [
+            "Ctrl + Maj + T",
+            "Nouvel onglet"
+          ],
+          [
+            "Ctrl + C",
+            "Interrompre la commande en cours (ne copie pas)"
+          ]
+        ]
+      },
+      "wlctl": "Dans **wlctl** (le Wi-Fi en terminal, ouvert depuis la barre), la touche **d** **supprime** le réseau enregistré sélectionné, mot de passe compris.",
+      "linkAll": "Tous les raccourcis (keybinds.md)"
+    },
+    "update": {
+      "title": "Mettre à jour Arch",
+      "why": "Arch se met à jour en continu. Une mise à jour par semaine environ, avec quelques précautions, suffit (guide aussi affiché par **Super + F3**).",
+      "whenHeading": "Quand ?",
+      "when": [
+        "**Environ une fois par semaine** (toutes les deux semaines, ça va aussi). Ne laisse pas passer plusieurs mois.",
+        "**Chargeur branché** : une coupure en pleine mise à jour est le pire cas.",
+        "**Du temps devant toi** : pas juste avant d'avoir besoin du PC."
+      ],
+      "beforeHeading": "1. Avant",
+      "before": [
+        "Enregistre ton travail et **ferme Firefox, VS Code, Discord**.",
+        "Les snapshots **pre** et **post** sont automatiques. Pour un repère avec un nom clair (facultatif) :"
+      ],
+      "snapshotLabel": "Snapshot manuel :",
+      "doHeading": "2. Mettre à jour",
+      "during": [
+        "`maj` montre d'abord les **nouvelles d'Arch** : lis-les en entier avant de répondre « O ».",
+        "Pendant la mise à jour, la réponse par défaut (en majuscule, **[Y/n]**) convient presque toujours. En cas de doute sur « Remove … ? » ou un conflit, réponds **n** et demande de l'aide.",
+        "**N'interromps jamais** une mise à jour (pas de Ctrl + C, pas d'extinction).",
+        "Le message « momoisay … not in AUR » est normal."
+      ],
+      "goldenRule": "**Règle d'or : jamais de mise à jour partielle.** Ne lance jamais `sudo pacman -Sy` seul, ni `sudo pacman -Sy paquet`. Mets toujours tout à jour d'abord, puis installe.",
+      "afterHeading": "3. Après",
+      "checkSnapshotsLabel": "Vérifier que les snapshots pre et post existent :",
+      "configErrorsLabel": "Après un redémarrage, vérifier la config Hyprland (rien ne doit s'afficher) :",
+      "pacnewLabel": "Fichiers .pacnew signalés par maj : les comparer (remplace file par le vrai nom) :",
+      "orphansLabel": "Paquets devenus inutiles : les lister, et ne les retirer que si la liste ne contient rien d'utile :",
+      "cache": "**Ne vide pas le cache des paquets** (`pacman -Scc`) : il garde les anciennes versions qui permettent de revenir en arrière. Redémarre si `maj` le demande.",
+      "linkGuide": "Le guide de mise à jour complet (updating.md)",
+      "expected": "",
+      "trouble": [
+        "Hyprland ne démarre plus : **Ctrl + Alt + F2**, connecte-toi, puis `journalctl -b -p err` affiche les erreurs du démarrage.",
+        "Pour revenir à l'état d'avant la mise à jour : page **Revenir en arrière**."
+      ]
+    },
+    "rollback": {
+      "title": "Revenir en arrière",
+      "why": "Trois niveaux de retour en arrière, du plus simple au plus lourd. Garde la clé USB Arch dans un tiroir.",
+      "levels": {
+        "head": [
+          "Situation",
+          "Solution"
+        ],
+        "rows": [
+          [
+            "Une modification de config casse l'affichage",
+            "Annuler avec git dans ~/dotfiles"
+          ],
+          [
+            "Une mise à jour pose problème, le PC démarre encore",
+            "Annuler la mise à jour avec snapper"
+          ],
+          [
+            "Le PC ne démarre plus",
+            "Restaurer un snapshot depuis la clé USB"
+          ]
+        ]
+      },
+      "configHeading": "1. Config cassée",
+      "logLabel": "Repérer le dernier commit qui fonctionnait :",
+      "revertLabel": "Annuler le dernier changement :",
+      "updateHeading": "2. Mise à jour ratée",
+      "listLabel": "Trouver la paire pre / post de la mise à jour (colonne « Pre # » de la ligne post) :",
+      "undoLabel": "Annuler les changements entre les deux (remplace 41 et 42 par les bons numéros), puis redémarrer :",
+      "kernel": "**Si le noyau (`linux`) faisait partie de la mise à jour** : /boot n'est pas dans les snapshots et garde le nouveau noyau. Avant de redémarrer, réinstalle l'ancien noyau depuis le cache (choisis l'avant-dernière version de la liste).",
+      "kernelLabel": "Remplace VERSION par la version choisie :",
+      "bootHeading": "3. Le PC ne démarre plus",
+      "bootIntro": "Démarre sur la clé USB (étape « Démarrer sur la clé USB »), puis remplace le système par un snapshot. Ici le snapshot n° 12 : choisis le tien.",
+      "moveLabel": "Mettre le système cassé de côté :",
+      "snapshotLabel": "Recréer @ à partir du snapshot (remplace 12 par ton numéro) :",
+      "bootKernel": "Si la panne venait d'une mise à jour du noyau, le noyau de /boot n'est pas dans le snapshot. Après la restauration, remonte tout comme à l'étape « Tout monter », puis `arch-chroot /mnt` et `pacman -S linux`.",
+      "expected": "",
+      "trouble": [
+        "**git revert** ouvre un éditeur pour le message : enregistre et quitte sans rien changer.",
+        "Tu ne sais pas quel snapshot choisir : `sudo snapper list` affiche la date et la description de chacun."
+      ]
+    },
+    "fork": {
+      "title": "Faire ta propre version (fork)",
+      "why": "Pour enregistrer tes propres modifications sur GitHub, travaille sur une copie du dépôt à ton nom (un fork), et clone-la à la place du dépôt d'origine à l'étape « Télécharger les dotfiles ».",
+      "items": [
+        "Depuis un autre PC, connecte-toi à GitHub et ouvre la page du dépôt zenbook-dotfiles.",
+        "Clique sur **Fork** : GitHub crée une copie à ton nom, qui garde le nom zenbook-dotfiles.",
+        "Indique ton pseudo GitHub dans **Personnaliser** ({{github}} pour l'instant).",
+        "À l'étape « Télécharger les dotfiles », utilise la commande ci-dessous à la place de la première. Le dossier local reste ~/dotfiles, quel que soit le nom du dépôt."
+      ],
+      "linkFork": "Forker zenbook-dotfiles sur GitHub",
+      "neverMove": "Même règle : **ne déplace et ne renomme jamais ~/dotfiles**.",
+      "identity": "L'étape 7 de `post-install.sh` règle l'identité git du dépôt (le nom et l'adresse qui signent tes commits) : vérifie qu'elle est bien la tienne avant ton premier commit.",
+      "expected": "**Cloning into '/home/{{user}}/dotfiles'...** avec l'adresse de ton fork.",
+      "trouble": [
+        "**Repository not found** : vérifie ton pseudo dans Personnaliser, et que le fork existe sur github.com."
+      ]
+    },
+    "claude-code": {
+      "title": "Personnaliser avec Claude Code",
+      "why": "Claude Code est un assistant qui modifie la configuration avec toi, dans ~/dotfiles. **C'est un outil payant, et l'installation n'en a pas besoin.** Firefox est déjà installé par install.sh : la connexion à Claude Code s'y ouvre.",
+      "intro": "Installe Claude Code, ouvre un nouveau terminal, vérifie la version, puis lance-le dans ~/dotfiles. La première fois, Firefox s'ouvre sur la page de connexion : connecte-toi et autorise l'accès.",
+      "installLabel": "Installer Claude Code :",
+      "versionLabel": "Dans un nouveau terminal, vérifier :",
+      "startLabel": "Lancer Claude Code :",
+      "memoryHeading": "Lui présenter la machine",
+      "memoryIntro": "Crée un fichier CLAUDE.md à la racine de ~/dotfiles, pour qu'il connaisse la machine à chaque session. Par exemple :",
+      "memory": [
+        "Contexte : ASUS ZenBook Flip 13 UX362FA, i7-8565U, Intel UHD 620, 8 Go de RAM, écran 1920x1080.",
+        "Arch Linux, btrfs + snapper, Hyprland + Quickshell (config Hyprland en Lua).",
+        "Clavier AZERTY (fr), langue française ; priorité à la batterie : pas de fonds d'écran animés.",
+        "Règles : ne jamais déplacer ~/dotfiles ; me demander avant toute commande sudo ; un commit git par modification."
+      ],
+      "requestsHeading": "Premières demandes possibles",
+      "requests": [
+        "Vérifier que le clavier est en AZERTY partout dans Hyprland.",
+        "Régler les gestes du pavé tactile (balayer à 3 doigts pour changer d'espace de travail).",
+        "Vérifier que les touches de luminosité et de volume du ZenBook fonctionnent.",
+        "Ajouter tes fonds d'écran dans ~/dotfiles/wallpapers."
+      ],
+      "permissions": "Garde les permissions par défaut : Claude Code te demande avant chaque commande, et c'est toi qui valides les `sudo`.",
+      "expected": "`claude --version` affiche un numéro de version ; `claude` ouvre l'assistant dans le terminal.",
+      "trouble": [
+        "**claude: command not found** : ouvre un **nouveau** terminal après l'installation.",
+        "La page de connexion ne s'ouvre pas : vérifie que Firefox se lance avec **Super + B**."
+      ]
+    }
+  },
+  "views": {
+    "glossary": {
+      "title": "Glossaire",
+      "fxWord": "LEXIQUE",
+      "intro": "Les mots du guide, expliqués simplement."
+    },
+    "credits": {
+      "title": "Crédits",
+      "fxWord": "MERCI",
+      "intro": "Ce guide s'appuie sur le travail des autres.",
+      "items": [
+        "[zenbook-dotfiles](https://github.com/Sac2Riz/zenbook-dotfiles) : la configuration installée par ce guide, et la source de ses commandes.",
+        "[43PR/dotfiles](https://github.com/43PR/dotfiles) : la base de cette configuration (licence MIT).",
+        "[cooxeo/waybar-config](https://github.com/cooxeo/waybar-config) : la configuration de la barre waybar.",
+        "[Le wiki d'Arch Linux](https://wiki.archlinux.org/) : la référence pour tout le reste.",
+        "Polices : Inter Tight, Space Mono, Bricolage Grotesque et Red Hat Mono (SIL Open Font License).",
+        "Ce site est publié sous licence MIT : [code source](https://github.com/Sac2Riz/zenbook-install-guide)."
+      ]
+    }
+  },
+  "glossary": {
+    "terminal": {
+      "term": "Terminal",
+      "definition": "Une fenêtre (ou tout l'écran, en mode texte) où l'on tape des commandes au clavier au lieu de cliquer.",
+      "match": [
+        "terminal"
+      ]
+    },
+    "command": {
+      "term": "Commande",
+      "definition": "Une ligne de texte qui demande quelque chose à l'ordinateur. On la tape puis on appuie sur Entrée.",
+      "match": [
+        "commande"
+      ]
+    },
+    "prompt": {
+      "term": "Invite",
+      "definition": "Le texte affiché au début de la ligne quand le terminal attend une commande, par exemple root@archiso ~ #. Il se termine par # pour root et par $ pour un utilisateur normal.",
+      "match": [
+        "invite"
+      ]
+    },
+    "root": {
+      "term": "root",
+      "definition": "Le compte administrateur de Linux : il a tous les droits, y compris celui de tout casser.",
+      "match": [
+        "root"
+      ]
+    },
+    "sudo": {
+      "term": "sudo",
+      "definition": "Placé devant une commande, il la lance avec les droits d'administrateur, après ton mot de passe.",
+      "match": [
+        "sudo"
+      ]
+    },
+    "package": {
+      "term": "Paquet",
+      "definition": "Un logiciel prêt à installer, avec ses fichiers et la liste de ce dont il dépend.",
+      "match": [
+        "paquets",
+        "paquet"
+      ]
+    },
+    "pacman": {
+      "term": "pacman",
+      "definition": "Le gestionnaire de paquets d'Arch : il installe, met à jour et supprime les logiciels.",
+      "match": [
+        "pacman"
+      ]
+    },
+    "aur": {
+      "term": "AUR",
+      "definition": "Arch User Repository : des paquets proposés par la communauté, en plus des paquets officiels.",
+      "match": [
+        "AUR"
+      ]
+    },
+    "yay": {
+      "term": "yay",
+      "definition": "Un outil qui installe les paquets de l'AUR aussi simplement que pacman.",
+      "match": [
+        "yay"
+      ]
+    },
+    "uefi": {
+      "term": "BIOS / UEFI",
+      "definition": "Le micrologiciel qui démarre le PC avant le système. UEFI est sa version moderne, utilisée par ce guide.",
+      "match": [
+        "UEFI",
+        "BIOS"
+      ]
+    },
+    "partition": {
+      "term": "Partition",
+      "definition": "Une partie d'un disque, utilisée comme un disque séparé (C: et D: sous Windows en sont deux).",
+      "match": [
+        "partitions",
+        "partition"
+      ]
+    },
+    "efi-partition": {
+      "term": "Partition EFI",
+      "definition": "La petite partition (1 Go ici) où l'UEFI cherche le chargeur de démarrage.",
+      "match": [
+        "partition de démarrage"
+      ]
+    },
+    "formatting": {
+      "term": "Formater",
+      "definition": "Préparer une partition à recevoir des fichiers, en effaçant ce qu'elle contenait.",
+      "match": [
+        "formater",
+        "formatage"
+      ]
+    },
+    "btrfs": {
+      "term": "btrfs",
+      "definition": "Un système de fichiers moderne qui sait compresser les données et prendre des snapshots.",
+      "match": [
+        "btrfs"
+      ]
+    },
+    "subvolume": {
+      "term": "Sous-volume",
+      "definition": "Un découpage d'une partition btrfs, qui se comporte comme un dossier qu'on peut monter et photographier séparément.",
+      "match": [
+        "sous-volumes",
+        "sous-volume"
+      ]
+    },
+    "mount": {
+      "term": "Monter",
+      "definition": "Brancher un disque ou un sous-volume sur un dossier, pour que son contenu y apparaisse.",
+      "match": [
+        "monter",
+        "monte"
+      ]
+    },
+    "fstab": {
+      "term": "fstab",
+      "definition": "Le fichier /etc/fstab : la liste de ce qu'il faut monter à chaque démarrage.",
+      "match": [
+        "fstab"
+      ]
+    },
+    "snapshot": {
+      "term": "Snapshot",
+      "definition": "Une photo instantanée du système à un moment donné, pour pouvoir y revenir en cas de problème.",
+      "match": [
+        "snapshots",
+        "snapshot"
+      ]
+    },
+    "snapper": {
+      "term": "snapper",
+      "definition": "L'outil qui crée, liste et restaure les snapshots btrfs. Avec snap-pac, il en prend avant et après chaque installation de paquets.",
+      "match": [
+        "snapper"
+      ]
+    },
+    "chroot": {
+      "term": "chroot",
+      "definition": "Entrer dans un système installé sur le disque depuis la clé USB, comme s'il avait démarré (arch-chroot).",
+      "match": [
+        "arch-chroot"
+      ]
+    },
+    "kernel": {
+      "term": "Noyau",
+      "definition": "Le cœur de Linux, qui fait le lien entre les logiciels et le matériel (paquet linux).",
+      "match": [
+        "noyau"
+      ]
+    },
+    "initramfs": {
+      "term": "initramfs",
+      "definition": "Un petit système chargé juste avant le vrai, qui prépare le démarrage (pilotes, clavier).",
+      "match": [
+        "initramfs"
+      ]
+    },
+    "bootloader": {
+      "term": "Chargeur de démarrage",
+      "definition": "Le programme lancé par l'UEFI, qui démarre Linux. Ici : systemd-boot.",
+      "match": [
+        "chargeur de démarrage"
+      ]
+    },
+    "wifi-interface": {
+      "term": "Carte Wi-Fi (wlan0 / wlo1)",
+      "definition": "Le nom que Linux donne à la carte Wi-Fi : wlan0 sur la clé USB, wlo1 une fois Arch installé.",
+      "match": [
+        "carte Wi-Fi"
+      ]
+    },
+    "networkmanager": {
+      "term": "NetworkManager",
+      "definition": "Le service qui gère le Wi-Fi du système installé (commande nmcli).",
+      "match": [
+        "NetworkManager"
+      ]
+    },
+    "zram": {
+      "term": "zram",
+      "definition": "De la mémoire d'échange compressée dans la RAM : le PC tient mieux la charge sans user le SSD.",
+      "match": [
+        "zram"
+      ]
+    },
+    "dotfiles": {
+      "term": "Dotfiles",
+      "definition": "Les fichiers de configuration d'un système (souvent cachés, leur nom commence par un point), rangés dans un dépôt git.",
+      "match": [
+        "dotfiles"
+      ]
+    },
+    "symlink": {
+      "term": "Lien symbolique",
+      "definition": "Un raccourci vers un fichier ou un dossier. Les fichiers de ~/.config sont des liens vers ~/dotfiles : déplacer ~/dotfiles les casse.",
+      "match": [
+        "lien symbolique"
+      ]
+    },
+    "git": {
+      "term": "git, dépôt, fork, cloner",
+      "definition": "git suit l'historique des fichiers. Un dépôt est un projet suivi par git ; cloner, c'est le télécharger ; un fork est ta copie personnelle d'un dépôt sur GitHub.",
+      "match": [
+        "git",
+        "fork",
+        "dépôt"
+      ]
+    },
+    "wayland": {
+      "term": "Wayland",
+      "definition": "La technologie moderne d'affichage graphique de Linux, qui remplace X11.",
+      "match": [
+        "Wayland"
+      ]
+    },
+    "hyprland": {
+      "term": "Hyprland",
+      "definition": "Le gestionnaire de fenêtres pour Wayland qui forme le bureau : il range les fenêtres en mosaïque et se pilote au clavier.",
+      "match": [
+        "Hyprland"
+      ]
+    },
+    "quickshell": {
+      "term": "Quickshell",
+      "definition": "L'outil qui dessine le lanceur, les notifications, l'écran de verrouillage et les réglages du bureau.",
+      "match": [
+        "Quickshell"
+      ]
+    },
+    "kitty": {
+      "term": "kitty",
+      "definition": "Le terminal du bureau (Super + T). Copier / coller : Ctrl + Maj + C / V.",
+      "match": [
+        "kitty"
+      ]
+    }
+  },
+  "fx": {
+    "truchetCaption": "Pavage de Truchet, d’après 10 PRINT. Survole-le ou touche-le : l’onde part de ton doigt.",
+    "fieldCaption": "Champ de vecteurs : les barres s’orientent vers le curseur.",
+    "fig": "Fig."
+  }
+}

@@ -1,0 +1,116 @@
+/* « Essaim » — after the 10-essaim design: fir green, cream, vermilion and sage, Bricolage
+   Grotesque titles over Red Hat Mono text, particle-character titles, pill navigation. */
+[data-theme="essaim"] {
+  color-scheme: dark;
+  --bg: #10281f;
+  --bg-2: #163628;
+  --fg: #f1e7d0;
+  --muted: #9fbfa8;
+  --accent: #ff5a36;
+  --accent-text: #ff7a5c;      /* lighter vermilion for small text, also on #163628 */
+  --link: #f1e7d0;
+  --rule: rgba(241, 231, 208, .16);
+  --rule-strong: rgba(241, 231, 208, .42);
+  --rule-w: 1px;
+  --header-bg: rgba(16, 40, 31, .86);
+  --hover-bg: #163628;
+  --current-bg: #f1e7d0;
+  --current-fg: #10281f;
+  --track: rgba(241, 231, 208, .16);
+  --focus: #ff5a36;
+  --inline-code-bg: rgba(241, 231, 208, .1);
+  --code-bg: #163628;
+  --code-fg: #f1e7d0;
+  --code-muted: #9fbfa8;
+  --code-wrap: #ff5a36;
+  --code-border: 1px solid rgba(241, 231, 208, .16);
+  --ph-bg: rgba(255, 90, 54, .2);
+  --ph-fg: #fff;
+  --ph-line: #ff5a36;
+  --ph-prose-bg: rgba(255, 90, 54, .2);
+  --copy-bg: #10281f;
+  --copy-fg: #f1e7d0;
+  --copy-border: rgba(241, 231, 208, .42);
+  --copy-hover: #1d4434;
+  --callout-bg: transparent;
+  --callout-border-w: 1px;
+  --danger-bg: #163628;
+  --danger-fg: #f1e7d0;
+  --danger-border: #ff5a36;
+  --danger-border-w: 2px;
+  --danger-code-bg: rgba(0, 0, 0, .28);
+  --danger-text: #ff7a5c;
+  --caution-border: #ff5a36;
+  --caution-text: #ff7a5c;
+  --note-text: #9fbfa8;
+  --ok: #9fbfa8;
+  --ok-text: #9fbfa8;
+  --ok-bg: #9fbfa8;
+  --ok-fg: #10281f;
+  --done-bg: #163628;
+  --primary-bg: #f1e7d0;
+  --primary-fg: #10281f;
+  --primary-hover: #ff5a36;
+  --input-bg: #0b1d16;
+  --backdrop: rgba(5, 15, 11, .72);
+  --font-text: "Red Hat Mono", ui-monospace, monospace;
+  --font-mono: "Red Hat Mono", ui-monospace, monospace;
+  --font-title: "Bricolage Grotesque", "Arial Black", sans-serif;
+  --title-weight: 800;
+  --title-tracking: -.03em;
+  --radius-sm: 10px;
+  --radius-btn: 30px;
+  --fx-hot: #ff5a36;
+  --fx-edge: #f1e7d0;
+  --fx-fill: #9fbfa8;
+}
+
+[data-theme="essaim"] body { font-size: 16px; line-height: 1.7; }
+[data-theme="essaim"] a { text-decoration-color: var(--accent); }
+[data-theme="essaim"] .site-header { backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); border-bottom: 1px solid var(--rule); }
+[data-theme="essaim"] .brand__mark { background: var(--accent); border-radius: 50%; }
+[data-theme="essaim"] .brand__name { font-weight: 800; }
+[data-theme="essaim"] .header-tools { border: 1px solid var(--rule); border-radius: 40px; padding: 3px; background: rgba(16, 40, 31, .6); }
+[data-theme="essaim"] .icon-btn:hover { background: var(--accent); color: var(--bg); }
+[data-theme="essaim"] .menu-btn { border: 1px solid var(--rule); }
+[data-theme="essaim"] .callout--danger .callout__title { color: var(--accent-text); }
+[data-theme="essaim"] .toc__part-title { color: var(--muted); }
+[data-theme="essaim"] .toc__num { color: var(--accent-text); font-weight: 600; }
+[data-theme="essaim"] .toc__link[aria-current="page"] .toc__num { color: var(--bg); }
+[data-theme="essaim"] .toc__link { transition: background .3s, padding .3s; }
+[data-theme="essaim"] .toc__link:hover { padding-left: 14px; }
+[data-theme="essaim"] .table thead th { color: var(--muted); }
+[data-theme="essaim"] .list--check li::before { border-radius: 4px; border-color: var(--accent); }
+
+/* ---- view header: particle number / word, then the real title */
+[data-theme="essaim"] .view-head--essaim { padding-top: clamp(16px, 4vh, 48px); }
+[data-theme="essaim"] .fx-title { height: clamp(120px, 15vw, 210px); }
+[data-theme="essaim"] .view-head__text { padding: 18px 0 8px; border-top: 1px solid var(--rule); margin-top: 12px; }
+[data-theme="essaim"] .view-head__kicker { color: var(--muted); letter-spacing: .05em; }
+[data-theme="essaim"] .view-head__title { font-size: clamp(30px, 5vw, 64px); line-height: 1; }
+[data-theme="essaim"] .view-head__lead { font-size: clamp(17px, 1.7vw, 21px); font-weight: 400; line-height: 1.5; }
+
+/* ---- home hero */
+[data-theme="essaim"] .hero--essaim { padding: clamp(16px, 5vh, 56px) 0 8px; }
+[data-theme="essaim"] .fx-title--hero { height: min(52vh, 40vw); min-height: 120px; }
+[data-theme="essaim"] .hero__grid { display: grid; gap: 14px; border-top: 1px solid var(--rule); padding-top: 18px; margin-top: 20px; }
+[data-theme="essaim"] .hero__kicker { color: var(--muted); font-size: 13px; letter-spacing: .05em; }
+[data-theme="essaim"] .hero__title { font-size: clamp(30px, 4.4vw, 60px); line-height: 1; }
+[data-theme="essaim"] .hero__lead { font-size: clamp(17px, 1.8vw, 22px); line-height: 1.5; max-width: 40em; }
+@media (min-width: 900px) {
+  [data-theme="essaim"] .hero__grid { grid-template-columns: repeat(12, 1fr); column-gap: 24px; }
+  [data-theme="essaim"] .hero__kicker { grid-column: 1 / 13; }
+  [data-theme="essaim"] .hero__title { grid-column: 1 / 7; }
+  [data-theme="essaim"] .hero__lead { grid-column: 7 / 13; align-self: end; }
+}
+
+/* ---- home summary: « travaux » list */
+[data-theme="essaim"] .summary { border-top: 1px solid var(--rule); }
+[data-theme="essaim"] .summary__link { padding: 20px 4px; transition: background .3s, padding .3s; border-radius: 0; }
+[data-theme="essaim"] .summary__link:hover { background: var(--bg-2); padding-left: 14px; }
+[data-theme="essaim"] .summary__label { font-family: var(--font-mono); font-weight: 600; font-size: 18px; color: var(--accent-text); }
+[data-theme="essaim"] .summary__title { font-family: var(--font-text); font-size: clamp(20px, 2.4vw, 30px); font-weight: 600; letter-spacing: -.02em; }
+[data-theme="essaim"] .summary__intro { color: var(--muted); }
+
+[data-theme="essaim"] .trouble summary:hover { background: var(--bg-2); }
+[data-theme="essaim"] .glossary dt { font-size: 24px; }
