@@ -309,7 +309,19 @@ for (const width of [375, 1440]) {
         links: [...document.querySelectorAll('a[href^="http"]')].map(a => a.href),
         steps: document.querySelectorAll('main .xstep').length,
         checks: document.querySelectorAll('main .xstep__check').length,
+        scramble: document.querySelectorAll('#toc-column [data-scramble]').length,
       })`);
+      if (theme === 'essaim' && width === 1440) {
+        // hover a section link: its text must scramble, then settle back
+        const before = await evaluate(`document.querySelector('#toc-column [data-scramble]').textContent`);
+        await evaluate(`document.querySelector('#toc-column .toc__link').dispatchEvent(new PointerEvent('pointerenter')); true`);
+        await sleep(120);
+        const during = await evaluate(`document.querySelector('#toc-column [data-scramble]').textContent`);
+        await sleep(800);
+        const after = await evaluate(`document.querySelector('#toc-column [data-scramble]').textContent`);
+        if (r.scramble > 0 && during !== before && after === before) pass(`${ctx}: ${r.scramble} side links scramble on hover`);
+        else problem(`${ctx}: side links do not scramble (${r.scramble}, ${JSON.stringify([before, during, after])})`);
+      }
       if (r.h1 !== 1) problem(`${ctx}: ${r.h1} h1 elements`);
       if (r.keys.length) problem(`${ctx}: raw i18n keys shown: ${r.keys.slice(0, 3).join(', ')}`);
       r.links.forEach(l => externalLinks.add(l));
@@ -346,12 +358,9 @@ const xBad = xExpected.map((c, i) => (xGot[i] === c ? null : i)).filter(i => i !
 if (xGot.length === xExpected.length && !xBad.length) pass(`express: ${xGot.length} Copy buttons copy the exact guide.json command (raw, no ↪)`);
 else problem(`express copy mismatch: ${xGot.length} copied, ${xExpected.length} expected, first bad #${xBad[0]}: ${JSON.stringify(xGot[xBad[0]])}`);
 
-// Details links point to existing routes of the full guide.
-const details = await evaluate(`[...document.querySelectorAll('main .xdetails')].map(a => a.getAttribute('href'))`);
-const badDetails = details.filter(h => { const m = /^\.\.\/#\/(step|after|extra)\/([\w-]+)$/.exec(h); return !m || !guide.pages[m[2]]; });
-if (!badDetails.length) pass(`express: ${details.length} « Détails » links point to existing full-guide steps`); else problem(`express: bad details links ${badDetails.join(', ')}`);
-const fullLink = await evaluate(`!!document.querySelector('main a[href="../"]')`);
-if (fullLink) pass('express: link to the full version at the top'); else problem('express: no link to the full version');
+// No link back to the full version and no Details links (removed on request).
+const backLinks = await evaluate(`[...document.querySelectorAll('a')].filter(a => a.getAttribute('href').startsWith('../')).length`);
+if (!backLinks) pass('express: no link to the full version'); else problem(`express: ${backLinks} links to the full version`);
 
 // Separate progress.
 await evaluate(`localStorage.setItem('zig.progress.v1', '[]'); document.querySelector('main .xstep__check').click(); true`);

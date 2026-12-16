@@ -100,7 +100,8 @@ tools/browser-check.mjs headless Edge/Chrome: every route × theme × language �
 A short one-page version at `express/` (http://localhost:8000/express/), in the tone and length
 of sources/guide-base.md: one sentence per section, then steps « **Title.** one short
 sentence » with their commands, a « Check: … » line only when useful, normal messages in
-one line, critical warnings in one bold line, and a « Details » link to the full step.
+one line, critical warnings in one bold line. No link to the full guide (removed on the
+author's request); the full guide links to the express version.
 
 - **No command in `data/express.json`**: a step names a page of `data/guide.json` and
   optionally the indexes of its command blocks (`cmds`, `verify`). A missing command is

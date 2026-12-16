@@ -1148,12 +1148,9 @@
     "brandSub": "version express",
     "kicker": "ASUS ZenBook Flip 13 · UX362FA · clavier AZERTY",
     "title": "Arch + Hyprland, version express",
-    "lead": "Toutes les commandes, sans les explications. Si tu bloques, **Détails** ouvre l'étape complète.",
+    "lead": "Toutes les commandes, sans les explications.",
     "fxWord": "EXPRESS",
-    "fullLink": "Version complète",
     "toc": "Sur cette page",
-    "details": "Détails",
-    "detailsAria": "Détails : {title} (version complète)",
     "doneAria": "Étape faite : {title}",
     "pitfallsTitle": "Touches et pièges",
     "pitfalls": {
@@ -1162,34 +1159,6 @@
         "Comment"
       ],
       "rows": [
-        [
-          "`/`",
-          "Maj + :"
-        ],
-        [
-          "`.`",
-          "Maj + ;"
-        ],
-        [
-          "`\\`",
-          "AltGr + 8"
-        ],
-        [
-          "`|`",
-          "AltGr + 6"
-        ],
-        [
-          "`~`",
-          "AltGr + 2, puis Espace"
-        ],
-        [
-          "Le terminal affiche `>`",
-          "Ctrl + C, puis retape la commande"
-        ],
-        [
-          "Commande sur 2 lignes (↪)",
-          "Tape-la sur une seule ligne"
-        ],
         [
           "Carte Wi-Fi",
           "`wlan0` sur la clé, `wlo1` une fois Arch installé"
@@ -1211,14 +1180,17 @@
       },
       "dotfiles": {
         "label": "2",
-        "title": "Dotfiles et après"
+        "title": "Les dotfiles"
+      },
+      "after": {
+        "label": "3",
+        "title": "Après l'installation"
       }
     },
     "sections": {
       "before": {
         "title": "Avant de commencer",
         "items": [
-          "**Sauvegarde** C: et D: : tout le SSD sera effacé. Prévois une clé USB de 2 Go, le chargeur et le mot de passe Wi-Fi.",
           "**Clé USB** : télécharge l'ISO sur [archlinux.org](https://archlinux.org/download/), écris-la avec [Rufus](https://rufus.ie/) en **mode DD**.",
           "**BIOS** (F2) : *Secure Boot* et *Fast Boot* sur *Disabled*, puis F10. Démarre sur la clé : **Échap**, ligne *UEFI*."
         ]
@@ -1429,8 +1401,7 @@
       },
       "rollback-undo": {
         "title": "Annuler une mise à jour.",
-        "text": "Dans la liste, repère les numéros avant / après, et remplace `41..42` par les tiens.",
-        "note": "Le PC ne démarre plus : **Détails**, restauration depuis la clé USB."
+        "text": "Dans la liste, repère les numéros avant / après, et remplace `41..42` par les tiens."
       }
     }
   }

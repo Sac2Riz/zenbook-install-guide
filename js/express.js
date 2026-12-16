@@ -13,11 +13,10 @@ import {
   table, commandBlock, progressPanel, updateHeaderProgress,
 } from './ui.js';
 
-const KIND_PATH = { step: 'step', after: 'after', extra: 'extra' };
-
 let guide;
 let express;
 let unmountFx = () => {};
+let unmountSide = [];
 
 const stepId = step => step.id || step.page;
 
@@ -62,11 +61,6 @@ function render(keepScroll) {
 
 /* ------------------------------------------------------------------ side column and drawer */
 
-function detailsHref(pageId) {
-  const part = guide.parts.find(p => p.pages.includes(pageId));
-  return `../#/${KIND_PATH[part.kind]}/${pageId}`;
-}
-
 function sectionNav() {
   return el('nav', { class: 'toc xtoc', 'aria-label': t('express.toc') },
     el('ol', { class: 'toc__list' }, express.parts.map(part => el('li', { class: 'toc__part' },
@@ -75,8 +69,11 @@ function sectionNav() {
       el('ol', { class: 'toc__steps' }, part.sections.map(section => {
         const ids = section.steps.map(stepId);
         const complete = !section.ref && ids.length > 0 && ids.every(id => progress.isDone(id));
+        const label = t(`express.sections.${section.id}.title`);
         return el('li', null, el('a', { class: `toc__link${complete ? ' is-done' : ''}`, href: `#x-${section.id}` },
-          el('span', { class: 'toc__label' }, t(`express.sections.${section.id}.title`))));
+          el('span', { class: 'toc__label' },
+            el('span', { 'aria-hidden': 'true', dataset: { scramble: '' } }, label),
+            el('span', { class: 'visually-hidden' }, label))));
       }))))));
 }
 
@@ -87,9 +84,9 @@ function pitfalls(extraClass) {
 }
 
 function renderSide() {
+  unmountSide.forEach(fn => fn());
   const make = () => [
     progressPanel(progress, () => render(true)),
-    el('p', { class: 'xside__full' }, el('a', { href: '../' }, t('express.fullLink'))),
     sectionNav(),
     pitfalls('xpitfalls--side'),
   ];
@@ -97,13 +94,13 @@ function renderSide() {
   const drawer = $('toc-drawer-body');
   drawer.replaceChildren(...make());
   drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => $('toc-drawer').close()));
+  unmountSide = theme() === 'essaim' ? [fxEssaim.mount($('toc-column')), fxEssaim.mount(drawer)] : [];
 }
 
 function renderFooter() {
   $('site-footer').replaceChildren(
     el('p', null, t('ui.footer')),
     el('p', { class: 'site-footer__links' },
-      el('a', { href: '../' }, t('express.fullLink')),
       externalLink(guide.repo, t('ui.footerDotfiles'))));
 }
 
@@ -113,8 +110,7 @@ function head() {
   const text = el('div', { class: 'xhead__text' },
     el('p', { class: 'xhead__kicker' }, t('express.kicker')),
     el('h1', { class: 'xhead__title', tabindex: '-1' }, t('express.title')),
-    el('p', { class: 'xhead__lead' }, rich(t('express.lead'))),
-    el('p', { class: 'xhead__actions' }, el('a', { class: 'btn', href: '../' }, t('express.fullLink'))));
+    el('p', { class: 'xhead__lead' }, rich(t('express.lead'))));
   if (theme() === 'essaim') {
     return el('header', { class: 'xhead xhead--essaim' },
       el('canvas', { class: 'fx-title xhead__fx', 'aria-hidden': 'true', dataset: { fx: 'title', text: t('express.fxWord') } }),
@@ -124,10 +120,6 @@ function head() {
     el('pre', { class: 'fx-field xhead__fx', 'aria-hidden': 'true', dataset: { fx: 'field' } }),
     text,
     el('pre', { class: 'fx-rule', 'aria-hidden': 'true', dataset: { fx: 'rule', seed: '7', lines: '1' } }));
-}
-
-function detailsLink(pageId, title) {
-  return el('a', { class: 'xdetails', href: detailsHref(pageId), 'aria-label': t('express.detailsAria', { title }) }, t('express.details'));
 }
 
 function stepView(step, counted) {
@@ -155,8 +147,7 @@ function stepView(step, counted) {
   return el('li', { class: `xstep${counted ? '' : ' xstep--ref'}`, id: `x-step-${id}` },
     el('div', { class: 'xstep__head' },
       check,
-      el('p', { class: 'xstep__text' }, label, text ? [' ', rich(text)] : null),
-      detailsLink(step.page, title)),
+      el('p', { class: 'xstep__text' }, label, text ? [' ', rich(text)] : null)),
     warn ? el('p', { class: 'xwarn xwarn--step' }, el('strong', null, rich(warn))) : null,
     cmds.map(b => commandBlock(b, page.prompt, { label: false })),
     verify ? el('p', { class: 'xstep__verify' }, rich(verify)) : null,
@@ -174,7 +165,6 @@ function sectionView(section, number) {
     section.warn ? el('p', { class: 'xwarn' }, el('strong', null, rich(t(`${key}.warn`)))) : null,
     section.list ? el('ul', { class: 'list xsec__list' }, get(`${key}.items`).map(item => el('li', null, rich(item)))) : null,
     section.table ? table(get(section.table), 'table--compact') : null,
-    section.details ? el('p', { class: 'xsec__details' }, detailsLink(section.details, t(`${key}.title`))) : null,
     section.steps.length ? el('ol', { class: 'xsteps' }, section.steps.map(step => stepView(step, !section.ref))) : null);
 }
 

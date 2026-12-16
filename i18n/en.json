@@ -1148,12 +1148,9 @@
     "brandSub": "express version",
     "kicker": "ASUS ZenBook Flip 13 · UX362FA · AZERTY keyboard",
     "title": "Arch + Hyprland, express version",
-    "lead": "Every command, without the explanations. If you get stuck, **Details** opens the full step.",
+    "lead": "Every command, without the explanations.",
     "fxWord": "EXPRESS",
-    "fullLink": "Full version",
     "toc": "On this page",
-    "details": "Details",
-    "detailsAria": "Details: {title} (full version)",
     "doneAria": "Step done: {title}",
     "pitfallsTitle": "Keys and pitfalls",
     "pitfalls": {
@@ -1162,34 +1159,6 @@
         "How"
       ],
       "rows": [
-        [
-          "`/`",
-          "Shift + :"
-        ],
-        [
-          "`.`",
-          "Shift + ;"
-        ],
-        [
-          "`\\`",
-          "AltGr + 8"
-        ],
-        [
-          "`|`",
-          "AltGr + 6"
-        ],
-        [
-          "`~`",
-          "AltGr + 2, then Space"
-        ],
-        [
-          "The terminal shows `>`",
-          "Ctrl + C, then type the command again"
-        ],
-        [
-          "Command on 2 lines (↪)",
-          "Type it on a single line"
-        ],
         [
           "Wi-Fi card",
           "`wlan0` on the USB stick, `wlo1` once Arch is installed"
@@ -1211,14 +1180,17 @@
       },
       "dotfiles": {
         "label": "2",
-        "title": "Dotfiles and after"
+        "title": "The dotfiles"
+      },
+      "after": {
+        "label": "3",
+        "title": "After the installation"
       }
     },
     "sections": {
       "before": {
         "title": "Before you start",
         "items": [
-          "**Back up** C: and D:: the whole SSD will be erased. Have a 2 GB USB stick, the charger and the Wi-Fi password ready.",
           "**USB stick**: download the ISO from [archlinux.org](https://archlinux.org/download/), write it with [Rufus](https://rufus.ie/) in **DD mode**.",
           "**BIOS** (F2): *Secure Boot* and *Fast Boot* to *Disabled*, then F10. Boot from the stick: **Esc**, *UEFI* line."
         ]
@@ -1429,8 +1401,7 @@
       },
       "rollback-undo": {
         "title": "Undo an update.",
-        "text": "In the list, find the before / after numbers, and replace `41..42` with yours.",
-        "note": "The PC no longer starts: **Details**, restore from the USB stick."
+        "text": "In the list, find the before / after numbers, and replace `41..42` with yours."
       }
     }
   }
