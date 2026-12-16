@@ -1142,14 +1142,12 @@
   "express": {
     "link": "Express version",
     "meta": {
-      "title": "Arch + Hyprland on the ZenBook Flip 13 — express version",
-      "description": "Every command to install Arch Linux and Hyprland on the ZenBook Flip 13, without the explanations."
+      "title": "Arch + Hyprland on the ZenBook Flip 13",
+      "description": "The commands to install Arch Linux and Hyprland on the ZenBook Flip 13."
     },
-    "brandSub": "express version",
     "kicker": "ASUS ZenBook Flip 13 · UX362FA · AZERTY keyboard",
-    "title": "Arch + Hyprland, express version",
-    "lead": "Every command, without the explanations.",
-    "fxWord": "EXPRESS",
+    "title": "Arch + Hyprland",
+    "fxWord": "ZENBOOK",
     "toc": "On this page",
     "toTop": "Back to top",
     "pitfallsTitle": "Keys and pitfalls",

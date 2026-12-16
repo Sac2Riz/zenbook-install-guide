@@ -329,7 +329,6 @@ canvas.fx-title { display: block; width: 100%; touch-action: pan-y; cursor: cros
 .xhead__text { border-top: var(--rule-w) solid var(--rule-strong); padding-top: 14px; }
 .xhead__kicker { font-family: var(--font-mono); font-size: 13px; color: var(--muted); }
 .xhead__title { font-size: clamp(28px, 4.6vw, 46px); margin-top: 6px; }
-.xhead__lead { margin-top: 8px; font-size: 17px; }
 .xhead .fx-rule { margin-top: 14px; }
 
 .xpitfalls__title { font-family: var(--font-mono); font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 6px; }

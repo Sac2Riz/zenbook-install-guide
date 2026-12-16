@@ -100,8 +100,7 @@ function renderFooter() {
 function head() {
   const text = el('div', { class: 'xhead__text' },
     el('p', { class: 'xhead__kicker' }, t('express.kicker')),
-    el('h1', { class: 'xhead__title', tabindex: '-1' }, t('express.title')),
-    el('p', { class: 'xhead__lead' }, rich(t('express.lead'))));
+    el('h1', { class: 'xhead__title', tabindex: '-1' }, t('express.title')));
   if (theme() === 'essaim') {
     return el('header', { class: 'xhead xhead--essaim' },
       el('canvas', { class: 'fx-title xhead__fx', 'aria-hidden': 'true', dataset: { fx: 'title', text: t('express.fxWord') } }),
