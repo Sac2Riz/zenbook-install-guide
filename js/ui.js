@@ -26,8 +26,9 @@ export function renderHeaderLabels() {
 // onChange runs after the theme or the language has changed.
 export function wireHeader({ onChange, onPersonalSaved }) {
   $('btn-menu').addEventListener('click', () => openDialog($('toc-drawer'), $('btn-menu')));
-  $('btn-keyboard').addEventListener('click', () => openDialog($('dlg-keyboard')));
-  $('btn-personal').addEventListener('click', () => { renderPersonalDialog(onPersonalSaved); openDialog($('dlg-personal')); });
+  // The express version has no Keyboard or Personalise button.
+  $('btn-keyboard')?.addEventListener('click', () => openDialog($('dlg-keyboard')));
+  $('btn-personal')?.addEventListener('click', () => { renderPersonalDialog(onPersonalSaved); openDialog($('dlg-personal')); });
   $('btn-theme').addEventListener('click', () => {
     const next = theme() === 'trame' ? 'essaim' : 'trame';
     document.documentElement.dataset.theme = next;

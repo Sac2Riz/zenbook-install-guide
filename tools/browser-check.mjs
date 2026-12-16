@@ -363,6 +363,10 @@ else problem(`express copy mismatch: ${xGot.length} copied, ${xExpected.length} 
 const backLinks = await evaluate(`[...document.querySelectorAll('a')].filter(a => a.getAttribute('href').startsWith('../')).length`);
 if (!backLinks) pass('express: no link to the full version'); else problem(`express: ${backLinks} links to the full version`);
 
+// Header: no Keyboard or Personalise button (nor their dialogs) in the express version.
+const noTools = await evaluate(`!document.getElementById('btn-keyboard') && !document.getElementById('btn-personal') && !document.getElementById('dlg-keyboard') && !document.getElementById('dlg-personal')`);
+if (noTools) pass('express: no Keyboard / Personalise button or dialog'); else problem('express: Keyboard or Personalise still present');
+
 // Back-to-top button: hidden at the top, shown after scrolling, brings the reader back up.
 const topHidden = await evaluate(`document.getElementById('btn-top').hidden`);
 await evaluate(`window.scrollTo(0, document.body.scrollHeight); true`);

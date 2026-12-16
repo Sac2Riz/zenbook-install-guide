@@ -1170,6 +1170,10 @@
         [
           "Copy / paste in kitty",
           "Ctrl + Shift + C / Ctrl + Shift + V"
+        ],
+        [
+          "The terminal shows `>`",
+          "Instead of the usual prompt: it is waiting for the end of a command (an unclosed quote). **Ctrl + C** cancels it."
         ]
       ]
     },
@@ -1306,7 +1310,7 @@
       },
       "wifi-live": {
         "title": "Wi-Fi and clock.",
-        "text": "Your network: {{wifi}} (change it in **Personalise**). The password is asked.",
+        "text": "Replace {{wifi}} with your network name. The password is asked.",
         "verify": "Check: `timedatectl` shows *System clock synchronized: yes*."
       },
       "find-disk": {

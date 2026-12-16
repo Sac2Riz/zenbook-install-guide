@@ -368,9 +368,13 @@ Model of tone and length: `sources/guide-base.md`.
   link to the full guide (no « Details », no « Full version »).
 - **Critical warnings** stay visible, one bold line: whole disk erased, sgdisk and mkfs
   destructive, never move ~/dotfiles, no partial update.
-- **Keys and pitfalls** table, three rows only: Wi-Fi card (wlan0 / wlo1), Rufus DD mode,
-  copy / paste in kitty (Ctrl + Shift + C / V). The AZERTY keys stay in the « Keyboard »
-  dialog of the header. Desktop: in the fixed left column; phone: at the top of the page.
+- **Keys and pitfalls** table, four rows: Wi-Fi card (wlan0 / wlo1), Rufus DD mode, copy /
+  paste in kitty (Ctrl + Shift + C / V), and the terminal showing `>` (unclosed quote,
+  Ctrl + C). Desktop: in the fixed left column; phone: at the top of the page.
+- **Header**: menu (phone), brand, theme and language buttons only. No « Keyboard » and no
+  « Personalise » button or dialog: commands show the generic values (`user`, `zenbook`,
+  `MyWiFi`, or the values saved in the full guide), and the Wi-Fi step says to replace the
+  network name.
 - **Commands**: only from `data/guide.json`, referenced by page id and block index in
   `data/express.json` (no command text there). Copy is raw, as in the full guide.
 - **No progress**: no progress bar and no checkboxes (removed on the author's request).
@@ -378,7 +382,7 @@ Model of tone and length: `sources/guide-base.md`.
   400 px, scrolls back to the top (smoothly unless reduced motion) and focuses the title.
 - **Links**: no link from the express version to the full guide. The full guide has a
   discreet « Express version » link (table of contents and footer).
-- **Design**: same two themes, header and dialogs. Smaller ASCII effect, in the header only.
+- **Design**: same two themes and header style. Smaller ASCII effect, in the header only.
   Single reading column (46rem) at every width; desktop: fixed left column with the
   sections and pitfalls; in the Essaim theme its links scramble on hover, as in the full
   guide. Phones: icon-only Copy button beside the command.

@@ -7,7 +7,7 @@ import * as personal from './personalise.js';
 import * as fxTrame from './fx-trame.js';
 import * as fxEssaim from './fx-essaim.js';
 import {
-  $, theme, renderHeaderLabels, wireHeader, wireDialogs, renderKeyboardDialog, table, commandBlock,
+  $, theme, renderHeaderLabels, wireHeader, wireDialogs, table, commandBlock,
 } from './ui.js';
 
 let guide;
@@ -31,7 +31,7 @@ async function start() {
   await setLang(detectLang());
   personal.setLanguageDefaults({ github: t('personal.github.default') });
 
-  wireHeader({ onChange: () => render(true), onPersonalSaved: () => render(true) });
+  wireHeader({ onChange: () => render(true) });
   wireDialogs();
   wireToTop();
   render(false);
@@ -42,11 +42,12 @@ function render(keepScroll) {
   renderHeaderLabels();
   document.title = t('express.meta.title');
   document.querySelector('meta[name="description"]').content = t('express.meta.description');
-  renderKeyboardDialog();
   renderSide();
   renderFooter();
   unmountFx();
   const view = mainView();
+  // No Personalise panel here: the generic values are not presented as customisable.
+  view.querySelectorAll('.ph[title]').forEach(node => node.removeAttribute('title'));
   $('main').replaceChildren(view);
   unmountFx = (theme() === 'essaim' ? fxEssaim : fxTrame).mount(view);
   if (keepScroll) window.scrollTo(0, scrollY);

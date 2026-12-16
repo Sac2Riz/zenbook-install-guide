@@ -1170,6 +1170,10 @@
         [
           "Copier / coller dans kitty",
           "Ctrl + Maj + C / Ctrl + Maj + V"
+        ],
+        [
+          "Le terminal affiche `>`",
+          "Au lieu de l'invite habituelle : il attend la fin d'une commande (un guillemet non refermé). **Ctrl + C** l'annule."
         ]
       ]
     },
@@ -1306,7 +1310,7 @@
       },
       "wifi-live": {
         "title": "Wi-Fi et horloge.",
-        "text": "Ton réseau : {{wifi}} (à changer dans **Personnaliser**). Le mot de passe est demandé.",
+        "text": "Remplace {{wifi}} par le nom de ton réseau. Le mot de passe est demandé.",
         "verify": "Vérification : `timedatectl` indique *System clock synchronized: yes*."
       },
       "find-disk": {

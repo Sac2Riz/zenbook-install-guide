@@ -108,8 +108,8 @@ author's request); the full guide links to the express version.
   added to `guide.json` first. Both versions therefore always show the same commands.
 - Texts live under `express.*` in both i18n files. Step texts are keyed by step id
   (`step.id`, or the page id).
-- Same themes, header buttons, personalisation, language and theme memory as the full
-  guide (shared code in `js/ui.js`). No progress bar and no checkboxes; a back-to-top button
+- Same themes, language and theme memory as the full guide (shared code in `js/ui.js`),
+  but no « Keyboard » and no « Personalise » button. No progress bar and no checkboxes; a back-to-top button
   appears at the bottom right once the reader scrolls down.
 - One reading column at every width; on desktop the fixed left column holds the
   sections and the « Keys and pitfalls » table. On phones the Copy button is icon-only.
