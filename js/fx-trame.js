@@ -1,5 +1,5 @@
 // « Trame » theme effects, adapted from the 05-trame design: ASCII figures drawn into <pre>
-// elements (Truchet tiling, vector field) and generative noise rules shifted by scrolling.
+// elements (vector field) and generative noise rules shifted by scrolling.
 // Figures only animate while visible, at ~30 fps, and stop with prefers-reduced-motion.
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -55,32 +55,6 @@ function figure(el, init, render, onTap) {
   f.resize();
   start();
   return f;
-}
-
-/* Truchet tiling (« 10 PRINT »): each cell is / or \. A circular wave starts from the pointer
-   (or the tap) and flips the cells it crosses. */
-function truchet(el) {
-  return figure(el, f => {
-    f.cells = new Uint8Array(f.cols * f.rows).map(() => Math.random() < 0.5);
-    f.ox = f.cols / 2; f.oy = f.rows / 2; f.radius = 0;
-  }, f => {
-    if (f.pointer) { f.ox = f.pointer.x * f.cols; f.oy = f.pointer.y * f.rows; }
-    f.radius += 0.55;
-    const rmax = Math.hypot(Math.max(f.ox, f.cols - f.ox), Math.max(f.oy, f.rows - f.oy) * 2) + 1;
-    if (f.radius > rmax) f.radius = 0;
-    let s = '';
-    for (let y = 0; y < f.rows; y++) {
-      for (let x = 0; x < f.cols; x++) {
-        const i = y * f.cols + x;
-        // cells are twice as tall as wide
-        const d = Math.hypot(x - f.ox, (y - f.oy) * 2);
-        if (!REDUCED.matches && Math.abs(d - f.radius) < 0.6 && Math.random() < 0.5) f.cells[i] ^= 1;
-        s += f.cells[i] ? '/' : '\\';
-      }
-      s += '\n';
-    }
-    return s;
-  }, (f, p) => { f.ox = p.x * f.cols; f.oy = p.y * f.rows; f.radius = 0; });
 }
 
 /* Vector field: the angle (modulo π) is drawn with - / | \ ; the bars turn towards the pointer. */
@@ -151,8 +125,7 @@ export function mount(root) {
   const mine = [];
   root.querySelectorAll('[data-fx]').forEach(el => {
     const kind = el.dataset.fx;
-    if (kind === 'truchet') mine.push(truchet(el));
-    else if (kind === 'field') mine.push(field(el));
+    if (kind === 'field') mine.push(field(el));
     else if (kind === 'rule') mine.push(rule(el, Number(el.dataset.seed || 0), Number(el.dataset.lines || 2)));
   });
   if (document.fonts) document.fonts.ready.then(() => mine.forEach(m => m.resize()));

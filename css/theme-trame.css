@@ -1,5 +1,5 @@
 /* « Trame » — after the 05-trame design: paper, ink and red, Swiss grid, 2 px rules,
-   Inter Tight + Space Mono, ASCII figures (Truchet tiling, vector field, noise rules). */
+   Inter Tight + Space Mono, ASCII figures (vector field, noise rules). */
 [data-theme="trame"] {
   color-scheme: light;
   --bg: #f1efe8;
@@ -15,7 +15,6 @@
   --hover-bg: #fff;
   --current-bg: #111;
   --current-fg: #f1efe8;
-  --track: #d9d5ca;
   --focus: #e5321e;
   --inline-code-bg: rgba(17, 17, 17, .08);
   --code-bg: #111;
@@ -31,25 +30,9 @@
   --copy-fg: #111;
   --copy-border: #f1efe8;
   --copy-hover: #fff;
-  --callout-bg: transparent;
-  --callout-border-w: 2px;
-  --danger-bg: #b3240f;
-  --danger-fg: #f1efe8;
-  --danger-border: #b3240f;
-  --danger-code-bg: rgba(0, 0, 0, .22);
-  --danger-text: #b3240f;
-  --caution-border: #e5321e;
-  --caution-text: #b3240f;
-  --note-text: #111;
   --ok: #111;
-  --ok-text: #111;
   --ok-bg: #111;
   --ok-fg: #f1efe8;
-  --done-bg: #fff;
-  --primary-bg: #111;
-  --primary-fg: #f1efe8;
-  --primary-hover: #b3240f;
-  --input-bg: #fff;
   --backdrop: rgba(17, 17, 17, .55);
   --font-text: "Inter Tight", Helvetica, Arial, sans-serif;
   --font-mono: "Space Mono", ui-monospace, monospace;
@@ -61,80 +44,18 @@
 
 [data-theme="trame"] .site-header { border-bottom: 2px solid var(--rule); }
 [data-theme="trame"] .brand__mark { background: var(--accent); }
-[data-theme="trame"] .header-progress__fill,
-[data-theme="trame"] .progress-line__fill,
-[data-theme="trame"] .progressbar__fill { background: var(--accent); }
 [data-theme="trame"] .toc__part-title { color: var(--fg); border-top: 2px solid var(--rule); padding-top: 8px; }
-[data-theme="trame"] .toc__link[aria-current="page"] .toc__num { color: var(--accent); }
-[data-theme="trame"] .callout--danger .callout__title { font-size: 15px; }
-[data-theme="trame"] .view-head__kicker { color: var(--muted); }
-[data-theme="trame"] .btn--primary:hover { color: #fff; }
 
-/* ---- view header: vector field strip, rubric number, noise rule */
+/* ---- page header: vector field strip and noise rule */
 [data-theme="trame"] .fx-field {
   height: 64px; margin-top: var(--gutter); font-size: 13px; line-height: 1; color: var(--fg);
   cursor: crosshair; opacity: .9;
 }
-[data-theme="trame"] .view-head__grid { display: grid; grid-template-columns: auto 1fr; column-gap: 18px; align-items: start; padding: 22px 0 18px; border-top: 2px solid var(--rule); margin-top: 10px; }
-[data-theme="trame"] .rubric { display: flex; flex-direction: column; font-size: 12px; text-transform: uppercase; letter-spacing: .1em; font-weight: 700; }
-[data-theme="trame"] .rubric__part { font-family: var(--font-mono); }
-[data-theme="trame"] .rubric__big {
-  color: var(--accent); font-weight: 900; font-size: clamp(48px, 9vw, 150px); line-height: .85;
-  letter-spacing: -.05em; margin-top: 6px;
-}
-[data-theme="trame"] .view-head__title { font-size: clamp(30px, 5.4vw, 72px); line-height: .98; }
 [data-theme="trame"] .fx-rule { font-size: 13px; line-height: 1; padding: 8px 0; border-top: 2px solid var(--rule); color: var(--fg); }
-[data-theme="trame"] .is-destructive .rubric__big { color: var(--accent); }
 
 @media (min-width: 900px) {
   [data-theme="trame"] .fx-field { height: 132px; font-size: 14px; }
-  [data-theme="trame"] .view-head__grid { grid-template-columns: repeat(12, 1fr); column-gap: var(--gutter); padding: 30px 0 26px; }
-  [data-theme="trame"] .rubric { grid-column: 1 / 4; }
-  [data-theme="trame"] .view-head__text { grid-column: 4 / 13; }
 }
-
-/* ---- home hero: giant word, Truchet figure, Swiss grid */
-[data-theme="trame"] .hero--trame { margin: 0 calc(var(--gutter) * -1); padding: 0 var(--gutter); container-type: inline-size; }
-[data-theme="trame"] .hero__grid { display: grid; grid-template-columns: 1fr; row-gap: 14px; padding: 18px 0 24px; }
-[data-theme="trame"] .hero__word {
-  font-weight: 900; font-size: clamp(56px, 20cqi, 240px); line-height: .8; letter-spacing: -.055em;
-  margin-left: -.04em; overflow-wrap: normal;
-}
-[data-theme="trame"] .hero__kicker { font-family: var(--font-mono); font-size: 13px; color: var(--accent-text); font-weight: 700; }
-[data-theme="trame"] .hero__title { font-size: clamp(30px, 4.2vw, 60px); font-weight: 700; letter-spacing: -.035em; line-height: 1; }
-[data-theme="trame"] .hero__lead { font-size: clamp(18px, 1.9vw, 24px); line-height: 1.3; font-weight: 500; letter-spacing: -.01em; max-width: 34em; }
-[data-theme="trame"] .hero__figure { display: flex; flex-direction: column; }
-[data-theme="trame"] .fx-truchet {
-  color: var(--accent); min-height: 200px; flex: 1; font-size: 15px; line-height: .62; font-weight: 700;
-  padding-top: 4px; cursor: crosshair; touch-action: pan-y;
-}
-[data-theme="trame"] figure:not(.cmd) figcaption { font-size: 12px; margin-top: 8px; display: flex; gap: 10px; border-top: 1px solid var(--rule); padding-top: 6px; }
-[data-theme="trame"] figure:not(.cmd) figcaption b { font-weight: 700; white-space: nowrap; }
-[data-theme="trame"] figure:not(.cmd) figcaption span { color: var(--muted); }
-[data-theme="trame"] .home__figure { margin-top: 32px; }
-[data-theme="trame"] .fx-field--tall { height: 150px; margin: 0; }
-
-@media (min-width: 900px) {
-  [data-theme="trame"] .hero__grid { grid-template-columns: repeat(12, 1fr); column-gap: var(--gutter); row-gap: var(--gutter); padding: var(--gutter) 0 calc(var(--gutter) * 2); }
-  [data-theme="trame"] .hero__word { grid-column: 1 / 9; font-size: clamp(56px, 12.8cqi, 240px); }
-  [data-theme="trame"] .hero__kicker,
-  [data-theme="trame"] .hero__title,
-  [data-theme="trame"] .hero__lead { grid-column: 1 / 8; }
-  [data-theme="trame"] .hero__figure { grid-column: 9 / 13; grid-row: 1 / 5; }
-  [data-theme="trame"] .fx-truchet { min-height: 380px; }
-  [data-theme="trame"] .fx-field--tall { height: 190px; }
-}
-
-/* ---- home summary: numbered « sommaire » */
-[data-theme="trame"] .summary { border-top: 2px solid var(--rule); }
-[data-theme="trame"] .summary__link { border-bottom: 1px solid var(--rule); }
-[data-theme="trame"] .summary__label { color: var(--accent); }
-[data-theme="trame"] .summary__title { font-size: clamp(20px, 2vw, 26px); font-weight: 500; letter-spacing: -.02em; }
-[data-theme="trame"] .home-section h2 { font-weight: 700; letter-spacing: -.035em; }
-
-/* ---- destructive steps: red « abonnement » band */
-[data-theme="trame"] .callout--danger { border: 0; padding: 18px 20px; }
-[data-theme="trame"] .glossary dt { border-top: 2px solid var(--rule); }
 
 /* Back-to-top button: ink on paper */
 [data-theme="trame"] .to-top { color: var(--bg); background: var(--fg); border-color: var(--fg); box-shadow: none; }
