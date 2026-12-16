@@ -49,7 +49,7 @@ Last zenbook-dotfiles commit reviewed: **5d6b0d9** (2026-12-15).
   commit messages.
 - **No displayed text in HTML or JavaScript.** Every visible string lives in `i18n/en.json`
   and `i18n/fr.json`. Both files have exactly the same keys and the same content (translated).
-- **Only exception:** the `<noscript>` message in `index.html` (a short FR + EN sentence with a
+- **Only exception:** the `<noscript>` message in `index.html` and `express/index.html` (a short FR + EN sentence with a
   link to the zenbook-dotfiles README, since the site repository is private), because
   translations need JavaScript.
 - Translation keys are English and describe the content: `steps.partitioning.warning`,
@@ -67,10 +67,13 @@ Last zenbook-dotfiles commit reviewed: **5d6b0d9** (2026-12-15).
 
 ```
 index.html            empty shell: layout landmarks, <noscript>, script/style links
+express/index.html    shell of the express version (same layout, paths start with ../)
 css/base.css          layout, typography scale, components shared by both themes
 css/theme-trame.css   « Trame » theme (light, Swiss grid, red)
 css/theme-essaim.css  « Essaim » theme (dark green, cream, vermilion)
 js/app.js             hash router, rendering of pages from data + i18n
+js/express.js         rendering of the one-page express version
+js/ui.js              header, dialogs, callouts, tables, command blocks, progress panel (both versions)
 js/i18n.js            language detection, loading, lookup
 js/store.js           safe localStorage wrapper and storage keys
 js/dom.js             element and SVG icon helpers
@@ -81,6 +84,7 @@ js/personalise.js     user name / hostname / Wi-Fi placeholders (localStorage)
 js/fx-trame.js        Trame header effects (Truchet tiling, noise rules)
 js/fx-essaim.js       Essaim header effects (particle titles, scramble)
 data/guide.json       structure of the guide: parts, steps, commands, flags (no prose)
+data/express.json     structure of the express version: references to guide.json commands only
 i18n/en.json          all English text
 i18n/fr.json          all French text (same keys)
 assets/fonts/         self-hosted woff2 fonts (OFL)
@@ -90,6 +94,26 @@ tools/check.mjs       i18n key parity, hardcoded-text scan, command-vs-source re
 tools/browser-check.mjs headless Edge/Chrome: every route × theme × language × width,
                       console errors, overflow, copy, personalise, progress, links, screenshots
 ```
+
+## Express version
+
+A short one-page version at `express/` (http://localhost:8000/express/), in the tone and length
+of sources/guide-base.md: one sentence per section, then steps « **Title.** one short
+sentence » with their commands, a « Check: … » line only when useful, normal messages in
+one line, critical warnings in one bold line, and a « Details » link to the full step.
+
+- **No command in `data/express.json`**: a step names a page of `data/guide.json` and
+  optionally the indexes of its command blocks (`cmds`, `verify`). A missing command is
+  added to `guide.json` first. Both versions therefore always show the same commands.
+- Texts live under `express.*` in both i18n files. Step texts are keyed by step id
+  (`step.id`, or the page id).
+- Same themes, header buttons, personalisation, language and theme memory as the full
+  guide (shared code in `js/ui.js`). Progress is separate: `zig.progress.express.v1`.
+- One reading column at every width; on desktop the fixed left column holds progress,
+  sections and the « Keys and pitfalls » table. On phones the Copy button is icon-only.
+- When a page or a command of `guide.json` changes, check the indexes in `express.json`:
+  `node tools/check.mjs` fails when an index no longer points to a command.
+- `node tools/browser-check.mjs <dir> --express-only` runs only the express checks.
 
 ## Run locally
 

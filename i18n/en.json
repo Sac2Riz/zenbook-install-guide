@@ -1138,5 +1138,300 @@
     "truchetCaption": "Truchet tiling, after 10 PRINT. Hover or tap it: the wave starts from your finger.",
     "fieldCaption": "Vector field: the bars turn towards the pointer.",
     "fig": "Fig."
+  },
+  "express": {
+    "link": "Express version",
+    "meta": {
+      "title": "Arch + Hyprland on the ZenBook Flip 13 — express version",
+      "description": "Every command to install Arch Linux and Hyprland on the ZenBook Flip 13, without the explanations."
+    },
+    "brandSub": "express version",
+    "kicker": "ASUS ZenBook Flip 13 · UX362FA · AZERTY keyboard",
+    "title": "Arch + Hyprland, express version",
+    "lead": "Every command, without the explanations. If you get stuck, **Details** opens the full step.",
+    "fxWord": "EXPRESS",
+    "fullLink": "Full version",
+    "toc": "On this page",
+    "details": "Details",
+    "detailsAria": "Details: {title} (full version)",
+    "doneAria": "Step done: {title}",
+    "pitfallsTitle": "Keys and pitfalls",
+    "pitfalls": {
+      "head": [
+        "What",
+        "How"
+      ],
+      "rows": [
+        [
+          "`/`",
+          "Shift + :"
+        ],
+        [
+          "`.`",
+          "Shift + ;"
+        ],
+        [
+          "`\\`",
+          "AltGr + 8"
+        ],
+        [
+          "`|`",
+          "AltGr + 6"
+        ],
+        [
+          "`~`",
+          "AltGr + 2, then Space"
+        ],
+        [
+          "The terminal shows `>`",
+          "Ctrl + C, then type the command again"
+        ],
+        [
+          "Command on 2 lines (↪)",
+          "Type it on a single line"
+        ],
+        [
+          "Wi-Fi card",
+          "`wlan0` on the USB stick, `wlo1` once Arch is installed"
+        ],
+        [
+          "Rufus",
+          "Choose **DD mode**, not ISO"
+        ],
+        [
+          "Copy / paste in kitty",
+          "Ctrl + Shift + C / Ctrl + Shift + V"
+        ]
+      ]
+    },
+    "parts": {
+      "base": {
+        "label": "1",
+        "title": "Arch base"
+      },
+      "dotfiles": {
+        "label": "2",
+        "title": "Dotfiles and after"
+      }
+    },
+    "sections": {
+      "before": {
+        "title": "Before you start",
+        "items": [
+          "**Back up** C: and D:: the whole SSD will be erased. Have a 2 GB USB stick, the charger and the Wi-Fi password ready.",
+          "**USB stick**: download the ISO from [archlinux.org](https://archlinux.org/download/), write it with [Rufus](https://rufus.ie/) in **DD mode**.",
+          "**BIOS** (F2): *Secure Boot* and *Fast Boot* to *Disabled*, then F10. Boot from the stick: **Esc**, *UEFI* line."
+        ]
+      },
+      "usb": {
+        "title": "On the USB stick",
+        "intro": "At the `root@archiso` prompt, switch the keyboard to AZERTY, check UEFI mode, then connect to Wi-Fi."
+      },
+      "disk": {
+        "title": "The disk",
+        "intro": "Erase the whole SSD and create two partitions: 1 GB for booting, the rest in btrfs.",
+        "warn": "⚠ The whole SSD is erased: Windows, C: and D:. Check the disk name first."
+      },
+      "base": {
+        "title": "The base system",
+        "intro": "Install the minimum, save the mount points, then set language, time, your account and the network."
+      },
+      "boot": {
+        "title": "The boot loader",
+        "intro": "systemd-boot starts the `@` subvolume. Still inside `arch-chroot`."
+      },
+      "reboot": {
+        "title": "Restart",
+        "intro": "Leave the installed system and restart from the SSD."
+      },
+      "login": {
+        "title": "Log in and Wi-Fi",
+        "intro": "Log in as {{user}} with your password, then reconnect the Wi-Fi."
+      },
+      "clone": {
+        "title": "The dotfiles",
+        "intro": "Clone the configuration to its final place.",
+        "warn": "⚠ Never move `~/dotfiles`: the whole configuration points to it."
+      },
+      "scripts": {
+        "title": "The three scripts",
+        "intro": "Run them in order, from `~/dotfiles`. System steps ask **[O/n]**: Enter accepts."
+      },
+      "desktop": {
+        "title": "First desktop start",
+        "intro": "Restart to the login screen, then Hyprland."
+      },
+      "keys": {
+        "title": "Essential keybindings",
+        "intro": "Super = the Windows key. Full list: **Super + F1**."
+      },
+      "update": {
+        "title": "Updating",
+        "intro": "About once a week, charger plugged in.",
+        "warn": "⚠ Never a partial update: no `sudo pacman -Sy` on its own."
+      },
+      "rollback": {
+        "title": "Rolling back with snapper",
+        "intro": "An update causes trouble but the PC still starts: undo it with snapper."
+      }
+    },
+    "keys": {
+      "head": [
+        "Keybinding",
+        "Action"
+      ],
+      "rows": [
+        [
+          "Super + T",
+          "Terminal"
+        ],
+        [
+          "Super + D",
+          "App launcher"
+        ],
+        [
+          "Super + E",
+          "Files (yazi)"
+        ],
+        [
+          "Super + Q",
+          "Close the window"
+        ],
+        [
+          "Super + & é \" ' …",
+          "Workspace 1, 2, 3, 4…"
+        ],
+        [
+          "Super + L",
+          "Lock the screen"
+        ],
+        [
+          "Super + ²",
+          "Power menu"
+        ],
+        [
+          "Super + F1",
+          "All keybindings"
+        ],
+        [
+          "Ctrl + Shift + C / V",
+          "Copy / paste in kitty"
+        ],
+        [
+          "Ctrl + Alt + F2",
+          "Rescue console"
+        ]
+      ]
+    },
+    "steps": {
+      "keyboard": {
+        "title": "AZERTY keyboard.",
+        "text": "The keyboard is still QWERTY: type `loqdkeys fr`."
+      },
+      "uefi-check": {
+        "title": "Check UEFI mode.",
+        "text": "The command must print `64`."
+      },
+      "wifi-live": {
+        "title": "Wi-Fi and clock.",
+        "text": "Your network: {{wifi}} (change it in **Personalise**). The password is asked.",
+        "verify": "Check: `timedatectl` shows *System clock synchronized: yes*."
+      },
+      "find-disk": {
+        "title": "Find the disk.",
+        "text": "The SSD is `nvme0n1` (about 477 GB); the USB stick is `sda` (RM = 1)."
+      },
+      "partition": {
+        "title": "Erase and partition.",
+        "warn": "Destructive: erases all of `nvme0n1`."
+      },
+      "format": {
+        "title": "Format.",
+        "warn": "Destructive."
+      },
+      "subvolumes": {
+        "title": "Create the subvolumes.",
+        "text": "`@` = the system, `@home` = your files."
+      },
+      "mount": {
+        "title": "Mount everything.",
+        "verify": "Check: `nvme0n1p2` mounted on `/mnt`, `nvme0n1p1` on `/mnt/boot`."
+      },
+      "pacstrap": {
+        "title": "Install the base.",
+        "text": "One single line, even if it shows on several."
+      },
+      "fstab": {
+        "title": "Save the mount points.",
+        "text": "The second command makes `/boot` private.",
+        "verify": "Check: the file lists `/`, `/home`, `/var/log`, `/var/cache/pacman/pkg`, `/.snapshots` and `/boot`."
+      },
+      "chroot-locale": {
+        "title": "Enter the system, language and time.",
+        "text": "Everything below is typed after `arch-chroot`. Machine name: {{host}}."
+      },
+      "users": {
+        "title": "Passwords and account.",
+        "text": "A password for root, then your account {{user}} with `sudo`.",
+        "note": "Nothing shows while you type a password: this is normal."
+      },
+      "network-service": {
+        "title": "Network at startup."
+      },
+      "bootloader": {
+        "title": "Install systemd-boot.",
+        "text": "Type the Arch entry line by line: the terminal shows `>` until `EOF`.",
+        "note": "Normal: « Not booted with EFI » and red « security hole » lines."
+      },
+      "reboot-base": {
+        "title": "Restart.",
+        "text": "Remove the USB stick when the screen goes off."
+      },
+      "first-login": {
+        "title": "Wi-Fi.",
+        "text": "The password is asked."
+      },
+      "clone": {
+        "title": "Clone."
+      },
+      "pre-install": {
+        "title": "pre-install.sh.",
+        "text": "fstab, snapshots (snapper) and zram swap.",
+        "verify": "Check: one line with `subvol=/@snapshots`."
+      },
+      "install": {
+        "title": "install.sh.",
+        "text": "Packages, configuration and services: 10 to 30 minutes. The sudo password is asked once.",
+        "note": "Normal: « Could not add the Flathub remote ». If failures remain, run the same command again."
+      },
+      "post-install": {
+        "title": "post-install.sh.",
+        "text": "Wallpapers, default apps, keyring, login screen.",
+        "note": "Step 7: **Nom** (name) and **Adresse e-mail** for git, or Enter to skip."
+      },
+      "desktop-reboot": {
+        "title": "Restart.",
+        "text": "On the **tuigreet** screen, type your name and password. **Super + T** opens a terminal."
+      },
+      "desktop-snapshot": {
+        "title": "Snapshot of the working desktop."
+      },
+      "desktop-github": {
+        "title": "GitHub (optional).",
+        "text": "GitHub.com, HTTPS, browser."
+      },
+      "update-snapshot": {
+        "title": "Snapshot first."
+      },
+      "update-run": {
+        "title": "Update.",
+        "text": "Read the Arch news, then keep the default answers. Never interrupt it."
+      },
+      "rollback-undo": {
+        "title": "Undo an update.",
+        "text": "In the list, find the before / after numbers, and replace `41..42` with yours.",
+        "note": "The PC no longer starts: **Details**, restore from the USB stick."
+      }
+    }
   }
 }

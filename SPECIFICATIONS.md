@@ -350,6 +350,40 @@ other personal data; README.md and docs/README.fr.md link to this guide.
   visible text, lists every command of `data/guide.json` with whether it is found verbatim in
   the sources (placeholders mapped back).
 
+## 8b. Express version
+
+Goal: a short guide that fits on one page, for readers who do not need the explanations.
+Model of tone and length: `sources/guide-base.md`.
+
+- **Page**: `express/index.html`, one page in two parts. *1. Arch base*: before you start
+  (3 lines), on the USB stick, the disk, the base system, the boot loader, restart.
+  *2. Dotfiles and after*: log in and Wi-Fi, clone, the three scripts, first desktop start,
+  essential keybindings, updating, rolling back with snapper.
+- **Format**: each section starts with one sentence saying what we do. Each step: bold title,
+  at most one short sentence, its commands with Copy. « Check: … » only when useful (lsblk,
+  cat fstab, findmnt, timedatectl). Normal messages (bootctl « Not booted with EFI »,
+  « security hole », Flathub warning, post-install name / e-mail prompt) in one line where
+  they appear. No glossary, no « What you should see », no troubleshooting boxes: a
+  « Details » link opens the matching step of the full guide.
+- **Critical warnings** stay visible, one bold line: whole disk erased, sgdisk and mkfs
+  destructive, never move ~/dotfiles, no partial update.
+- **Keys and pitfalls** table: AZERTY `/ . \ | ~`, `>` → Ctrl + C, a command shown on 2 lines
+  is typed on one, wlan0 / wlo1, Rufus DD mode, Ctrl + Shift + C / V in kitty. Desktop: in the
+  fixed left column; phone: at the top of the page.
+- **Commands**: only from `data/guide.json`, referenced by page id and block index in
+  `data/express.json` (no command text there). Copy is raw, as in the full guide.
+- **Progress**: checkboxes on every installation step (not on the reference sections
+  keybindings / updating / rolling back), stored in `zig.progress.express.v1`, separate from
+  the full guide. Same progress bar and reset.
+- **Links**: « Full version » at the top and in the footer; the full guide has a discreet
+  « Express version » link (table of contents and footer).
+- **Design**: same two themes, header and dialogs. Smaller ASCII effect, in the header only.
+  Single reading column (46rem) at every width; desktop: fixed left column with progress,
+  sections and pitfalls. Phones: icon-only Copy button beside the command.
+- **Checks**: `tools/check.mjs` § 5 (references, texts in both languages, no command in
+  express.json), `tools/browser-check.mjs` § 8 (2 themes × 2 languages × 375 / 1440 px,
+  overflow, console, Copy, Details links, separate progress, screenshots).
+
 ## 9. Validation checklist
 
 Content

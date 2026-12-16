@@ -1,0 +1,65 @@
+{
+  "_comment": "Structure of the express version. No command here: each step shows commands of data/guide.json, by page id and block index (cmds: all main commands of the page when omitted; verify: commands shown after the « Check » line). Texts live in i18n under express.*. Sections with ref: true have no checkbox.",
+  "parts": [
+    {
+      "id": "base",
+      "sections": [
+        { "id": "before", "list": true, "details": "download-iso", "steps": [] },
+        { "id": "usb", "steps": [
+          { "page": "keyboard" },
+          { "page": "uefi-check" },
+          { "page": "wifi-live" }
+        ] },
+        { "id": "disk", "warn": true, "steps": [
+          { "page": "find-disk" },
+          { "page": "partition" },
+          { "page": "format" },
+          { "page": "subvolumes" },
+          { "page": "mount", "cmds": [0, 1, 2, 3, 4, 5, 6, 7], "verify": [8] }
+        ] },
+        { "id": "base", "steps": [
+          { "page": "pacstrap" },
+          { "page": "fstab", "cmds": [0, 3], "verify": [1] },
+          { "page": "chroot-locale" },
+          { "page": "users" },
+          { "page": "network-service" }
+        ] },
+        { "id": "boot", "steps": [
+          { "page": "bootloader" }
+        ] },
+        { "id": "reboot", "steps": [
+          { "page": "reboot-base" }
+        ] }
+      ]
+    },
+    {
+      "id": "dotfiles",
+      "sections": [
+        { "id": "login", "steps": [
+          { "page": "first-login" }
+        ] },
+        { "id": "clone", "warn": true, "steps": [
+          { "page": "clone" }
+        ] },
+        { "id": "scripts", "steps": [
+          { "page": "pre-install", "verify": [3] },
+          { "page": "install" },
+          { "page": "post-install" }
+        ] },
+        { "id": "desktop", "steps": [
+          { "id": "desktop-reboot", "page": "reboot-desktop", "cmds": [0] },
+          { "id": "desktop-snapshot", "page": "reboot-desktop", "cmds": [2] },
+          { "id": "desktop-github", "page": "reboot-desktop", "cmds": [4] }
+        ] },
+        { "id": "keys", "ref": true, "details": "keybinds", "table": "express.keys", "steps": [] },
+        { "id": "update", "ref": true, "warn": true, "steps": [
+          { "id": "update-snapshot", "page": "update", "cmds": [4] },
+          { "id": "update-run", "page": "update", "cmds": [6] }
+        ] },
+        { "id": "rollback", "ref": true, "steps": [
+          { "id": "rollback-undo", "page": "rollback", "cmds": [6, 7, 8] }
+        ] }
+      ]
+    }
+  ]
+}

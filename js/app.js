@@ -1,14 +1,14 @@
 import { el, svgIcon, ICONS } from './dom.js';
-import { detectLang, setLang, lang, t, get, applyStatic, LANGS } from './i18n.js';
+import { detectLang, setLang, t, get } from './i18n.js';
 import { rich, externalLink } from './rich.js';
 import * as personal from './personalise.js';
 import * as progress from './progress.js';
-import { copyText, selectNode } from './copy.js';
-import { saveRaw, KEYS } from './store.js';
 import * as fxTrame from './fx-trame.js';
 import * as fxEssaim from './fx-essaim.js';
-
-const $ = id => document.getElementById(id);
+import {
+  $, theme, renderHeaderLabels, wireHeader, wireDialogs, announce, renderKeyboardDialog,
+  callout, keyTable, table, commandBlock, progressPanel, updateHeaderProgress,
+} from './ui.js';
 const KIND_PATH = { step: 'step', after: 'after', extra: 'extra' };
 
 let guide;
@@ -18,7 +18,6 @@ let unmountView = () => {};
 let unmountToc = [];
 let currentRoute = null;
 
-const theme = () => document.documentElement.dataset.theme;
 const fx = () => (theme() === 'essaim' ? fxEssaim : fxTrame);
 
 /* ------------------------------------------------------------------ start-up */
@@ -43,7 +42,10 @@ async function start() {
   sequence.push({ route: '#/glossary', kind: 'glossary' }, { route: '#/credits', kind: 'credits' });
   progress.init(Object.keys(stepNumber));
 
-  wireHeader();
+  wireHeader({
+    onChange: () => { renderChrome(); route(false, true); },
+    onPersonalSaved: () => route(false, true),
+  });
   wireDialogs();
   progress.onChange(() => { renderToc(); updateProgressUi(); });
 
@@ -53,160 +55,25 @@ async function start() {
 }
 
 function renderChrome() {
-  applyStatic();
+  renderHeaderLabels();
   document.title = t('meta.title');
   document.querySelector('meta[name="description"]').content = t('meta.description');
-  $('btn-theme-text').textContent = t(`themes.${theme()}`);
-  $('btn-theme').setAttribute('aria-label', t('ui.themeLabel', { name: t(`themes.${theme()}`) }));
-  const other = LANGS.find(l => l !== lang());
-  $('btn-lang-code').textContent = other.toUpperCase();
-  $('btn-lang').setAttribute('aria-label', t('ui.languageLabel', { name: get(`languages.${other}`) }));
-  $('btn-lang').setAttribute('lang', other);
   renderToc();
   renderFooter();
   renderKeyboardDialog();
   updateProgressUi();
 }
 
-/* ------------------------------------------------------------------ header & dialogs */
-
-function wireHeader() {
-  $('btn-menu').addEventListener('click', () => openDialog($('toc-drawer'), $('btn-menu')));
-  $('btn-keyboard').addEventListener('click', () => openDialog($('dlg-keyboard')));
-  $('btn-personal').addEventListener('click', () => { renderPersonalDialog(); openDialog($('dlg-personal')); });
-  $('btn-theme').addEventListener('click', () => {
-    const next = theme() === 'trame' ? 'essaim' : 'trame';
-    document.documentElement.dataset.theme = next;
-    saveRaw(KEYS.theme, next);
-    renderChrome();
-    route(false, true);
-  });
-  $('btn-lang').addEventListener('click', async () => {
-    const other = LANGS.find(l => l !== lang());
-    await setLang(other, true);
-    personal.setLanguageDefaults({ github: t('personal.github.default') });
-    renderChrome();
-    route(false, true);
-  });
-  document.querySelector('.skip-link').addEventListener('click', e => {
-    e.preventDefault();
-    $('main').focus();
-  });
-}
-
-function wireDialogs() {
-  document.querySelectorAll('dialog').forEach(dialog => {
-    dialog.addEventListener('click', e => {
-      if (e.target === dialog || e.target.closest('[data-close]')) dialog.close();
-    });
-    dialog.addEventListener('close', () => {
-      if (dialog.id === 'toc-drawer') $('btn-menu').setAttribute('aria-expanded', 'false');
-    });
-  });
-}
-
-function openDialog(dialog, trigger) {
-  if (dialog.open) return;
-  dialog.showModal();
-  if (trigger) trigger.setAttribute('aria-expanded', 'true');
-}
-
-function announce(message) {
-  const live = $('live');
-  live.textContent = '';
-  setTimeout(() => { live.textContent = message; }, 50);
-}
-
-function renderKeyboardDialog() {
-  $('dlg-keyboard-body').replaceChildren(
-    el('p', null, t('ui.keyboardIntro')),
-    keyTable(),
-    callout('note', t('ui.note'), rich(t('ui.keyboardOneLine'))),
-    callout('note', t('ui.note'), rich(t('ui.keyboardContinuation'))),
-  );
-}
-
-function renderPersonalDialog() {
-  const body = $('dlg-personal-body');
-  const inputs = {};
-  const fieldNodes = personal.fields().map(name => {
-    const id = `personal-${name}`;
-    const input = el('input', {
-      id, name, type: 'text', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false',
-      placeholder: personal.defaultValue(name), 'aria-describedby': `${id}-hint ${id}-error`,
-    });
-    if (personal.isCustom(name)) input.value = personal.value(name);
-    inputs[name] = input;
-    const error = el('p', { class: 'field__error', id: `${id}-error`, hidden: true }, t(`personal.${name}.error`));
-    const warning = name === 'wifi' ? el('p', { class: 'field__warning', hidden: true }, t('personal.wifi.warning')) : null;
-    const check = () => {
-      const v = personal.validate(name, input.value);
-      error.hidden = v.ok;
-      input.setAttribute('aria-invalid', String(!v.ok));
-      if (warning) warning.hidden = !v.warn;
-      return v;
-    };
-    input.addEventListener('input', check);
-    input.check = check;
-    return el('div', { class: 'field' },
-      el('label', { for: id }, t(`personal.${name}.label`)),
-      input,
-      el('p', { class: 'field__hint', id: `${id}-hint` }, t(`personal.${name}.hint`)),
-      error, warning);
-  });
-  const save = el('button', { type: 'submit', class: 'btn btn--primary' }, t('ui.personalSave'));
-  const reset = el('button', {
-    type: 'button', class: 'btn',
-    onclick: () => { personal.reset(); Object.values(inputs).forEach(i => { i.value = ''; i.check(); }); afterSave(); },
-  }, t('ui.personalReset'));
-  body.replaceChildren(el('p', null, t('ui.personalIntro')), ...fieldNodes, el('div', { class: 'dialog__actions' }, save, reset));
-
-  const form = $('personal-form');
-  form.onsubmit = e => {
-    e.preventDefault();
-    const checks = Object.fromEntries(Object.entries(inputs).map(([name, input]) => [name, input.check()]));
-    if (Object.values(checks).some(c => !c.ok)) {
-      announce(t('ui.personalInvalid'));
-      inputs[Object.keys(checks).find(name => !checks[name].ok)].focus();
-      return;
-    }
-    personal.store(Object.fromEntries(Object.entries(checks).map(([name, c]) => [name, c.value])));
-    afterSave();
-    $('dlg-personal').close();
-  };
-  function afterSave() {
-    route(false, true);
-    announce(t('ui.personalSaved'));
-  }
-}
-
 /* ------------------------------------------------------------------ progress, toc, footer */
 
 function updateProgressUi() {
-  const done = progress.count(), total = progress.total();
-  const pct = total ? Math.round((done / total) * 100) : 0;
-  document.querySelector('.header-progress__text').textContent = t('ui.progress', { done, total });
-  document.querySelectorAll('.header-progress__fill, .progress-line__fill').forEach(f => { f.style.width = `${pct}%`; });
+  updateHeaderProgress(progress);
 }
 
 function progressBlock() {
-  const done = progress.count(), total = progress.total();
-  const label = t('ui.progress', { done, total });
-  return el('div', { class: 'toc__progress' },
-    el('p', { class: 'toc__progress-text' }, label),
-    el('div', {
-      class: 'progressbar', role: 'progressbar', 'aria-label': t('ui.progressAria'),
-      'aria-valuemin': 0, 'aria-valuemax': total, 'aria-valuenow': done, 'aria-valuetext': label,
-    }, el('span', { class: 'progressbar__fill', style: `width:${total ? (done / total) * 100 : 0}%` })),
-    el('button', {
-      type: 'button', class: 'link-btn',
-      onclick: () => {
-        if (!confirm(t('ui.resetConfirm'))) return;
-        progress.reset();
-        announce(t('ui.resetDone'));
-        if (currentRoute && currentRoute.kind === 'step') route(false, true);
-      },
-    }, t('ui.resetProgress')));
+  return progressPanel(progress, () => {
+    if (currentRoute && currentRoute.kind === 'step') route(false, true);
+  });
 }
 
 function tocLink(entry, label, extra) {
@@ -241,7 +108,9 @@ function tocTree() {
   }
   const more = el('ol', { class: 'toc__steps' },
     el('li', null, tocLink(sequence.at(-2), t('views.glossary.title'))),
-    el('li', null, tocLink(sequence.at(-1), t('views.credits.title'))));
+    el('li', null, tocLink(sequence.at(-1), t('views.credits.title'))),
+    el('li', null, el('a', { class: 'toc__link toc__link--express', href: 'express/' },
+      el('span', { class: 'toc__label' }, t('express.link')))));
   list.append(el('li', { class: 'toc__part' }, el('p', { class: 'toc__part-title' }, t('parts.more.title')), more));
   nav.append(list);
   return nav;
@@ -261,69 +130,11 @@ function renderFooter() {
   $('site-footer').replaceChildren(
     el('p', null, t('ui.footer')),
     el('p', { class: 'site-footer__links' },
+      el('a', { href: 'express/' }, t('express.link')),
       externalLink(guide.repo, t('ui.footerDotfiles'))));
 }
 
 /* ------------------------------------------------------------------ building blocks */
-
-function callout(type, title, ...content) {
-  const icon = { danger: ICONS.warn, caution: ICONS.warn, note: ICONS.info, expected: ICONS.eye, optional: ICONS.info }[type];
-  return el('div', { class: `callout callout--${type}`, role: type === 'danger' ? 'note' : null },
-    el('p', { class: 'callout__title' }, svgIcon(icon), el('span', null, title)),
-    el('div', { class: 'callout__body glossable' }, content));
-}
-
-function keyTable() {
-  const data = get('azerty');
-  return table(data, 'table--keys');
-}
-
-function table(data, cls) {
-  if (!data) return null;
-  return el('div', { class: 'table-wrap' },
-    el('table', { class: `table ${cls || ''}` },
-      el('thead', null, el('tr', null, data.head.map(h => el('th', { scope: 'col' }, rich(h))))),
-      el('tbody', null, data.rows.map(row => el('tr', null, row.map((cell, i) => (i === 0 ? el('th', { scope: 'row' }, rich(cell)) : el('td', null, rich(cell)))))))));
-}
-
-function commandBlock(block, pagePrompt) {
-  const prompt = block.p ?? pagePrompt;
-  const lines = block.c.split('\n');
-  const code = el('code', null, lines.map((line, i) => {
-    const cont = block.heredoc && i > 0;
-    const parts = [];
-    let last = 0;
-    for (const m of line.matchAll(/\{\{(\w+)\}\}/g)) {
-      if (m.index > last) parts.push(line.slice(last, m.index));
-      parts.push(el('span', { class: 'ph', title: t('ui.placeholder') }, personal.value(m[1])));
-      last = m.index + m[0].length;
-    }
-    if (last < line.length) parts.push(line.slice(last));
-    return el('span', { class: `ln${cont ? ' ln--cont' : ''}${prompt ? '' : ' ln--bare'}`, dataset: { p: cont ? '' : prompt } }, parts);
-  }));
-  const raw = () => personal.fill(block.c);
-  const btnText = el('span', { class: 'copy__text' }, t('ui.copy'));
-  const button = el('button', {
-    type: 'button', class: 'copy', 'aria-label': t('ui.copyAria', { cmd: raw() }),
-    onclick: async () => {
-      const ok = await copyText(raw());
-      if (ok) {
-        button.classList.add('is-copied');
-        btnText.textContent = t('ui.copied');
-        announce(t('ui.copiedLive'));
-        setTimeout(() => { button.classList.remove('is-copied'); btnText.textContent = t('ui.copy'); }, 2000);
-      } else {
-        selectNode(code);
-        announce(t('ui.copyFailed'));
-      }
-    },
-  }, svgIcon(ICONS.copy), btnText);
-  return el('figure', { class: 'cmd' },
-    block.k ? el('figcaption', { class: 'cmd__label' }, rich(t(block.k))) : null,
-    el('div', { class: 'cmd__box' },
-      el('pre', { class: 'cmd__pre', 'aria-label': t('ui.commandAria') }, code),
-      button));
-}
 
 function renderBlock(block, page) {
   switch (block.t) {

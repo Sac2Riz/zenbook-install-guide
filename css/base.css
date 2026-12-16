@@ -319,6 +319,75 @@ a.gloss { color: inherit; text-decoration-style: dotted; text-decoration-color: 
 pre.fx-truchet, pre.fx-field, pre.fx-rule { width: 100%; min-width: 0; max-width: 100%; font-family: var(--font-mono); white-space: pre; overflow: hidden; user-select: none; -webkit-user-select: none; }
 canvas.fx-title { display: block; width: 100%; touch-action: pan-y; cursor: crosshair; }
 
+/* ---------------------------------------------------------------- express version (express/) */
+/* One reading column, dense « sheet » layout; colors and fonts still come from the themes. */
+.xview { max-width: 46rem; }
+.xhead { padding: 16px 0 4px; }
+.xhead__fx { margin-bottom: 10px; }
+.xhead pre.xhead__fx { margin-top: 0; height: 64px; font-size: 11px; line-height: 1.15; }
+.xhead canvas.xhead__fx { height: clamp(64px, 9vw, 104px); }
+.xhead__text { border-top: var(--rule-w) solid var(--rule-strong); padding-top: 14px; }
+.xhead__kicker { font-family: var(--font-mono); font-size: 13px; color: var(--muted); }
+.xhead__title { font-size: clamp(28px, 4.6vw, 46px); margin-top: 6px; }
+.xhead__lead { margin-top: 8px; font-size: 17px; }
+.xhead__actions { margin-top: 12px; }
+.xhead .fx-rule { margin-top: 14px; }
+
+.xpitfalls__title { font-family: var(--font-mono); font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 6px; }
+.xpitfalls--inline { margin-top: 24px; }
+.xpitfalls--side { margin-top: 28px; }
+.table--compact { font-size: 14px; }
+.table--compact { table-layout: fixed; }
+.table--compact th, .table--compact td { padding: 5px 8px; }
+.table--compact tbody th { white-space: normal; width: 44%; }
+.table--compact thead th:first-child { width: 44%; }
+.table--compact.table--keys tbody th { font-size: 15px; }
+.xside__full { margin: 4px 0 16px; font-size: 14px; }
+
+.xpart { margin-top: 44px; }
+.xpart__title { font-size: clamp(26px, 3.4vw, 36px); border-top: var(--rule-w) solid var(--rule-strong); padding-top: 12px; }
+.xpart__num { font-family: var(--font-mono); color: var(--accent-text); margin-right: .2em; }
+.xsec { margin-top: 30px; scroll-margin-top: calc(var(--header-h) + 12px); }
+.xsec__title { font-size: 21px; }
+.xsec__num { font-family: var(--font-mono); font-size: 14px; color: var(--accent-text); letter-spacing: 0; margin-right: .3em; }
+.xsec__intro { margin-top: 6px; }
+.xsec__list { margin-top: 8px; }
+.xsec__details { margin-top: 6px; }
+.xsec .table-wrap { margin-top: 10px; }
+.xwarn { margin-top: 10px; padding: 4px 0 4px 12px; border-left: 4px solid var(--accent); color: var(--accent-text); }
+.xwarn--step { margin-top: 6px; }
+
+.xsteps { list-style: none; margin-top: 14px; }
+.xstep { scroll-margin-top: calc(var(--header-h) + 12px); }
+.xstep + .xstep { margin-top: 18px; }
+.xstep__head { display: flex; align-items: flex-start; gap: 10px; }
+.xstep__check { flex: none; width: 20px; height: 20px; margin-top: 4px; accent-color: var(--accent); cursor: pointer; }
+.xstep__text { flex: 1; min-width: 0; }
+.xstep__text label { cursor: pointer; }
+.xdetails { flex: none; font-family: var(--font-mono); font-size: 13px; color: var(--muted); white-space: nowrap; padding-top: 3px; }
+.xdetails:hover { color: var(--link); }
+.xstep .cmd { margin-top: 8px; }
+.xstep .cmd + .cmd { margin-top: 4px; }
+.xtoc .toc__part { margin-top: 12px; }
+.xtoc .toc__link { min-height: 30px; padding: 3px 8px; font-size: 14px; }
+.xstep__verify, .xstep__note { margin-top: 8px; font-size: 15px; }
+.xstep__note { color: var(--muted); }
+.xsec--ref .xstep__text { padding-left: 0; }
+
+@media (min-width: 1024px) {
+  .xpitfalls--inline { display: none; }
+  .xhead pre.xhead__fx { height: 80px; font-size: 12px; }
+}
+@media (max-width: 1023px) {
+  .xpitfalls--side { display: none; }
+}
+/* Phones: icon-only Copy button beside the command, so each block stays one row high. */
+@media (max-width: 480px) {
+  .is-express .cmd__pre { padding-top: 14px; padding-right: 58px; }
+  .is-express .copy { left: auto; right: 6px; width: var(--tap); padding: 0; justify-content: center; }
+  .is-express .copy__text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
 }

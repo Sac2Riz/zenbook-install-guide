@@ -1138,5 +1138,300 @@
     "truchetCaption": "Pavage de Truchet, d’après 10 PRINT. Survole-le ou touche-le : l’onde part de ton doigt.",
     "fieldCaption": "Champ de vecteurs : les barres s’orientent vers le curseur.",
     "fig": "Fig."
+  },
+  "express": {
+    "link": "Version express",
+    "meta": {
+      "title": "Arch + Hyprland sur ZenBook Flip 13 — version express",
+      "description": "Toutes les commandes pour installer Arch Linux et Hyprland sur le ZenBook Flip 13, sans les explications."
+    },
+    "brandSub": "version express",
+    "kicker": "ASUS ZenBook Flip 13 · UX362FA · clavier AZERTY",
+    "title": "Arch + Hyprland, version express",
+    "lead": "Toutes les commandes, sans les explications. Si tu bloques, **Détails** ouvre l'étape complète.",
+    "fxWord": "EXPRESS",
+    "fullLink": "Version complète",
+    "toc": "Sur cette page",
+    "details": "Détails",
+    "detailsAria": "Détails : {title} (version complète)",
+    "doneAria": "Étape faite : {title}",
+    "pitfallsTitle": "Touches et pièges",
+    "pitfalls": {
+      "head": [
+        "Quoi",
+        "Comment"
+      ],
+      "rows": [
+        [
+          "`/`",
+          "Maj + :"
+        ],
+        [
+          "`.`",
+          "Maj + ;"
+        ],
+        [
+          "`\\`",
+          "AltGr + 8"
+        ],
+        [
+          "`|`",
+          "AltGr + 6"
+        ],
+        [
+          "`~`",
+          "AltGr + 2, puis Espace"
+        ],
+        [
+          "Le terminal affiche `>`",
+          "Ctrl + C, puis retape la commande"
+        ],
+        [
+          "Commande sur 2 lignes (↪)",
+          "Tape-la sur une seule ligne"
+        ],
+        [
+          "Carte Wi-Fi",
+          "`wlan0` sur la clé, `wlo1` une fois Arch installé"
+        ],
+        [
+          "Rufus",
+          "Choisis le **mode DD**, pas ISO"
+        ],
+        [
+          "Copier / coller dans kitty",
+          "Ctrl + Maj + C / Ctrl + Maj + V"
+        ]
+      ]
+    },
+    "parts": {
+      "base": {
+        "label": "1",
+        "title": "Base Arch"
+      },
+      "dotfiles": {
+        "label": "2",
+        "title": "Dotfiles et après"
+      }
+    },
+    "sections": {
+      "before": {
+        "title": "Avant de commencer",
+        "items": [
+          "**Sauvegarde** C: et D: : tout le SSD sera effacé. Prévois une clé USB de 2 Go, le chargeur et le mot de passe Wi-Fi.",
+          "**Clé USB** : télécharge l'ISO sur [archlinux.org](https://archlinux.org/download/), écris-la avec [Rufus](https://rufus.ie/) en **mode DD**.",
+          "**BIOS** (F2) : *Secure Boot* et *Fast Boot* sur *Disabled*, puis F10. Démarre sur la clé : **Échap**, ligne *UEFI*."
+        ]
+      },
+      "usb": {
+        "title": "Sur la clé USB",
+        "intro": "Une fois sur l'invite `root@archiso`, on passe le clavier en AZERTY, on vérifie le mode UEFI puis on se connecte au Wi-Fi."
+      },
+      "disk": {
+        "title": "Le disque",
+        "intro": "On efface tout le SSD et on crée deux partitions : 1 Go pour le démarrage, le reste en btrfs.",
+        "warn": "⚠ Tout le SSD est effacé : Windows, C: et D:. Vérifie le nom du disque avant."
+      },
+      "base": {
+        "title": "Le système de base",
+        "intro": "On installe le minimum, on enregistre les montages, puis on règle la langue, l'heure, ton compte et le réseau."
+      },
+      "boot": {
+        "title": "Le chargeur de démarrage",
+        "intro": "systemd-boot démarre sur le sous-volume `@`. Toujours dans `arch-chroot`."
+      },
+      "reboot": {
+        "title": "Redémarrage",
+        "intro": "On quitte le système installé et on redémarre sur le SSD."
+      },
+      "login": {
+        "title": "Connexion et Wi-Fi",
+        "intro": "Connecte-toi avec {{user}} et ton mot de passe, puis rebranche le Wi-Fi."
+      },
+      "clone": {
+        "title": "Les dotfiles",
+        "intro": "On clone la configuration à son emplacement définitif.",
+        "warn": "⚠ Ne déplace jamais `~/dotfiles` : toute la configuration pointe dessus."
+      },
+      "scripts": {
+        "title": "Les trois scripts",
+        "intro": "On les lance dans l'ordre, depuis `~/dotfiles`. Les étapes système demandent **[O/n]** : Entrée accepte."
+      },
+      "desktop": {
+        "title": "Premier démarrage du bureau",
+        "intro": "On redémarre sur l'écran de connexion, puis Hyprland."
+      },
+      "keys": {
+        "title": "Raccourcis essentiels",
+        "intro": "Super = la touche Windows. Liste complète : **Super + F1**."
+      },
+      "update": {
+        "title": "Mise à jour",
+        "intro": "Environ une fois par semaine, chargeur branché.",
+        "warn": "⚠ Jamais de mise à jour partielle : pas de `sudo pacman -Sy` seul."
+      },
+      "rollback": {
+        "title": "Retour en arrière avec snapper",
+        "intro": "Une mise à jour pose problème mais le PC démarre encore : on l'annule avec snapper."
+      }
+    },
+    "keys": {
+      "head": [
+        "Raccourci",
+        "Action"
+      ],
+      "rows": [
+        [
+          "Super + T",
+          "Terminal"
+        ],
+        [
+          "Super + D",
+          "Lanceur d'applications"
+        ],
+        [
+          "Super + E",
+          "Fichiers (yazi)"
+        ],
+        [
+          "Super + Q",
+          "Fermer la fenêtre"
+        ],
+        [
+          "Super + & é \" ' …",
+          "Espace de travail 1, 2, 3, 4…"
+        ],
+        [
+          "Super + L",
+          "Verrouiller l'écran"
+        ],
+        [
+          "Super + ²",
+          "Menu d'alimentation"
+        ],
+        [
+          "Super + F1",
+          "Tous les raccourcis"
+        ],
+        [
+          "Ctrl + Maj + C / V",
+          "Copier / coller dans kitty"
+        ],
+        [
+          "Ctrl + Alt + F2",
+          "Console de secours"
+        ]
+      ]
+    },
+    "steps": {
+      "keyboard": {
+        "title": "Clavier AZERTY.",
+        "text": "Le clavier est encore en QWERTY : tape `loqdkeys fr`."
+      },
+      "uefi-check": {
+        "title": "Vérifier le mode UEFI.",
+        "text": "La commande doit afficher `64`."
+      },
+      "wifi-live": {
+        "title": "Wi-Fi et horloge.",
+        "text": "Ton réseau : {{wifi}} (à changer dans **Personnaliser**). Le mot de passe est demandé.",
+        "verify": "Vérification : `timedatectl` indique *System clock synchronized: yes*."
+      },
+      "find-disk": {
+        "title": "Trouver le disque.",
+        "text": "Le SSD est `nvme0n1` (environ 477 Go) ; la clé USB est `sda` (RM = 1)."
+      },
+      "partition": {
+        "title": "Effacer et partitionner.",
+        "warn": "Destructif : efface tout `nvme0n1`."
+      },
+      "format": {
+        "title": "Formater.",
+        "warn": "Destructif."
+      },
+      "subvolumes": {
+        "title": "Créer les sous-volumes.",
+        "text": "`@` = le système, `@home` = tes fichiers."
+      },
+      "mount": {
+        "title": "Tout monter.",
+        "verify": "Vérification : `nvme0n1p2` monté sur `/mnt`, `nvme0n1p1` sur `/mnt/boot`."
+      },
+      "pacstrap": {
+        "title": "Installer la base.",
+        "text": "Une seule ligne, même si elle s'affiche sur plusieurs."
+      },
+      "fstab": {
+        "title": "Enregistrer les montages.",
+        "text": "La deuxième commande rend `/boot` privée.",
+        "verify": "Vérification : le fichier liste `/`, `/home`, `/var/log`, `/var/cache/pacman/pkg`, `/.snapshots` et `/boot`."
+      },
+      "chroot-locale": {
+        "title": "Entrer dans le système, langue et heure.",
+        "text": "Tout ce qui suit se tape après `arch-chroot`. Nom de la machine : {{host}}."
+      },
+      "users": {
+        "title": "Mots de passe et compte.",
+        "text": "Un mot de passe pour root, puis ton compte {{user}} avec `sudo`.",
+        "note": "Rien ne s'affiche quand tu tapes un mot de passe : c'est normal."
+      },
+      "network-service": {
+        "title": "Réseau au démarrage."
+      },
+      "bootloader": {
+        "title": "Installer systemd-boot.",
+        "text": "L'entrée Arch se tape ligne par ligne : le terminal affiche `>` jusqu'à `EOF`.",
+        "note": "Normal : « Not booted with EFI » et des lignes rouges « security hole »."
+      },
+      "reboot-base": {
+        "title": "Redémarrer.",
+        "text": "Retire la clé USB quand l'écran s'éteint."
+      },
+      "first-login": {
+        "title": "Wi-Fi.",
+        "text": "Le mot de passe est demandé."
+      },
+      "clone": {
+        "title": "Cloner."
+      },
+      "pre-install": {
+        "title": "pre-install.sh.",
+        "text": "fstab, snapshots (snapper) et swap zram.",
+        "verify": "Vérification : une ligne avec `subvol=/@snapshots`."
+      },
+      "install": {
+        "title": "install.sh.",
+        "text": "Paquets, configuration et services : 10 à 30 minutes. Mot de passe sudo demandé une fois.",
+        "note": "Normal : « Could not add the Flathub remote ». S'il reste des échecs, relance la même commande."
+      },
+      "post-install": {
+        "title": "post-install.sh.",
+        "text": "Fonds d'écran, applications par défaut, trousseau, écran de connexion.",
+        "note": "Étape 7 : **Nom** et **Adresse e-mail** pour git, ou Entrée pour passer."
+      },
+      "desktop-reboot": {
+        "title": "Redémarrer.",
+        "text": "Sur l'écran **tuigreet**, tape ton nom et ton mot de passe. **Super + T** ouvre un terminal."
+      },
+      "desktop-snapshot": {
+        "title": "Snapshot du bureau qui marche."
+      },
+      "desktop-github": {
+        "title": "GitHub (facultatif).",
+        "text": "GitHub.com, HTTPS, navigateur."
+      },
+      "update-snapshot": {
+        "title": "Snapshot avant."
+      },
+      "update-run": {
+        "title": "Mettre à jour.",
+        "text": "Lis les nouvelles d'Arch, puis garde les réponses par défaut. N'interromps jamais."
+      },
+      "rollback-undo": {
+        "title": "Annuler une mise à jour.",
+        "text": "Dans la liste, repère les numéros avant / après, et remplace `41..42` par les tiens.",
+        "note": "Le PC ne démarre plus : **Détails**, restauration depuis la clé USB."
+      }
+    }
   }
 }

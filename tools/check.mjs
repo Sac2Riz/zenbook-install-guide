@@ -2,7 +2,8 @@
 //   1. i18n/en.json and i18n/fr.json have exactly the same keys (and array lengths);
 //   2. every i18n key referenced by data/guide.json exists, and every page has title/why;
 //   3. no visible text is hardcoded in index.html or js/*.js;
-//   4. every command of data/guide.json is found in the sources (or is a documented derivation).
+//   4. every command of data/guide.json is found in the sources (or is a documented derivation);
+//   5. data/express.json only points to existing commands of data/guide.json, with its texts.
 // Usage: node tools/check.mjs [--dotfiles <path to a zenbook-dotfiles clone>]
 import { readFile, readdir, mkdtemp } from 'node:fs/promises';
 import { execFileSync } from 'node:child_process';
@@ -57,7 +58,8 @@ if (!missing) ok('all referenced keys exist in both languages');
 /* 3. hardcoded text */
 console.log('\n3. Hardcoded visible text');
 let hard = 0;
-const html = await read('index.html');
+for (const page of ['index.html', 'express/index.html']) {
+const html = await read(page);
 const visible = html
   .replace(/<script[\s\S]*?<\/script>/g, '')
   .replace(/<style[\s\S]*?<\/style>/g, '')
@@ -66,8 +68,9 @@ const visible = html
   .replace(/<[^>]+>/g, ' ')
   .replace(/&[a-z]+;/g, ' ')
   .trim();
-if (visible) { fail(`index.html contains visible text: « ${visible.slice(0, 80)} »`); hard++; }
-for (const attr of html.matchAll(/\s(?:title|aria-label|alt|placeholder)="([^"]+)"/g)) { fail(`index.html attribute with text: ${attr[0].trim()}`); hard++; }
+if (visible) { fail(`${page} contains visible text: « ${visible.slice(0, 80)} »`); hard++; }
+for (const attr of html.matchAll(/\s(?:title|aria-label|alt|placeholder)="([^"]+)"/g)) { fail(`${page} attribute with text: ${attr[0].trim()}`); hard++; }
+}
 for (const file of (await readdir(join(root, 'js'))).filter(f => f.endsWith('.js'))) {
   const lines = (await read(`js/${file}`)).split('\n');
   lines.forEach((line, i) => {
@@ -120,6 +123,42 @@ if (derived.length) {
 }
 for (const r of unknown) fail(`[${r.id}] not found in any source: ${r.cmd.split('\n')[0]}`);
 if (args.includes('--verbose')) for (const r of exact) console.log(`      [${r.id}] ${r.cmd.split('\n')[0]}  ←  ${r.where.join(', ')}`);
+
+/* 5. express version */
+console.log('\n5. Express version (data/express.json)');
+const express = await json('data/express.json');
+let xbad = 0, xcmds = 0;
+const xfail = msg => { fail(msg); xbad++; };
+const xneed = key => { for (const [name, d] of [['en', en], ['fr', fr]]) if (get(d, key) === undefined) xfail(`${name}.json misses ${key}`); };
+if (JSON.stringify(express).includes('"c":')) xfail('data/express.json contains a command: commands belong in data/guide.json');
+const xids = new Set();
+for (const part of express.parts) {
+  xneed(`express.parts.${part.id}.title`); xneed(`express.parts.${part.id}.label`);
+  for (const section of part.sections) {
+    const key = `express.sections.${section.id}`;
+    xneed(`${key}.title`);
+    if (section.warn) xneed(`${key}.warn`);
+    if (section.list) xneed(`${key}.items`);
+    if (section.table) xneed(section.table);
+    if (section.details && !guide.pages[section.details]) xfail(`section ${section.id}: unknown details page ${section.details}`);
+    for (const step of section.steps) {
+      const id = step.id || step.page;
+      if (xids.has(id)) xfail(`duplicate express step id ${id}`);
+      xids.add(id);
+      xneed(`express.steps.${id}.title`);
+      const page = guide.pages[step.page];
+      if (!page) { xfail(`step ${id}: unknown page ${step.page}`); continue; }
+      for (const i of [...(step.cmds || []), ...(step.verify || [])]) {
+        if (!page.blocks[i] || page.blocks[i].t !== 'cmd') xfail(`step ${id}: block ${i} of ${step.page} is not a command`);
+        else xcmds++;
+      }
+      if (!step.cmds) xcmds += page.blocks.filter(b => b.t === 'cmd' && b.zone !== 'trouble').length;
+    }
+  }
+}
+const extraSteps = Object.keys(en.express.steps).filter(id => !xids.has(id));
+if (extraSteps.length) xfail(`unused express.steps keys: ${extraSteps.join(', ')}`);
+if (!xbad) ok(`${xids.size} steps, ${xcmds} commands, all taken from data/guide.json; texts present in both languages`);
 
 console.log(failures ? `\n${failures} problem(s) found.` : '\nAll checks passed.');
 process.exit(failures ? 1 : 0);

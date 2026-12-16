@@ -3,7 +3,7 @@
 // third-party requests, horizontal overflow, Copy buttons, personalisation, progress,
 // reduced motion, external links, and screenshots.
 // Usage: node tools/serve.mjs  (in another terminal), then
-//        node tools/browser-check.mjs [outDir] [--base http://localhost:8000/] [--browser path]
+//        node tools/browser-check.mjs [outDir] [--base http://localhost:8000/] [--browser path] [--express-only]
 import { spawn } from 'node:child_process';
 import { mkdir, writeFile, mkdtemp, readFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
@@ -111,7 +111,7 @@ async function go(hash) {
 }
 async function screenshot(name, fullPage = true) {
   const metrics = await send('Page.getLayoutMetrics');
-  const height = Math.min(Math.ceil(metrics.cssContentSize.height), 6000);
+  const height = Math.min(Math.ceil(metrics.cssContentSize.height), 16000);
   const width = Math.ceil(metrics.cssLayoutViewport.clientWidth);
   const shot = await send('Page.captureScreenshot', fullPage
     ? { format: 'png', captureBeyondViewport: true, clip: { x: 0, y: 0, width, height, scale: 1 } }
@@ -125,9 +125,11 @@ const guide = JSON.parse(await readFile(join(root, 'data/guide.json'), 'utf8'));
 const KIND = { step: 'step', after: 'after', extra: 'extra' };
 const routes = ['#/', ...guide.parts.flatMap(p => p.pages.map(id => `#/${KIND[p.kind]}/${id}`)), '#/glossary', '#/credits'];
 
+const externalLinks = new Set();
+const expressOnly = args.includes('--express-only');
+if (!expressOnly) {
 /* 1. every route, 2 themes × 2 languages × 2 widths */
 console.log('\n1. Routes × themes × languages × widths');
-const externalLinks = new Set();
 for (const width of [375, 1440]) {
   await setViewport(width);
   for (const theme of ['trame', 'essaim']) {
@@ -278,6 +280,97 @@ const shotB = (await send('Page.captureScreenshot', { format: 'png', clip: { x: 
 if (shotA === shotB) pass('Essaim particles are static with reduced motion'); else problem('Essaim particles still move with reduced motion');
 await send('Emulation.setEmulatedMedia', { features: [] });
 drainEvents('interactions');
+}
+
+/* 8. Express version (express/): one page, same checks, separate progress */
+console.log('\n8. Express version');
+const express = JSON.parse(await readFile(join(root, 'data/express.json'), 'utf8'));
+const XURL = new URL('express/', BASE).href;
+async function loadExpress(theme, lang) {
+  await send('Page.navigate', { url: XURL });
+  await waitFor('document.readyState === "complete"');
+  await evaluate(`localStorage.setItem('zig.theme.v1', '${theme}'); localStorage.setItem('zig.lang.v1', '${lang}'); true`);
+  await send('Page.reload', { ignoreCache: true });
+  await sleep(300);
+  await waitFor(`document.readyState === 'complete' && document.documentElement.dataset.theme === '${theme}' && document.documentElement.lang === '${lang}' && !!document.querySelector('main h1')`);
+  await sleep(150);
+}
+for (const width of [375, 1440]) {
+  await setViewport(width);
+  for (const theme of ['trame', 'essaim']) {
+    for (const lang of ['fr', 'en']) {
+      const ctx = `express ${theme}/${lang}/${width}`;
+      events.length = 0;
+      await loadExpress(theme, lang);
+      const r = await evaluate(`({
+        h1: document.querySelectorAll('main h1').length,
+        over: Math.max(document.documentElement.scrollWidth, window.innerWidth) - ${width},
+        keys: [...document.querySelectorAll('main, header, aside, footer')].map(n => n.innerText).join(' ').match(/\\b(?:ui|express|pages|parts)\\.[a-z][\\w.-]+\\b/g) || [],
+        links: [...document.querySelectorAll('a[href^="http"]')].map(a => a.href),
+        steps: document.querySelectorAll('main .xstep').length,
+        checks: document.querySelectorAll('main .xstep__check').length,
+      })`);
+      if (r.h1 !== 1) problem(`${ctx}: ${r.h1} h1 elements`);
+      if (r.keys.length) problem(`${ctx}: raw i18n keys shown: ${r.keys.slice(0, 3).join(', ')}`);
+      r.links.forEach(l => externalLinks.add(l));
+      if (theme === 'essaim') await sleep(2500); else await sleep(900);
+      if (lang === 'fr') {
+        await screenshot(`express-${theme}-${width}`);
+        if (width === 375) {
+          await evaluate(`document.getElementById('btn-menu').click(); true`);
+          await sleep(400);
+          await screenshot(`express-${theme}-${width}-menu`, false);
+          await evaluate(`document.getElementById('toc-drawer').close(); true`);
+        }
+      }
+      drainEvents(ctx);
+      if (r.over > 0) problem(`${ctx}: horizontal overflow +${r.over}px`);
+      else pass(`${ctx}: ${r.steps} steps (${r.checks} with a checkbox), no overflow`);
+    }
+  }
+}
+
+// Copy: every button copies exactly the guide.json command, in page order.
+await setViewport(375);
+await loadExpress('trame', 'fr');
+const xExpected = [];
+for (const part of express.parts) for (const section of part.sections) for (const step of section.steps) {
+  const pg = guide.pages[step.page];
+  const main = step.cmds ? step.cmds.map(i => pg.blocks[i]) : pg.blocks.filter(b => b.t === 'cmd' && b.zone !== 'trouble');
+  for (const b of [...main, ...(step.verify || []).map(i => pg.blocks[i])]) xExpected.push(b.c.replace(/\{\{(\w+)\}\}/g, (m, n) => ({ ...guide.defaults, github: 'ton-pseudo' })[n]));
+}
+await evaluate(`window.__copied = []; navigator.clipboard.writeText = async t => { window.__copied.push(t); }; document.querySelectorAll('main .cmd .copy').forEach(b => b.click()); true`);
+await sleep(200);
+const xGot = await evaluate('window.__copied');
+const xBad = xExpected.map((c, i) => (xGot[i] === c ? null : i)).filter(i => i !== null);
+if (xGot.length === xExpected.length && !xBad.length) pass(`express: ${xGot.length} Copy buttons copy the exact guide.json command (raw, no ↪)`);
+else problem(`express copy mismatch: ${xGot.length} copied, ${xExpected.length} expected, first bad #${xBad[0]}: ${JSON.stringify(xGot[xBad[0]])}`);
+
+// Details links point to existing routes of the full guide.
+const details = await evaluate(`[...document.querySelectorAll('main .xdetails')].map(a => a.getAttribute('href'))`);
+const badDetails = details.filter(h => { const m = /^\.\.\/#\/(step|after|extra)\/([\w-]+)$/.exec(h); return !m || !guide.pages[m[2]]; });
+if (!badDetails.length) pass(`express: ${details.length} « Détails » links point to existing full-guide steps`); else problem(`express: bad details links ${badDetails.join(', ')}`);
+const fullLink = await evaluate(`!!document.querySelector('main a[href="../"]')`);
+if (fullLink) pass('express: link to the full version at the top'); else problem('express: no link to the full version');
+
+// Separate progress.
+await evaluate(`localStorage.setItem('zig.progress.v1', '[]'); document.querySelector('main .xstep__check').click(); true`);
+await sleep(100);
+await send('Page.reload');
+await waitFor('!!document.querySelector("main .xstep__check")');
+const xprog = await evaluate(`({ checked: document.querySelector('main .xstep__check').checked, own: localStorage.getItem('zig.progress.express.v1'), full: localStorage.getItem('zig.progress.v1'), now: document.querySelector('.toc-column [role=progressbar], #toc-drawer [role=progressbar]').getAttribute('aria-valuenow') })`);
+if (xprog.checked && xprog.now === '1' && xprog.own.includes('keyboard') && xprog.full === '[]') pass('express: progress kept after reload, in its own key (full guide untouched)');
+else problem(`express: progress ${JSON.stringify(xprog)}`);
+await evaluate(`window.confirm = () => true; document.querySelector('#toc-drawer .link-btn, .toc-column .link-btn').click(); true`);
+await sleep(100);
+const xreset = await evaluate(`!document.querySelector('main .xstep__check').checked && localStorage.getItem('zig.progress.express.v1') === '[]'`);
+if (xreset) pass('express: reset progress works'); else problem('express: reset failed');
+
+// Discreet link from the full guide.
+await load('trame', 'fr', '#/');
+const backLink = await evaluate(`!!document.querySelector('a[href="express/"]')`);
+if (backLink) pass('full guide: discreet « Version express » link present'); else problem('full guide: no link to the express version');
+drainEvents('express interactions');
 
 /* 7. External links */
 console.log('\n7. External links');
