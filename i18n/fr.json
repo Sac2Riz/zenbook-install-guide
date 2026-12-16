@@ -1151,7 +1151,7 @@
     "lead": "Toutes les commandes, sans les explications.",
     "fxWord": "EXPRESS",
     "toc": "Sur cette page",
-    "doneAria": "Étape faite : {title}",
+    "toTop": "Remonter en haut de la page",
     "pitfallsTitle": "Touches et pièges",
     "pitfalls": {
       "head": [

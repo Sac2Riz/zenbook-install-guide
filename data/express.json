@@ -1,5 +1,5 @@
 {
-  "_comment": "Structure of the express version. No command here: each step shows commands of data/guide.json, by page id and block index (cmds: all main commands of the page when omitted; verify: commands shown after the « Check » line). Texts live in i18n under express.*. Sections with ref: true have no checkbox.",
+  "_comment": "Structure of the express version. No command here: each step shows commands of data/guide.json, by page id and block index (cmds: all main commands of the page when omitted; verify: commands shown after the « Check » line). Texts live in i18n under express.*.",
   "parts": [
     {
       "id": "base",
@@ -114,13 +114,11 @@
       "sections": [
         {
           "id": "keys",
-          "ref": true,
           "table": "express.keys",
           "steps": []
         },
         {
           "id": "update",
-          "ref": true,
           "warn": true,
           "steps": [
             {
@@ -137,7 +135,6 @@
         },
         {
           "id": "rollback",
-          "ref": true,
           "steps": [
             {
               "id": "rollback-undo",

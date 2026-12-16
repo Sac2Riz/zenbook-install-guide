@@ -3,14 +3,11 @@ import { load, save, KEYS } from './store.js';
 
 let done = new Set();
 let counted = [];
-let key = KEYS.progress;
 const listeners = new Set();
 
-// storageKey: the express version keeps its own progress.
-export function init(stepIds, storageKey = KEYS.progress) {
+export function init(stepIds) {
   counted = stepIds;
-  key = storageKey;
-  const stored = load(key, []);
+  const stored = load(KEYS.progress, []);
   done = new Set(Array.isArray(stored) ? stored.filter(id => counted.includes(id)) : []);
 }
 
@@ -31,6 +28,6 @@ export function reset() {
 }
 
 function persist() {
-  save(key, [...done]);
+  save(KEYS.progress, [...done]);
   listeners.forEach(fn => fn());
 }

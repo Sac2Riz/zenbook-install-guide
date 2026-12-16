@@ -73,7 +73,7 @@ css/theme-trame.css   « Trame » theme (light, Swiss grid, red)
 css/theme-essaim.css  « Essaim » theme (dark green, cream, vermilion)
 js/app.js             hash router, rendering of pages from data + i18n
 js/express.js         rendering of the one-page express version
-js/ui.js              header, dialogs, callouts, tables, command blocks, progress panel (both versions)
+js/ui.js              header, dialogs, callouts, tables, command blocks (both versions), progress panel
 js/i18n.js            language detection, loading, lookup
 js/store.js           safe localStorage wrapper and storage keys
 js/dom.js             element and SVG icon helpers
@@ -109,8 +109,9 @@ author's request); the full guide links to the express version.
 - Texts live under `express.*` in both i18n files. Step texts are keyed by step id
   (`step.id`, or the page id).
 - Same themes, header buttons, personalisation, language and theme memory as the full
-  guide (shared code in `js/ui.js`). Progress is separate: `zig.progress.express.v1`.
-- One reading column at every width; on desktop the fixed left column holds progress,
+  guide (shared code in `js/ui.js`). No progress bar and no checkboxes; a back-to-top button
+  appears at the bottom right once the reader scrolls down.
+- One reading column at every width; on desktop the fixed left column holds the
   sections and the « Keys and pitfalls » table. On phones the Copy button is icon-only.
 - When a page or a command of `guide.json` changes, check the indexes in `express.json`:
   `node tools/check.mjs` fails when an index no longer points to a command.

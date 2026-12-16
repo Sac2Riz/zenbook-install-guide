@@ -26,7 +26,6 @@ export function saveRaw(key, value) {
 
 export const KEYS = {
   progress: 'zig.progress.v1',
-  expressProgress: 'zig.progress.express.v1',
   personal: 'zig.personal.v1',
   theme: 'zig.theme.v1',
   lang: 'zig.lang.v1',

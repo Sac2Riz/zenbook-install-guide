@@ -373,18 +373,18 @@ Model of tone and length: `sources/guide-base.md`.
   dialog of the header. Desktop: in the fixed left column; phone: at the top of the page.
 - **Commands**: only from `data/guide.json`, referenced by page id and block index in
   `data/express.json` (no command text there). Copy is raw, as in the full guide.
-- **Progress**: checkboxes on every installation step (not on the reference sections
-  keybindings / updating / rolling back), stored in `zig.progress.express.v1`, separate from
-  the full guide. Same progress bar and reset.
+- **No progress**: no progress bar and no checkboxes (removed on the author's request).
+- **Back to top**: a round button at the bottom right, shown once the reader has scrolled
+  400 px, scrolls back to the top (smoothly unless reduced motion) and focuses the title.
 - **Links**: no link from the express version to the full guide. The full guide has a
   discreet « Express version » link (table of contents and footer).
 - **Design**: same two themes, header and dialogs. Smaller ASCII effect, in the header only.
-  Single reading column (46rem) at every width; desktop: fixed left column with progress,
+  Single reading column (46rem) at every width; desktop: fixed left column with the
   sections and pitfalls; in the Essaim theme its links scramble on hover, as in the full
   guide. Phones: icon-only Copy button beside the command.
 - **Checks**: `tools/check.mjs` § 5 (references, texts in both languages, no command in
   express.json), `tools/browser-check.mjs` § 8 (2 themes × 2 languages × 375 / 1440 px,
-  overflow, console, Copy, no link to the full guide, separate progress, screenshots).
+  overflow, console, Copy, no link to the full guide, no progress, back-to-top, screenshots).
 
 ## 9. Validation checklist
 

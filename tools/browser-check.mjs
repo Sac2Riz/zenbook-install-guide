@@ -308,7 +308,7 @@ for (const width of [375, 1440]) {
         keys: [...document.querySelectorAll('main, header, aside, footer')].map(n => n.innerText).join(' ').match(/\\b(?:ui|express|pages|parts)\\.[a-z][\\w.-]+\\b/g) || [],
         links: [...document.querySelectorAll('a[href^="http"]')].map(a => a.href),
         steps: document.querySelectorAll('main .xstep').length,
-        checks: document.querySelectorAll('main .xstep__check').length,
+        checks: document.querySelectorAll('main input[type=checkbox], .header-progress, .progress-line, [role=progressbar]').length,
         scramble: document.querySelectorAll('#toc-column [data-scramble]').length,
       })`);
       if (theme === 'essaim' && width === 1440) {
@@ -337,7 +337,8 @@ for (const width of [375, 1440]) {
       }
       drainEvents(ctx);
       if (r.over > 0) problem(`${ctx}: horizontal overflow +${r.over}px`);
-      else pass(`${ctx}: ${r.steps} steps (${r.checks} with a checkbox), no overflow`);
+      else if (r.checks) problem(`${ctx}: ${r.checks} progress elements or checkboxes left`);
+      else pass(`${ctx}: ${r.steps} steps, no progress or checkbox, no overflow`);
     }
   }
 }
@@ -362,18 +363,16 @@ else problem(`express copy mismatch: ${xGot.length} copied, ${xExpected.length} 
 const backLinks = await evaluate(`[...document.querySelectorAll('a')].filter(a => a.getAttribute('href').startsWith('../')).length`);
 if (!backLinks) pass('express: no link to the full version'); else problem(`express: ${backLinks} links to the full version`);
 
-// Separate progress.
-await evaluate(`localStorage.setItem('zig.progress.v1', '[]'); document.querySelector('main .xstep__check').click(); true`);
-await sleep(100);
-await send('Page.reload');
-await waitFor('!!document.querySelector("main .xstep__check")');
-const xprog = await evaluate(`({ checked: document.querySelector('main .xstep__check').checked, own: localStorage.getItem('zig.progress.express.v1'), full: localStorage.getItem('zig.progress.v1'), now: document.querySelector('.toc-column [role=progressbar], #toc-drawer [role=progressbar]').getAttribute('aria-valuenow') })`);
-if (xprog.checked && xprog.now === '1' && xprog.own.includes('keyboard') && xprog.full === '[]') pass('express: progress kept after reload, in its own key (full guide untouched)');
-else problem(`express: progress ${JSON.stringify(xprog)}`);
-await evaluate(`window.confirm = () => true; document.querySelector('#toc-drawer .link-btn, .toc-column .link-btn').click(); true`);
-await sleep(100);
-const xreset = await evaluate(`!document.querySelector('main .xstep__check').checked && localStorage.getItem('zig.progress.express.v1') === '[]'`);
-if (xreset) pass('express: reset progress works'); else problem('express: reset failed');
+// Back-to-top button: hidden at the top, shown after scrolling, brings the reader back up.
+const topHidden = await evaluate(`document.getElementById('btn-top').hidden`);
+await evaluate(`window.scrollTo(0, document.body.scrollHeight); true`);
+await sleep(300);
+const topShown = await evaluate(`(() => { const b = document.getElementById('btn-top'); const r = b.getBoundingClientRect(); return !b.hidden && r.right <= innerWidth && r.bottom <= innerHeight && !!b.getAttribute('aria-label'); })()`);
+await evaluate(`document.getElementById('btn-top').click(); true`);
+await waitFor('window.scrollY === 0', 4000).catch(() => {});
+const backUp = await evaluate(`window.scrollY === 0 && document.activeElement === document.querySelector('main h1')`);
+if (topHidden && topShown && backUp) pass('express: back-to-top button appears after scrolling, bottom right, and goes back to the title');
+else problem(`express: back-to-top ${JSON.stringify({ topHidden, topShown, backUp })}`);
 
 // Discreet link from the full guide.
 await load('trame', 'fr', '#/');
