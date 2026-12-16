@@ -1,9 +1,9 @@
 // Minimal, safe inline markup for translated strings. Everything becomes DOM nodes built with
 // textContent; no string is ever parsed as HTML.
-//   `code`  **bold**  *em*  [label](https://… or #/…)  {{user}} placeholder
+//   `code`  **bold**  *em*  [label](https://…)  {{user}} placeholder
 import { el } from './dom.js';
 import { t } from './i18n.js';
-import { value as personalValue } from './personalise.js';
+import { value as placeholderValue } from './placeholders.js';
 
 const TOKEN = /(`[^`]+`)|(\*\*.+?\*\*)|(\*[^*\s][^*]*\*)|(\[[^\]]+\]\([^)\s]+\))|(\{\{(\w+)\}\})/g;
 
@@ -40,13 +40,12 @@ function withPlaceholders(text) {
 }
 
 export function placeholder(name) {
-  return el('span', { class: 'ph', dataset: { ph: name }, title: t('ui.placeholder') }, personalValue(name));
+  return el('span', { class: 'ph', dataset: { ph: name } }, placeholderValue(name));
 }
 
 function makeLink(source) {
   const m = /^\[([^\]]+)\]\(([^)\s]+)\)$/.exec(source);
   const [, label, href] = m;
-  if (href.startsWith('#/')) return el('a', { href }, rich(label));
   if (!/^https:\/\//.test(href)) return document.createTextNode(label);
   return externalLink(href, rich(label));
 }

@@ -319,7 +319,7 @@ a.gloss { color: inherit; text-decoration-style: dotted; text-decoration-color: 
 pre.fx-truchet, pre.fx-field, pre.fx-rule { width: 100%; min-width: 0; max-width: 100%; font-family: var(--font-mono); white-space: pre; overflow: hidden; user-select: none; -webkit-user-select: none; }
 canvas.fx-title { display: block; width: 100%; touch-action: pan-y; cursor: crosshair; }
 
-/* ---------------------------------------------------------------- express version (express/) */
+/* ---------------------------------------------------------------- page (js/express.js) */
 /* One reading column, dense « sheet » layout; colors and fonts still come from the themes. */
 .xview { max-width: 46rem; }
 .xhead { padding: 16px 0 4px; }

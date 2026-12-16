@@ -1,347 +1,191 @@
 {
-  "version": 1,
+  "version": 2,
   "repo": "https://github.com/Sac2Riz/zenbook-dotfiles",
   "defaults": { "user": "user", "host": "zenbook", "wifi": "MyWiFi" },
-  "sourceValues": { "user": "user", "host": "zenbook", "wifi": "MaBox", "github": "TON_PSEUDO" },
-  "parts": [
-    { "id": "prepare", "kind": "step", "pages": ["download-iso", "bios", "boot-usb"] },
-    { "id": "live", "kind": "step", "pages": ["keyboard", "uefi-check", "wifi-live", "ssh-optional"] },
-    { "id": "disk", "kind": "step", "pages": ["find-disk", "partition", "format", "subvolumes", "mount"] },
-    { "id": "base", "kind": "step", "pages": ["pacstrap", "fstab", "chroot-locale", "users", "network-service", "bootloader", "reboot-base"] },
-    { "id": "dotfiles", "kind": "step", "pages": ["first-login", "clone", "pre-install", "install", "post-install", "reboot-desktop"] },
-    { "id": "after", "kind": "after", "pages": ["keybinds", "update", "rollback"] },
-    { "id": "extras", "kind": "extra", "pages": ["fork", "claude-code"] }
-  ],
+  "sourceValues": { "user": "user", "host": "zenbook", "wifi": "MaBox" },
   "pages": {
-    "download-iso": {
-      "prompt": "",
-      "blocks": [
-        { "t": "list", "k": "pages.download-iso.items", "ordered": true },
-        { "t": "link", "href": "https://archlinux.org/download/", "k": "pages.download-iso.linkArch" },
-        { "t": "link", "href": "https://rufus.ie/", "k": "pages.download-iso.linkRufus" },
-        { "t": "note", "k": "pages.download-iso.ddNote" }
-      ]
-    },
-    "bios": {
-      "prompt": "",
-      "blocks": [
-        { "t": "list", "k": "pages.bios.items", "ordered": true }
-      ]
-    },
-    "boot-usb": {
-      "prompt": "",
-      "blocks": [
-        { "t": "list", "k": "pages.boot-usb.items", "ordered": true },
-        { "t": "note", "k": "pages.boot-usb.phoneNote" }
-      ]
-    },
     "keyboard": {
       "prompt": "#",
-      "blocks": [
-        { "t": "p", "k": "pages.keyboard.qwerty" },
-        { "t": "cmd", "c": "loadkeys fr", "src": "G" },
-        { "t": "h", "k": "pages.keyboard.keysHeading" },
-        { "t": "azerty" },
-        { "t": "note", "k": "pages.keyboard.oneLine" },
-        { "t": "note", "k": "pages.keyboard.continuation" }
+      "commands": [
+        { "c": "loadkeys fr", "src": "G" }
       ]
     },
     "uefi-check": {
       "prompt": "#",
-      "blocks": [
-        { "t": "cmd", "c": "cat /sys/firmware/efi/fw_platform_size", "src": "G" }
+      "commands": [
+        { "c": "cat /sys/firmware/efi/fw_platform_size", "src": "G" }
       ]
     },
     "wifi-live": {
       "prompt": "#",
-      "blocks": [
-        { "t": "p", "k": "pages.wifi-live.replace" },
-        { "t": "cmd", "c": "iwctl station wlan0 scan", "src": "G" },
-        { "t": "cmd", "c": "iwctl station wlan0 get-networks", "src": "G" },
-        { "t": "cmd", "c": "iwctl station wlan0 connect \"{{wifi}}\"", "src": "G", "k": "pages.wifi-live.connectLabel" },
-        { "t": "cmd", "c": "ping -c 3 archlinux.org", "src": "G", "k": "pages.wifi-live.pingLabel" },
-        { "t": "cmd", "c": "timedatectl", "src": "G", "k": "pages.wifi-live.clockLabel" },
-        { "t": "cmd", "c": "iwctl device list", "src": "G", "zone": "trouble", "k": "pages.wifi-live.deviceLabel" }
-      ]
-    },
-    "ssh-optional": {
-      "prompt": "#",
-      "optional": true,
-      "blocks": [
-        { "t": "p", "k": "pages.ssh-optional.intro" },
-        { "t": "cmd", "c": "passwd", "src": "G", "k": "pages.ssh-optional.passwdLabel" },
-        { "t": "cmd", "c": "ip -brief addr", "src": "G", "k": "pages.ssh-optional.addrLabel" },
-        { "t": "cmd", "c": "ssh root@192.168.1.42", "src": "G", "p": "PS>", "k": "pages.ssh-optional.sshLabel" }
+      "commands": [
+        { "c": "iwctl station wlan0 scan", "src": "G" },
+        { "c": "iwctl station wlan0 get-networks", "src": "G" },
+        { "c": "iwctl station wlan0 connect \"{{wifi}}\"", "src": "G" },
+        { "c": "ping -c 3 archlinux.org", "src": "G" },
+        { "c": "timedatectl", "src": "G" }
       ]
     },
     "find-disk": {
       "prompt": "#",
-      "blocks": [
-        { "t": "cmd", "c": "lsblk", "src": "G" },
-        { "t": "table", "k": "pages.find-disk.table" },
-        { "t": "warn", "k": "pages.find-disk.erased" }
+      "commands": [
+        { "c": "lsblk", "src": "G" }
       ]
     },
     "partition": {
       "prompt": "#",
-      "destructive": true,
-      "blocks": [
-        { "t": "warn", "k": "pages.partition.warning" },
-        { "t": "cmd", "c": "sgdisk --zap-all /dev/nvme0n1", "src": "G", "k": "pages.partition.zapLabel" },
-        { "t": "cmd", "c": "sgdisk -n1:0:+1G -t1:ef00 -c1:EFI -n2:0:0 -t2:8300 -c2:ARCH /dev/nvme0n1", "src": "G", "k": "pages.partition.createLabel" }
+      "commands": [
+        { "c": "sgdisk --zap-all /dev/nvme0n1", "src": "G" },
+        { "c": "sgdisk -n1:0:+1G -t1:ef00 -c1:EFI -n2:0:0 -t2:8300 -c2:ARCH /dev/nvme0n1", "src": "G" }
       ]
     },
     "format": {
       "prompt": "#",
-      "destructive": true,
-      "blocks": [
-        { "t": "warn", "k": "pages.format.warning" },
-        { "t": "cmd", "c": "mkfs.fat -F32 -n EFI /dev/nvme0n1p1", "src": "G", "k": "pages.format.efiLabel" },
-        { "t": "cmd", "c": "mkfs.btrfs -f -L ARCH /dev/nvme0n1p2", "src": "G", "k": "pages.format.btrfsLabel" }
+      "commands": [
+        { "c": "mkfs.fat -F32 -n EFI /dev/nvme0n1p1", "src": "G" },
+        { "c": "mkfs.btrfs -f -L ARCH /dev/nvme0n1p2", "src": "G" }
       ]
     },
     "subvolumes": {
       "prompt": "#",
-      "blocks": [
-        { "t": "table", "k": "pages.subvolumes.table" },
-        { "t": "cmd", "c": "mount /dev/nvme0n1p2 /mnt", "src": "G" },
-        { "t": "cmd", "c": "btrfs subvolume create /mnt/@", "src": "G" },
-        { "t": "cmd", "c": "btrfs subvolume create /mnt/@home", "src": "G" },
-        { "t": "cmd", "c": "btrfs subvolume create /mnt/@log", "src": "G" },
-        { "t": "cmd", "c": "btrfs subvolume create /mnt/@pkg", "src": "G" },
-        { "t": "cmd", "c": "btrfs subvolume create /mnt/@snapshots", "src": "G" },
-        { "t": "cmd", "c": "umount /mnt", "src": "G" }
+      "commands": [
+        { "c": "mount /dev/nvme0n1p2 /mnt", "src": "G" },
+        { "c": "btrfs subvolume create /mnt/@", "src": "G" },
+        { "c": "btrfs subvolume create /mnt/@home", "src": "G" },
+        { "c": "btrfs subvolume create /mnt/@log", "src": "G" },
+        { "c": "btrfs subvolume create /mnt/@pkg", "src": "G" },
+        { "c": "btrfs subvolume create /mnt/@snapshots", "src": "G" },
+        { "c": "umount /mnt", "src": "G" }
       ]
     },
     "mount": {
       "prompt": "#",
-      "blocks": [
-        { "t": "cmd", "c": "o=noatime,compress=zstd", "src": "G", "k": "pages.mount.optionsLabel" },
-        { "t": "cmd", "c": "mount -o $o,subvol=@ /dev/nvme0n1p2 /mnt", "src": "G" },
-        { "t": "cmd", "c": "mkdir -p /mnt/{boot,home,var/log,var/cache/pacman/pkg,.snapshots}", "src": "G", "k": "pages.mount.mkdirLabel" },
-        { "t": "cmd", "c": "mount -o $o,subvol=@home /dev/nvme0n1p2 /mnt/home", "src": "G" },
-        { "t": "cmd", "c": "mount -o $o,subvol=@log /dev/nvme0n1p2 /mnt/var/log", "src": "G" },
-        { "t": "cmd", "c": "mount -o $o,subvol=@pkg /dev/nvme0n1p2 /mnt/var/cache/pacman/pkg", "src": "G" },
-        { "t": "cmd", "c": "mount -o $o,subvol=@snapshots /dev/nvme0n1p2 /mnt/.snapshots", "src": "G" },
-        { "t": "cmd", "c": "mount /dev/nvme0n1p1 /mnt/boot", "src": "G" },
-        { "t": "cmd", "c": "lsblk", "src": "G", "k": "pages.mount.checkLabel" }
+      "commands": [
+        { "c": "o=noatime,compress=zstd", "src": "G" },
+        { "c": "mount -o $o,subvol=@ /dev/nvme0n1p2 /mnt", "src": "G" },
+        { "c": "mkdir -p /mnt/{boot,home,var/log,var/cache/pacman/pkg,.snapshots}", "src": "G" },
+        { "c": "mount -o $o,subvol=@home /dev/nvme0n1p2 /mnt/home", "src": "G" },
+        { "c": "mount -o $o,subvol=@log /dev/nvme0n1p2 /mnt/var/log", "src": "G" },
+        { "c": "mount -o $o,subvol=@pkg /dev/nvme0n1p2 /mnt/var/cache/pacman/pkg", "src": "G" },
+        { "c": "mount -o $o,subvol=@snapshots /dev/nvme0n1p2 /mnt/.snapshots", "src": "G" },
+        { "c": "mount /dev/nvme0n1p1 /mnt/boot", "src": "G" },
+        { "c": "lsblk", "src": "G" }
       ]
     },
     "pacstrap": {
       "prompt": "#",
-      "blocks": [
-        { "t": "cmd", "c": "pacstrap -K /mnt base linux linux-firmware intel-ucode btrfs-progs sudo nano man-db networkmanager git mesa vulkan-intel intel-media-driver sof-firmware intel-gpu-tools", "src": "R+G", "derived": "README package list (written over two lines with a trailing backslash) after the guide's 'pacstrap -K /mnt'" },
-        { "t": "note", "k": "pages.pacstrap.oneLine" },
-        { "t": "table", "k": "pages.pacstrap.table" }
+      "commands": [
+        { "c": "pacstrap -K /mnt base linux linux-firmware intel-ucode btrfs-progs sudo nano man-db networkmanager git mesa vulkan-intel intel-media-driver sof-firmware intel-gpu-tools", "src": "R+G", "derived": "README package list (written over two lines with a trailing backslash) after the guide's 'pacstrap -K /mnt'" }
       ]
     },
     "fstab": {
       "prompt": "#",
-      "blocks": [
-        { "t": "cmd", "c": "genfstab -U /mnt >> /mnt/etc/fstab", "src": "G" },
-        { "t": "cmd", "c": "cat /mnt/etc/fstab", "src": "G", "k": "pages.fstab.catLabel" },
-        { "t": "p", "k": "pages.fstab.bootPrivate" },
-        { "t": "cmd", "c": "sed -i 's/fmask=0022,dmask=0022/fmask=0077,dmask=0077/' /mnt/etc/fstab", "src": "G" },
-        { "t": "note", "k": "pages.fstab.subvolidNote" }
+      "commands": [
+        { "c": "genfstab -U /mnt >> /mnt/etc/fstab", "src": "G" },
+        { "c": "cat /mnt/etc/fstab", "src": "G" },
+        { "c": "sed -i 's/fmask=0022,dmask=0022/fmask=0077,dmask=0077/' /mnt/etc/fstab", "src": "G" }
       ]
     },
     "chroot-locale": {
       "prompt": "#",
-      "blocks": [
-        { "t": "cmd", "c": "arch-chroot /mnt", "src": "G", "k": "pages.chroot-locale.chrootLabel" },
-        { "t": "cmd", "c": "ln -sf /usr/share/zoneinfo/Europe/Paris /etc/localtime", "src": "G", "k": "pages.chroot-locale.timezoneLabel" },
-        { "t": "cmd", "c": "hwclock --systohc", "src": "G" },
-        { "t": "cmd", "c": "sed -i 's/^#fr_FR.UTF-8/fr_FR.UTF-8/; s/^#en_US.UTF-8/en_US.UTF-8/' /etc/locale.gen", "src": "G", "k": "pages.chroot-locale.localeLabel" },
-        { "t": "cmd", "c": "locale-gen", "src": "G" },
-        { "t": "cmd", "c": "echo LANG=fr_FR.UTF-8 > /etc/locale.conf", "src": "G" },
-        { "t": "cmd", "c": "echo KEYMAP=fr > /etc/vconsole.conf", "src": "G", "k": "pages.chroot-locale.keymapLabel" },
-        { "t": "cmd", "c": "echo {{host}} > /etc/hostname", "src": "G", "k": "pages.chroot-locale.hostnameLabel" }
+      "commands": [
+        { "c": "arch-chroot /mnt", "src": "G" },
+        { "c": "ln -sf /usr/share/zoneinfo/Europe/Paris /etc/localtime", "src": "G" },
+        { "c": "hwclock --systohc", "src": "G" },
+        { "c": "sed -i 's/^#fr_FR.UTF-8/fr_FR.UTF-8/; s/^#en_US.UTF-8/en_US.UTF-8/' /etc/locale.gen", "src": "G" },
+        { "c": "locale-gen", "src": "G" },
+        { "c": "echo LANG=fr_FR.UTF-8 > /etc/locale.conf", "src": "G" },
+        { "c": "echo KEYMAP=fr > /etc/vconsole.conf", "src": "G" },
+        { "c": "echo {{host}} > /etc/hostname", "src": "G" }
       ]
     },
     "users": {
       "prompt": "#",
-      "blocks": [
-        { "t": "cmd", "c": "passwd", "src": "G", "k": "pages.users.rootLabel" },
-        { "t": "cmd", "c": "useradd -m -G wheel {{user}}", "src": "G", "k": "pages.users.useraddLabel" },
-        { "t": "cmd", "c": "passwd {{user}}", "src": "G" },
-        { "t": "cmd", "c": "echo '%wheel ALL=(ALL:ALL) ALL' > /etc/sudoers.d/wheel", "src": "G", "k": "pages.users.sudoLabel" },
-        { "t": "cmd", "c": "chmod 440 /etc/sudoers.d/wheel", "src": "G" }
+      "commands": [
+        { "c": "passwd", "src": "G" },
+        { "c": "useradd -m -G wheel {{user}}", "src": "G" },
+        { "c": "passwd {{user}}", "src": "G" },
+        { "c": "echo '%wheel ALL=(ALL:ALL) ALL' > /etc/sudoers.d/wheel", "src": "G" },
+        { "c": "chmod 440 /etc/sudoers.d/wheel", "src": "G" }
       ]
     },
     "network-service": {
       "prompt": "#",
-      "blocks": [
-        { "t": "cmd", "c": "systemctl enable NetworkManager", "src": "G" }
+      "commands": [
+        { "c": "systemctl enable NetworkManager", "src": "G" }
       ]
     },
     "bootloader": {
       "prompt": "#",
-      "blocks": [
-        { "t": "cmd", "c": "bootctl install", "src": "G", "k": "pages.bootloader.installLabel" },
-        { "t": "cmd", "c": "printf 'default arch.conf\\ntimeout 3\\neditor no\\n' > /boot/loader/loader.conf", "src": "G", "k": "pages.bootloader.loaderLabel" },
-        { "t": "cmd", "c": "cat > /boot/loader/entries/arch.conf << 'EOF'\ntitle   Arch Linux\nlinux   /vmlinuz-linux\ninitrd  /initramfs-linux.img\noptions root=LABEL=ARCH rootflags=subvol=@ rw quiet\nEOF", "src": "G", "heredoc": true, "k": "pages.bootloader.entryLabel" },
-        { "t": "cmd", "c": "mkinitcpio -P", "src": "G", "k": "pages.bootloader.initramfsLabel" },
-        { "t": "note", "k": "pages.bootloader.normalMessages" }
+      "commands": [
+        { "c": "bootctl install", "src": "G" },
+        { "c": "printf 'default arch.conf\\ntimeout 3\\neditor no\\n' > /boot/loader/loader.conf", "src": "G" },
+        { "c": "cat > /boot/loader/entries/arch.conf << 'EOF'\ntitle   Arch Linux\nlinux   /vmlinuz-linux\ninitrd  /initramfs-linux.img\noptions root=LABEL=ARCH rootflags=subvol=@ rw quiet\nEOF", "src": "G", "heredoc": true },
+        { "c": "mkinitcpio -P", "src": "G" }
       ]
     },
     "reboot-base": {
       "prompt": "#",
-      "blocks": [
-        { "t": "cmd", "c": "exit", "src": "G", "k": "pages.reboot-base.exitLabel" },
-        { "t": "cmd", "c": "umount -R /mnt", "src": "G" },
-        { "t": "cmd", "c": "reboot", "src": "G", "k": "pages.reboot-base.rebootLabel" }
+      "commands": [
+        { "c": "exit", "src": "G" },
+        { "c": "umount -R /mnt", "src": "G" },
+        { "c": "reboot", "src": "G" }
       ]
     },
     "first-login": {
       "prompt": "$",
-      "blocks": [
-        { "t": "p", "k": "pages.first-login.login" },
-        { "t": "cmd", "c": "nmcli device wifi connect \"{{wifi}}\" --ask", "src": "G", "k": "pages.first-login.wifiLabel" },
-        { "t": "cmd", "c": "nmcli device wifi list", "src": "K", "zone": "trouble", "k": "pages.first-login.listLabel" }
+      "commands": [
+        { "c": "nmcli device wifi connect \"{{wifi}}\" --ask", "src": "G" }
       ]
     },
     "clone": {
       "prompt": "$",
-      "blocks": [
-        { "t": "cmd", "c": "git clone https://github.com/Sac2Riz/zenbook-dotfiles.git ~/dotfiles", "src": "R" },
-        { "t": "cmd", "c": "cd ~/dotfiles", "src": "R" },
-        { "t": "warn", "k": "pages.clone.neverMove" }
+      "commands": [
+        { "c": "git clone https://github.com/Sac2Riz/zenbook-dotfiles.git ~/dotfiles", "src": "R" },
+        { "c": "cd ~/dotfiles", "src": "R" }
       ]
     },
     "pre-install": {
       "prompt": "$",
-      "blocks": [
-        { "t": "list", "k": "pages.pre-install.does" },
-        { "t": "cmd", "c": "./pre-install.sh", "src": "R" },
-        { "t": "note", "k": "pages.pre-install.answers" },
-        { "t": "cmd", "c": "findmnt /.snapshots", "src": "S", "zone": "trouble", "k": "pages.pre-install.findmntLabel" }
+      "commands": [
+        { "c": "./pre-install.sh", "src": "R" },
+        { "c": "findmnt /.snapshots", "src": "S" }
       ]
     },
     "install": {
       "prompt": "$",
-      "blocks": [
-        { "t": "list", "k": "pages.install.does" },
-        { "t": "cmd", "c": "./install.sh --no-reboot", "src": "R+S", "derived": "README './install.sh' with the '--no-reboot' option documented in install.sh's header" },
-        { "t": "note", "k": "pages.install.duration" },
-        { "t": "cmd", "c": "cd /tmp", "src": "G", "zone": "trouble", "k": "pages.install.yayLabel" },
-        { "t": "cmd", "c": "git clone https://aur.archlinux.org/yay-bin.git", "src": "G", "zone": "trouble" },
-        { "t": "cmd", "c": "cd yay-bin", "src": "G", "zone": "trouble" },
-        { "t": "cmd", "c": "makepkg -si", "src": "G", "zone": "trouble" },
-        { "t": "cmd", "c": "cd ~/dotfiles", "src": "R", "zone": "trouble", "k": "pages.install.backLabel" },
-        { "t": "cmd", "c": "./install.sh --no-reboot", "src": "R+S", "zone": "trouble", "derived": "same as above" }
+      "commands": [
+        { "c": "./install.sh --no-reboot", "src": "R+S", "derived": "README './install.sh' with the '--no-reboot' option documented in install.sh's header" }
       ]
     },
     "post-install": {
       "prompt": "$",
-      "blocks": [
-        { "t": "list", "k": "pages.post-install.does" },
-        { "t": "cmd", "c": "./post-install.sh", "src": "R" },
-        { "t": "note", "k": "pages.post-install.answers" }
+      "commands": [
+        { "c": "./post-install.sh", "src": "R" }
       ]
     },
     "reboot-desktop": {
       "prompt": "$",
-      "blocks": [
-        { "t": "cmd", "c": "reboot", "src": "S" },
-        { "t": "p", "k": "pages.reboot-desktop.login" },
-        { "t": "cmd", "c": "sudo snapper -c root create -d \"Hyprland fonctionne\"", "src": "G", "k": "pages.reboot-desktop.snapshotLabel" },
-        { "t": "p", "k": "pages.reboot-desktop.github" },
-        { "t": "cmd", "c": "gh auth login", "src": "R", "k": "pages.reboot-desktop.ghLabel" },
-        { "t": "note", "k": "pages.reboot-desktop.next" }
-      ]
-    },
-    "keybinds": {
-      "prompt": "",
-      "blocks": [
-        { "t": "p", "k": "pages.keybinds.intro" },
-        { "t": "table", "k": "pages.keybinds.main" },
-        { "t": "h", "k": "pages.keybinds.kittyHeading" },
-        { "t": "table", "k": "pages.keybinds.kitty" },
-        { "t": "warn", "k": "pages.keybinds.wlctl" },
-        { "t": "link", "href": "https://github.com/Sac2Riz/zenbook-dotfiles/blob/main/docs/keybinds.md", "k": "pages.keybinds.linkAll" }
+      "commands": [
+        { "c": "reboot", "src": "S" },
+        { "c": "sudo snapper -c root create -d \"Hyprland fonctionne\"", "src": "G" },
+        { "c": "gh auth login", "src": "R" }
       ]
     },
     "update": {
       "prompt": "$",
-      "blocks": [
-        { "t": "h", "k": "pages.update.whenHeading" },
-        { "t": "list", "k": "pages.update.when" },
-        { "t": "h", "k": "pages.update.beforeHeading" },
-        { "t": "list", "k": "pages.update.before" },
-        { "t": "cmd", "c": "sudo snapper create -d \"before update\"", "src": "U", "k": "pages.update.snapshotLabel" },
-        { "t": "h", "k": "pages.update.doHeading" },
-        { "t": "cmd", "c": "maj", "src": "U" },
-        { "t": "list", "k": "pages.update.during" },
-        { "t": "warn", "k": "pages.update.goldenRule" },
-        { "t": "h", "k": "pages.update.afterHeading" },
-        { "t": "cmd", "c": "sudo snapper list | tail -4", "src": "U", "k": "pages.update.checkSnapshotsLabel" },
-        { "t": "cmd", "c": "hyprctl configerrors", "src": "U", "k": "pages.update.configErrorsLabel" },
-        { "t": "cmd", "c": "sudo diff /etc/file /etc/file.pacnew", "src": "U", "k": "pages.update.pacnewLabel" },
-        { "t": "cmd", "c": "pacman -Qdtq", "src": "U", "k": "pages.update.orphansLabel" },
-        { "t": "cmd", "c": "sudo pacman -Rns $(pacman -Qdtq)", "src": "U" },
-        { "t": "note", "k": "pages.update.cache" },
-        { "t": "link", "href": "https://github.com/Sac2Riz/zenbook-dotfiles/blob/main/docs/updating.md", "k": "pages.update.linkGuide" }
+      "commands": [
+        { "c": "sudo snapper create -d \"before update\"", "src": "U" },
+        { "c": "maj", "src": "U" }
       ]
     },
     "rollback": {
       "prompt": "$",
-      "blocks": [
-        { "t": "table", "k": "pages.rollback.levels" },
-        { "t": "h", "k": "pages.rollback.configHeading" },
-        { "t": "cmd", "c": "cd ~/dotfiles", "src": "G" },
-        { "t": "cmd", "c": "git log --oneline", "src": "G", "k": "pages.rollback.logLabel" },
-        { "t": "cmd", "c": "git revert HEAD", "src": "G", "k": "pages.rollback.revertLabel" },
-        { "t": "h", "k": "pages.rollback.updateHeading" },
-        { "t": "cmd", "c": "sudo snapper list", "src": "U", "k": "pages.rollback.listLabel" },
-        { "t": "cmd", "c": "sudo snapper undochange 41..42", "src": "U", "k": "pages.rollback.undoLabel" },
-        { "t": "cmd", "c": "reboot", "src": "U" },
-        { "t": "warn", "k": "pages.rollback.kernel" },
-        { "t": "cmd", "c": "ls /var/cache/pacman/pkg/linux-[0-9]*.pkg.tar.zst", "src": "U" },
-        { "t": "cmd", "c": "sudo pacman -U /var/cache/pacman/pkg/linux-VERSION-x86_64.pkg.tar.zst", "src": "U", "k": "pages.rollback.kernelLabel" },
-        { "t": "h", "k": "pages.rollback.bootHeading" },
-        { "t": "p", "k": "pages.rollback.bootIntro" },
-        { "t": "cmd", "c": "loadkeys fr", "src": "G", "p": "#" },
-        { "t": "cmd", "c": "mount /dev/nvme0n1p2 /mnt", "src": "G", "p": "#" },
-        { "t": "cmd", "c": "mv /mnt/@ /mnt/@casse", "src": "G", "p": "#", "k": "pages.rollback.moveLabel" },
-        { "t": "cmd", "c": "btrfs subvolume snapshot /mnt/@snapshots/12/snapshot /mnt/@", "src": "G", "p": "#", "k": "pages.rollback.snapshotLabel" },
-        { "t": "cmd", "c": "umount /mnt", "src": "G", "p": "#" },
-        { "t": "cmd", "c": "reboot", "src": "G", "p": "#" },
-        { "t": "note", "k": "pages.rollback.bootKernel" }
-      ]
-    },
-    "fork": {
-      "prompt": "$",
-      "optional": true,
-      "blocks": [
-        { "t": "list", "k": "pages.fork.items", "ordered": true },
-        { "t": "link", "href": "https://github.com/Sac2Riz/zenbook-dotfiles/fork", "k": "pages.fork.linkFork" },
-        { "t": "cmd", "c": "git clone https://github.com/{{github}}/zenbook-dotfiles.git ~/dotfiles", "src": "G+R", "derived": "guide 'git clone https://github.com/TON_PSEUDO/NOM_DU_DEPOT.git ~/dotfiles'; a fork keeps the repository name zenbook-dotfiles" },
-        { "t": "warn", "k": "pages.fork.neverMove" },
-        { "t": "note", "k": "pages.fork.identity" }
-      ]
-    },
-    "claude-code": {
-      "prompt": "$",
-      "optional": true,
-      "blocks": [
-        { "t": "p", "k": "pages.claude-code.intro" },
-        { "t": "cmd", "c": "curl -fsSL https://claude.ai/install.sh | bash", "src": "G", "k": "pages.claude-code.installLabel" },
-        { "t": "cmd", "c": "claude --version", "src": "G", "k": "pages.claude-code.versionLabel" },
-        { "t": "cmd", "c": "cd ~/dotfiles", "src": "G" },
-        { "t": "cmd", "c": "claude", "src": "G", "k": "pages.claude-code.startLabel" },
-        { "t": "h", "k": "pages.claude-code.memoryHeading" },
-        { "t": "p", "k": "pages.claude-code.memoryIntro" },
-        { "t": "list", "k": "pages.claude-code.memory" },
-        { "t": "h", "k": "pages.claude-code.requestsHeading" },
-        { "t": "list", "k": "pages.claude-code.requests" },
-        { "t": "note", "k": "pages.claude-code.permissions" }
+      "commands": [
+        { "c": "sudo snapper list", "src": "U" },
+        { "c": "sudo snapper undochange 41..42", "src": "U" },
+        { "c": "reboot", "src": "U" }
       ]
     }
-  },
-  "glossary": [
-    "terminal", "command", "prompt", "root", "sudo", "package", "pacman", "aur", "yay",
-    "uefi", "partition", "efi-partition", "formatting", "btrfs", "subvolume", "mount", "fstab",
-    "snapshot", "snapper", "chroot", "kernel", "initramfs", "bootloader", "wifi-interface",
-    "networkmanager", "zram", "dotfiles", "symlink", "git", "wayland", "hyprland", "quickshell", "kitty"
-  ]
+  }
 }

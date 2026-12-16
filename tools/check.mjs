@@ -1,9 +1,9 @@
 // Checks before each push:
 //   1. i18n/en.json and i18n/fr.json have exactly the same keys (and array lengths);
-//   2. every i18n key referenced by data/guide.json exists, and every page has title/why;
+//   2. data/express.json only points to existing commands of data/guide.json, with its texts,
+//      and every command of data/guide.json is shown;
 //   3. no visible text is hardcoded in index.html or js/*.js;
-//   4. every command of data/guide.json is found in the sources (or is a documented derivation);
-//   5. data/express.json only points to existing commands of data/guide.json, with its texts.
+//   4. every command of data/guide.json is found in the sources (or is a documented derivation).
 // Usage: node tools/check.mjs [--dotfiles <path to a zenbook-dotfiles clone>]
 import { readFile, readdir, mkdtemp } from 'node:fs/promises';
 import { execFileSync } from 'node:child_process';
@@ -40,25 +40,51 @@ function get(obj, key) {
   return key.split(/\.|\[(\d+)\]/).filter(Boolean).reduce((n, p) => (n == null ? n : n[p]), obj);
 }
 
-/* 2. referenced keys */
-console.log('\n2. Keys referenced by data/guide.json');
+/* 2. page structure */
+console.log('\n2. data/express.json and data/guide.json');
 const guide = await json('data/guide.json');
-let missing = 0;
-const need = key => { for (const [name, d] of [['en', en], ['fr', fr]]) if (get(d, key) === undefined) { fail(`${name}.json misses ${key}`); missing++; } };
-for (const part of guide.parts) { need(`parts.${part.id}.title`); need(`parts.${part.id}.label`); }
-for (const [id, page] of Object.entries(guide.pages)) {
-  need(`pages.${id}.title`); need(`pages.${id}.why`);
-  for (const b of page.blocks) if (b.k) need(b.k);
+const express = await json('data/express.json');
+let xbad = 0, xcmds = 0;
+const xfail = msg => { fail(msg); xbad++; };
+const xneed = key => { for (const [name, d] of [['en', en], ['fr', fr]]) if (get(d, key) === undefined) xfail(`${name}.json misses ${key}`); };
+if (JSON.stringify(express).includes('"c":')) xfail('data/express.json contains a command: commands belong in data/guide.json');
+const xids = new Set();
+const usedCmds = {};
+for (const part of express.parts) {
+  xneed(`express.parts.${part.id}.title`); xneed(`express.parts.${part.id}.label`);
+  for (const section of part.sections) {
+    const key = `express.sections.${section.id}`;
+    xneed(`${key}.title`);
+    if (section.warn) xneed(`${key}.warn`);
+    if (section.list) xneed(`${key}.items`);
+    if (section.table) xneed(section.table);
+    for (const step of section.steps) {
+      const id = step.id || step.page;
+      if (xids.has(id)) xfail(`duplicate express step id ${id}`);
+      xids.add(id);
+      xneed(`express.steps.${id}.title`);
+      const page = guide.pages[step.page];
+      if (!page) { xfail(`step ${id}: unknown page ${step.page}`); continue; }
+      const verify = step.verify || [];
+      const shown = [...(step.cmds || page.commands.map((c, i) => i).filter(i => !verify.includes(i))), ...verify];
+      for (const i of shown) {
+        if (!page.commands[i]) xfail(`step ${id}: ${step.page} has no command ${i}`);
+        else { xcmds++; (usedCmds[step.page] ??= new Set()).add(i); }
+      }
+    }
+  }
 }
-for (const id of guide.glossary) { need(`glossary.${id}.term`); need(`glossary.${id}.definition`); }
-const listed = guide.parts.flatMap(p => p.pages);
-for (const id of Object.keys(guide.pages)) if (!listed.includes(id)) fail(`page ${id} is not in any part`);
-if (!missing) ok('all referenced keys exist in both languages');
+const extraSteps = Object.keys(en.express.steps).filter(id => !xids.has(id));
+if (extraSteps.length) xfail(`unused express.steps keys: ${extraSteps.join(', ')}`);
+for (const [id, page] of Object.entries(guide.pages)) {
+  page.commands.forEach((c, i) => { if (!usedCmds[id]?.has(i)) xfail(`command ${i} of ${id} is shown nowhere: ${c.c.split('\n')[0]}`); });
+}
+if (!xbad) ok(`${xids.size} steps, ${xcmds} commands, all taken from data/guide.json; texts present in both languages`);
 
 /* 3. hardcoded text */
 console.log('\n3. Hardcoded visible text');
 let hard = 0;
-for (const page of ['index.html', 'express/index.html']) {
+for (const page of ['index.html']) {
 const html = await read(page);
 const visible = html
   .replace(/<script[\s\S]*?<\/script>/g, '')
@@ -107,7 +133,7 @@ console.log(`  zenbook-dotfiles at ${commit}`);
 
 const rows = [];
 for (const [id, page] of Object.entries(guide.pages)) {
-  for (const b of page.blocks.filter(x => x.t === 'cmd')) {
+  for (const b of page.commands) {
     // map placeholders back to the values used in the sources
     const lines = b.c.replace(/\{\{(\w+)\}\}/g, (m, n) => guide.sourceValues[n] ?? m).split('\n').map(norm);
     const found = lines.every(line => [...corpus.values()].some(text => text.includes(line)));
@@ -118,47 +144,11 @@ for (const [id, page] of Object.entries(guide.pages)) {
 const exact = rows.filter(r => r.found), derived = rows.filter(r => !r.found && r.derived), unknown = rows.filter(r => !r.found && !r.derived);
 ok(`${exact.length} commands found verbatim in the sources`);
 if (derived.length) {
-  console.log(`  ! ${derived.length} documented derivations (approved in SPECIFICATIONS.md § 7):`);
+  console.log(`  ! ${derived.length} documented derivations (approved in SPECIFICATIONS.md, « Source decisions »):`);
   for (const r of derived) console.log(`      [${r.id}] ${r.cmd.split('\n')[0]}\n          ↳ ${r.derived}`);
 }
 for (const r of unknown) fail(`[${r.id}] not found in any source: ${r.cmd.split('\n')[0]}`);
 if (args.includes('--verbose')) for (const r of exact) console.log(`      [${r.id}] ${r.cmd.split('\n')[0]}  ←  ${r.where.join(', ')}`);
-
-/* 5. express version */
-console.log('\n5. Express version (data/express.json)');
-const express = await json('data/express.json');
-let xbad = 0, xcmds = 0;
-const xfail = msg => { fail(msg); xbad++; };
-const xneed = key => { for (const [name, d] of [['en', en], ['fr', fr]]) if (get(d, key) === undefined) xfail(`${name}.json misses ${key}`); };
-if (JSON.stringify(express).includes('"c":')) xfail('data/express.json contains a command: commands belong in data/guide.json');
-const xids = new Set();
-for (const part of express.parts) {
-  xneed(`express.parts.${part.id}.title`); xneed(`express.parts.${part.id}.label`);
-  for (const section of part.sections) {
-    const key = `express.sections.${section.id}`;
-    xneed(`${key}.title`);
-    if (section.warn) xneed(`${key}.warn`);
-    if (section.list) xneed(`${key}.items`);
-    if (section.table) xneed(section.table);
-    if (section.details && !guide.pages[section.details]) xfail(`section ${section.id}: unknown details page ${section.details}`);
-    for (const step of section.steps) {
-      const id = step.id || step.page;
-      if (xids.has(id)) xfail(`duplicate express step id ${id}`);
-      xids.add(id);
-      xneed(`express.steps.${id}.title`);
-      const page = guide.pages[step.page];
-      if (!page) { xfail(`step ${id}: unknown page ${step.page}`); continue; }
-      for (const i of [...(step.cmds || []), ...(step.verify || [])]) {
-        if (!page.blocks[i] || page.blocks[i].t !== 'cmd') xfail(`step ${id}: block ${i} of ${step.page} is not a command`);
-        else xcmds++;
-      }
-      if (!step.cmds) xcmds += page.blocks.filter(b => b.t === 'cmd' && b.zone !== 'trouble').length;
-    }
-  }
-}
-const extraSteps = Object.keys(en.express.steps).filter(id => !xids.has(id));
-if (extraSteps.length) xfail(`unused express.steps keys: ${extraSteps.join(', ')}`);
-if (!xbad) ok(`${xids.size} steps, ${xcmds} commands, all taken from data/guide.json; texts present in both languages`);
 
 console.log(failures ? `\n${failures} problem(s) found.` : '\nAll checks passed.');
 process.exit(failures ? 1 : 0);

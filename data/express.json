@@ -1,5 +1,5 @@
 {
-  "_comment": "Structure of the express version. No command here: each step shows commands of data/guide.json, by page id and block index (cmds: all main commands of the page when omitted; verify: commands shown after the « Check » line). Texts live in i18n under express.*.",
+  "_comment": "Structure of the page. No command here: each step shows commands of data/guide.json, by page id and command index (cmds: every command of the page not listed in verify when omitted; verify: commands shown after the « Check » line). Texts live in i18n under express.*.",
   "parts": [
     {
       "id": "base",
@@ -12,19 +12,33 @@
         {
           "id": "usb",
           "steps": [
-            { "page": "keyboard" },
-            { "page": "uefi-check" },
-            { "page": "wifi-live" }
+            {
+              "page": "keyboard"
+            },
+            {
+              "page": "uefi-check"
+            },
+            {
+              "page": "wifi-live"
+            }
           ]
         },
         {
           "id": "disk",
           "warn": true,
           "steps": [
-            { "page": "find-disk" },
-            { "page": "partition" },
-            { "page": "format" },
-            { "page": "subvolumes" },
+            {
+              "page": "find-disk"
+            },
+            {
+              "page": "partition"
+            },
+            {
+              "page": "format"
+            },
+            {
+              "page": "subvolumes"
+            },
             {
               "page": "mount",
               "cmds": [0, 1, 2, 3, 4, 5, 6, 7],
@@ -35,27 +49,39 @@
         {
           "id": "base",
           "steps": [
-            { "page": "pacstrap" },
+            {
+              "page": "pacstrap"
+            },
             {
               "page": "fstab",
-              "cmds": [0, 3],
+              "cmds": [0, 2],
               "verify": [1]
             },
-            { "page": "chroot-locale" },
-            { "page": "users" },
-            { "page": "network-service" }
+            {
+              "page": "chroot-locale"
+            },
+            {
+              "page": "users"
+            },
+            {
+              "page": "network-service"
+            }
           ]
         },
         {
           "id": "boot",
           "steps": [
-            { "page": "bootloader" }
+            {
+              "page": "bootloader"
+            }
           ]
         },
         {
           "id": "reboot",
           "steps": [
-            { "page": "reboot-base" }
+            {
+              "page": "reboot-base"
+            }
           ]
         }
       ]
@@ -66,14 +92,18 @@
         {
           "id": "login",
           "steps": [
-            { "page": "first-login" }
+            {
+              "page": "first-login"
+            }
           ]
         },
         {
           "id": "clone",
           "warn": true,
           "steps": [
-            { "page": "clone" }
+            {
+              "page": "clone"
+            }
           ]
         },
         {
@@ -81,10 +111,14 @@
           "steps": [
             {
               "page": "pre-install",
-              "verify": [3]
+              "verify": [1]
             },
-            { "page": "install" },
-            { "page": "post-install" }
+            {
+              "page": "install"
+            },
+            {
+              "page": "post-install"
+            }
           ]
         },
         {
@@ -98,12 +132,12 @@
             {
               "id": "desktop-snapshot",
               "page": "reboot-desktop",
-              "cmds": [2]
+              "cmds": [1]
             },
             {
               "id": "desktop-github",
               "page": "reboot-desktop",
-              "cmds": [4]
+              "cmds": [2]
             }
           ]
         }
@@ -124,12 +158,12 @@
             {
               "id": "update-snapshot",
               "page": "update",
-              "cmds": [4]
+              "cmds": [0]
             },
             {
               "id": "update-run",
               "page": "update",
-              "cmds": [6]
+              "cmds": [1]
             }
           ]
         },
@@ -139,7 +173,7 @@
             {
               "id": "rollback-undo",
               "page": "rollback",
-              "cmds": [6, 7, 8]
+              "cmds": [0, 1, 2]
             }
           ]
         }

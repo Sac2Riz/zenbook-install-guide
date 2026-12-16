@@ -1,9 +1,9 @@
-// Express version: one page, every command of data/guide.json picked by data/express.json,
-// short texts from i18n express.*. Progress is kept apart from the full guide.
+// The site: one page, every command of data/guide.json picked by data/express.json,
+// short texts from i18n express.*.
 import { el } from './dom.js';
-import { detectLang, setLang, setBase, t, get } from './i18n.js';
+import { detectLang, setLang, t, get } from './i18n.js';
 import { rich, externalLink } from './rich.js';
-import * as personal from './personalise.js';
+import * as placeholders from './placeholders.js';
 import * as fxTrame from './fx-trame.js';
 import * as fxEssaim from './fx-essaim.js';
 import {
@@ -24,12 +24,10 @@ async function loadJson(path) {
 }
 
 async function start() {
-  setBase('../');
-  [guide, express] = await Promise.all([loadJson('../data/guide.json'), loadJson('../data/express.json')]);
+  [guide, express] = await Promise.all([loadJson('data/guide.json'), loadJson('data/express.json')]);
 
-  personal.init(guide.defaults);
+  placeholders.init(guide.defaults);
   await setLang(detectLang());
-  personal.setLanguageDefaults({ github: t('personal.github.default') });
 
   wireHeader({ onChange: () => render(true) });
   wireDialogs();
@@ -46,8 +44,6 @@ function render(keepScroll) {
   renderFooter();
   unmountFx();
   const view = mainView();
-  // No Personalise panel here: the generic values are not presented as customisable.
-  view.querySelectorAll('.ph[title]').forEach(node => node.removeAttribute('title'));
   $('main').replaceChildren(view);
   unmountFx = (theme() === 'essaim' ? fxEssaim : fxTrame).mount(view);
   if (keepScroll) window.scrollTo(0, scrollY);
@@ -117,18 +113,19 @@ function stepView(step) {
   const page = guide.pages[step.page];
   const key = `express.steps.${id}`;
   const title = t(`${key}.title`);
+  const verify = step.verify || [];
   const cmds = step.cmds
-    ? step.cmds.map(i => page.blocks[i])
-    : page.blocks.filter(b => b.t === 'cmd' && b.zone !== 'trouble');
-  const verifyCmds = (step.verify || []).map(i => page.blocks[i]);
-  const text = get(`${key}.text`), warn = get(`${key}.warn`), verify = get(`${key}.verify`), note = get(`${key}.note`);
+    ? step.cmds.map(i => page.commands[i])
+    : page.commands.filter((c, i) => !verify.includes(i));
+  const verifyCmds = verify.map(i => page.commands[i]);
+  const text = get(`${key}.text`), warn = get(`${key}.warn`), check = get(`${key}.verify`), note = get(`${key}.note`);
 
   return el('li', { class: 'xstep', id: `x-step-${id}` },
     el('p', { class: 'xstep__text' }, el('strong', null, title), text ? [' ', rich(text)] : null),
     warn ? el('p', { class: 'xwarn xwarn--step' }, el('strong', null, rich(warn))) : null,
-    cmds.map(b => commandBlock(b, page.prompt, { label: false })),
-    verify ? el('p', { class: 'xstep__verify' }, rich(verify)) : null,
-    verifyCmds.map(b => commandBlock(b, page.prompt, { label: false })),
+    cmds.map(b => commandBlock(b, page.prompt)),
+    check ? el('p', { class: 'xstep__verify' }, rich(check)) : null,
+    verifyCmds.map(b => commandBlock(b, page.prompt)),
     note ? el('p', { class: 'xstep__note' }, rich(note)) : null);
 }
 

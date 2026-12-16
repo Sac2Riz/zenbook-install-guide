@@ -4,10 +4,6 @@ export const LANGS = ['fr', 'en'];
 const cache = {};
 let current = 'en';
 let dict = {};
-let base = '';
-
-// Path from the current page to the site root ('../' for express/).
-export function setBase(path) { base = path; }
 
 export function detectLang() {
   const saved = loadRaw(KEYS.lang);
@@ -19,7 +15,7 @@ export function detectLang() {
 export async function setLang(lang, persist = false) {
   if (!LANGS.includes(lang)) lang = 'en';
   if (!cache[lang]) {
-    const res = await fetch(`${base}i18n/${lang}.json`);
+    const res = await fetch(`i18n/${lang}.json`);
     if (!res.ok) throw new Error(`i18n/${lang}.json: HTTP ${res.status}`);
     cache[lang] = await res.json();
   }

@@ -21,9 +21,9 @@
     document.documentElement.dataset.theme = theme;
   })();
 </script>
-<script type="module" src="js/app.js"></script>
+<script type="module" src="js/express.js"></script>
 </head>
-<body>
+<body class="is-express">
 <a class="skip-link" href="#main" data-i18n="ui.skip"></a>
 
 <header class="site-header" id="site-header">
@@ -31,24 +31,11 @@
     <button class="icon-btn menu-btn" id="btn-menu" type="button" aria-controls="toc-drawer" aria-expanded="false" data-i18n-label="ui.menu">
       <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
     </button>
-    <a class="brand" href="#/" id="brand">
+    <a class="brand" href="./" id="brand">
       <span class="brand__mark" aria-hidden="true"></span>
       <span class="brand__name" data-i18n="ui.brand"></span>
-      <span class="brand__sub" data-i18n="ui.brandSub"></span>
     </a>
-    <div class="header-progress" id="header-progress" aria-hidden="true">
-      <span class="header-progress__text"></span>
-      <span class="header-progress__track"><span class="header-progress__fill"></span></span>
-    </div>
     <div class="header-tools">
-      <button class="icon-btn" id="btn-keyboard" type="button" data-i18n-label="ui.keyboardTitle">
-        <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg>
-        <span class="icon-btn__text" data-i18n="ui.keyboard"></span>
-      </button>
-      <button class="icon-btn" id="btn-personal" type="button" data-i18n-label="ui.personalTitle">
-        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13 7l4 4"/></svg>
-        <span class="icon-btn__text" data-i18n="ui.personal"></span>
-      </button>
       <button class="icon-btn" id="btn-theme" type="button">
         <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4v16a8 8 0 0 0 0-16z" class="fill"/></svg>
         <span class="icon-btn__text" id="btn-theme-text"></span>
@@ -58,7 +45,6 @@
       </button>
     </div>
   </div>
-  <div class="progress-line" aria-hidden="true"><span class="progress-line__fill"></span></div>
 </header>
 
 <div class="layout">
@@ -70,7 +56,7 @@
 
 <dialog class="drawer" id="toc-drawer">
   <div class="dialog__head">
-    <span class="dialog__title" data-i18n="ui.toc"></span>
+    <span class="dialog__title" data-i18n="express.toc"></span>
     <button class="icon-btn" type="button" data-close data-i18n-label="ui.closeMenu">
       <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
     </button>
@@ -78,27 +64,9 @@
   <div class="drawer__body" id="toc-drawer-body"></div>
 </dialog>
 
-<dialog class="modal" id="dlg-keyboard" aria-labelledby="dlg-keyboard-title">
-  <div class="dialog__head">
-    <h2 class="dialog__title" id="dlg-keyboard-title" data-i18n="ui.keyboardTitle"></h2>
-    <button class="icon-btn" type="button" data-close data-i18n-label="ui.close">
-      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
-    </button>
-  </div>
-  <div class="dialog__body" id="dlg-keyboard-body"></div>
-</dialog>
-
-<dialog class="modal" id="dlg-personal" aria-labelledby="dlg-personal-title">
-  <form class="personal-form" id="personal-form" novalidate>
-    <div class="dialog__head">
-      <h2 class="dialog__title" id="dlg-personal-title" data-i18n="ui.personalTitle"></h2>
-      <button class="icon-btn" type="button" data-close data-i18n-label="ui.close">
-        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
-      </button>
-    </div>
-    <div class="dialog__body" id="dlg-personal-body"></div>
-  </form>
-</dialog>
+<button class="to-top" id="btn-top" type="button" data-i18n-label="express.toTop" hidden>
+  <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
 
 <div class="visually-hidden" id="live" aria-live="polite"></div>
 

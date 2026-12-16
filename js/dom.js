@@ -38,12 +38,4 @@ export function svgIcon(paths) {
 
 export const ICONS = {
   copy: ['M9 9h11v11H9z', 'M5 15H4V4h11v1'],
-  check: ['M5 12l5 5 9-10'],
-  warn: ['M12 3l10 18H2z', 'M12 10v5', 'M12 18h.01'],
-  info: ['M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z', 'M12 11v6', 'M12 7h.01'],
-  eye: ['M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z', 'M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z'],
-  wrench: ['M14 6a4 4 0 0 0 5 5l-8 8-3-3 8-8a4 4 0 0 1-2-2z'],
-  arrowLeft: ['M15 5l-7 7 7 7'],
-  arrowRight: ['M9 5l7 7-7 7'],
-  external: ['M14 4h6v6', 'M20 4l-9 9', 'M18 14v6H4V6h6'],
 };
